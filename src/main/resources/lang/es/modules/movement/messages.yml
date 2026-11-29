@@ -49,8 +49,8 @@ vertical-text:
 direction-text:
 - Lanza hacia donde mira el
 - jugador, o siempre igual.
-direction-click-look: Clic para fijar una dirección
-direction-click-fixed: Clic para seguir la mirada
+direction-click-look: Clic para seguir la mirada
+direction-click-fixed: Clic para fijar una dirección
 aim-name: Apuntar
 aim-text:
 - Párate en la plataforma, mira hacia

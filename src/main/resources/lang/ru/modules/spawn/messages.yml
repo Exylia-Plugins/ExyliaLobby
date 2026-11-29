@@ -27,7 +27,7 @@ areas-text:
 - правила лобби.
 areas-count: Области
 label-world: Мир
-area-detail-title: Область %area%
+area-detail-title: '{primary}&lОБЛАСТЬ {letters_black}» {highlight}%area%'
 world-text:
 - Целый мир, где действуют
 - правила лобби.

@@ -20,7 +20,7 @@ areas-text:
 - dünyalar ve alanlar.
 areas-count: Alanlar
 label-world: Dünya
-area-detail-title: Alan %area%
+area-detail-title: '{primary}&lALAN {letters_black}» {highlight}%area%'
 world-text:
 - Lobi kurallarının geçerli
 - olduğu bir dünyanın tamamı.

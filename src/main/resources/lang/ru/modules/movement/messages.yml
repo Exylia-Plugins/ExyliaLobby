@@ -49,8 +49,8 @@ vertical-text:
 direction-text:
 - Бросает туда, куда смотрит
 - игрок, или всегда в одну сторону.
-direction-click-look: Нажмите, чтобы задать направление
-direction-click-fixed: Нажмите, чтобы следовать взгляду
+direction-click-look: Нажмите, чтобы следовать взгляду
+direction-click-fixed: Нажмите, чтобы задать направление
 aim-name: Прицел
 aim-text:
 - Встаньте на пад, посмотрите, куда он

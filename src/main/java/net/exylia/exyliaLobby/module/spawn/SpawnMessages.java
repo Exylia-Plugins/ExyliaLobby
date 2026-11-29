@@ -67,7 +67,7 @@ public record SpawnMessages(
                 List.of("The worlds and boxes where", "the lobby rules apply."),
                 "Areas",
                 "World",
-                "Area %area%",
+                "{primary}&lAREA {letters_black}» {highlight}%area%",
                 List.of("A whole world where the", "lobby rules apply."),
                 List.of("A box where the lobby rules", "apply, inside its corners."),
                 List.of("Stops treating this world as", "lobby. Players in it are freed."),

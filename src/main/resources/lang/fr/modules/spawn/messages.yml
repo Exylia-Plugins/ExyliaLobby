@@ -27,7 +27,7 @@ areas-text:
 - règles du lobby s'appliquent.
 areas-count: Zones
 label-world: Monde
-area-detail-title: Zone %area%
+area-detail-title: '{primary}&lZONE {letters_black}» {highlight}%area%'
 world-text:
 - Un monde entier où les règles
 - du lobby s'appliquent.

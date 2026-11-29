@@ -42,8 +42,8 @@ vertical-text:
 direction-text:
 - Oyuncunun baktığı yöne ya da
 - hep aynı yöne fırlatır.
-direction-click-look: Yön sabitlemek için tıkla
-direction-click-fixed: Bakışı izlemek için tıkla
+direction-click-look: Bakışı izlemek için tıkla
+direction-click-fixed: Yön sabitlemek için tıkla
 aim-name: Hedef
 aim-text:
 - Pedin üstünde dur, fırlatacağı yöne

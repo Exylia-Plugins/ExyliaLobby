@@ -27,7 +27,7 @@ areas-text:
 - rigen las reglas del lobby.
 areas-count: Áreas
 label-world: Mundo
-area-detail-title: Área %area%
+area-detail-title: '{primary}&lÁREA {letters_black}» {highlight}%area%'
 world-text:
 - Un mundo entero donde
 - rigen las reglas del lobby.

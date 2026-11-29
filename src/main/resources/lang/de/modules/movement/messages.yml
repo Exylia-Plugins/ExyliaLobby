@@ -49,8 +49,8 @@ vertical-text:
 direction-text:
 - Schleudert dorthin, wohin der
 - Spieler schaut, oder immer gleich.
-direction-click-look: Klicken, um eine Richtung festzulegen
-direction-click-fixed: Klicken, um dem Blick zu folgen
+direction-click-look: Klicken, um dem Blick zu folgen
+direction-click-fixed: Klicken, um eine Richtung festzulegen
 aim-name: Ausrichten
 aim-text:
 - Stell dich auf die Plattform, schau
