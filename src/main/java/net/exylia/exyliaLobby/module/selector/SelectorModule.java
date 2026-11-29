@@ -4,7 +4,11 @@ import net.exylia.exyliaLobby.Permissions;
 import net.exylia.exyliaLobby.module.Busy;
 import net.exylia.exyliaLobby.module.LobbyContext;
 import net.exylia.exyliaLobby.module.LobbyModule;
+import net.exylia.exyliaLobby.config.LobbyMessages;
 import net.exylia.exyliaLobby.module.shared.AdminScreens;
+import net.exylia.exyliaLobby.module.shared.Cards;
+import net.exylia.exyliaLobby.module.shared.Panel;
+import net.exylia.lib.text.Lore;
 import net.exylia.lib.action.ActionResult;
 import net.exylia.lib.action.PluginActions;
 import net.exylia.lib.config.ConfigFile;
@@ -292,13 +296,29 @@ public final class SelectorModule extends LobbyModule {
         return true;
     }
 
+    private net.exylia.exyliaLobby.config.ModuleNames.Info names() {
+        return context.hub().names().of(ID);
+    }
+
+    @Override
+    public @NotNull List<Panel.Card> hubCards(@NotNull Player viewer, @NotNull Runnable hub) {
+        SelectorMessages text = messages.get();
+        LobbyMessages.Admin shared = context.messages().get().admin();
+        Lore lore = Lore.of(Lore.Tone.PRIMARY).subtitle(text.listKind()).section(shared.information());
+        text.portalsText().forEach(lore::text);
+        lore.section("✦", shared.status()).stat("map", "info", text.portalsCount(), String.valueOf(settings.get().portals().size()))
+                .action(shared.open());
+        return List.of(Panel.Card.of("END_PORTAL_FRAME", Lore.name(Lore.Tone.PRIMARY, names().name(), text.portalsName()), lore.lines(),
+                (who, click) -> openAdmin(who, hub)));
+    }
+
     @Override
     public void openAdmin(@NotNull Player viewer, @NotNull Runnable back) {
         this.back = back;
         SelectorMessages text = messages.get();
-        screens.open(viewer, back, "Modules", text.listTitle(), text.listKind(), List.of(
+        screens.open(viewer, back, names().name(), text.listTitle(), text.listKind(), List.of(
                 new AdminScreens.Add("END_PORTAL_FRAME", text.addPortalTitle(), text.addPortalText(), text.addPortalClick(),
-                        text.addPortalNext(), admin -> addPortal(admin))),
+                        "", this::addPortal)),
                 this::rows);
     }
 
@@ -309,12 +329,20 @@ public final class SelectorModule extends LobbyModule {
             SelectorSettings.Portal portal = entry.getValue();
             rows.add(AdminScreens.row("portal:" + entry.getKey(), "END_PORTAL_FRAME", entry.getKey(), text.subtitlePortal(), List.of(
                     AdminScreens.stat("compass", text.labelServer(), serverName(portal.server())),
-                    AdminScreens.stat("map", text.labelPlace(), "{info}" + portal.world() + " " + portal.x1() + " " + portal.y1() + " " + portal.z1()),
-                    AdminScreens.stat("hopper", text.labelSize(), "{info}" + (Math.abs(portal.x2() - portal.x1()) + 1) + "x"
-                            + (Math.abs(portal.y2() - portal.y1()) + 1) + "x" + (Math.abs(portal.z2() - portal.z1()) + 1))),
-                    text.clicksPortal(), false));
+                    AdminScreens.stat("map", text.labelPlace(), "{info}" + place(portal)),
+                    AdminScreens.stat("hopper", text.labelSize(), "{info}" + size(portal))),
+                    List.of(screens.openLine()), false));
         }
         return rows;
+    }
+
+    private static String place(SelectorSettings.Portal portal) {
+        return portal.world() + " " + portal.x1() + " " + portal.y1() + " " + portal.z1();
+    }
+
+    private static String size(SelectorSettings.Portal portal) {
+        return (Math.abs(portal.x2() - portal.x1()) + 1) + "x" + (Math.abs(portal.y2() - portal.y1()) + 1) + "x"
+                + (Math.abs(portal.z2() - portal.z1()) + 1);
     }
 
     private String serverName(String key) {
@@ -324,38 +352,84 @@ public final class SelectorModule extends LobbyModule {
 
     private void click(Player viewer, String click, String id) {
         String key = id.substring(id.indexOf(':') + 1);
-        if (!settings.get().portals().containsKey(key)) return;
+        if (settings.get().portals().containsKey(key)) openPortal(viewer, key);
+    }
+
+    /** One portal's screen: where it sends, its box, its outline, a way to it and a way to delete it. */
+    private void openPortal(Player viewer, String key) {
+        Panel.open(plugin(), viewer, () -> portalSpec(viewer, key));
+    }
+
+    private Panel.Spec portalSpec(Player viewer, String key) {
         SelectorMessages text = messages.get();
-        Runnable reopen = () -> openAdmin(viewer, back);
+        LobbyMessages.Admin shared = context.messages().get().admin();
+        SelectorSettings.Portal portal = settings.get().portals().getOrDefault(key, new SelectorSettings.Portal());
+        Runnable reopen = () -> openPortal(viewer, key);
+        Runnable list = () -> openAdmin(viewer, back);
         String what = text.subtitlePortal() + " " + key;
-        switch (click) {
-            case "left" -> askServer(viewer, server -> {
-                settings.update(current -> {
-                    Map<String, SelectorSettings.Portal> portals = new LinkedHashMap<>(current.portals());
-                    portals.computeIfPresent(key, (k, old) -> new SelectorSettings.Portal(server, old.world(), old.x1(), old.y1(),
-                            old.z1(), old.x2(), old.y2(), old.z2()));
-                    return with(current, current.servers(), portals);
-                });
-                build();
-                send(viewer, text.changed(), Values.of("what", what).put("server", serverName(server)));
-                reopen.run();
-            }, reopen);
-            case "right" -> {
-                viewer.closeInventory();
-                regions.visualize(viewer, "portal-" + key);
-            }
-            case "shift" -> screens.confirm(viewer, Values.of("what", what).apply(text.confirmRemove()), () -> {
-                settings.update(current -> {
-                    Map<String, SelectorSettings.Portal> portals = new LinkedHashMap<>(current.portals());
-                    portals.remove(key);
-                    return with(current, current.servers(), portals);
-                });
-                build();
-                send(viewer, text.removed(), Values.of("what", what));
-            }, reopen);
-            default -> {
-            }
-        }
+
+        Lore head = Lore.of(Lore.Tone.PRIMARY).subtitle(text.listKind()).section(shared.information());
+        text.headerText().forEach(head::text);
+        head.section("✦", shared.status()).stat("compass", "letters", text.labelServer(), serverName(portal.server()));
+        Panel.Card header = Panel.Card.of("END_PORTAL_FRAME", Lore.name(Lore.Tone.PRIMARY, text.subtitlePortal(), key), head.lines(), null);
+
+        List<Panel.Card> cards = new ArrayList<>();
+        cards.add(Cards.setting(shared, "COMPASS", text.subtitlePortal(), text.labelServer(), text.settingKind(), text.serverText(),
+                "compass", text.labelServer(), "letters", serverName(portal.server()), shared.change(),
+                (who, click) -> askServer(who, server -> {
+                    editPortal(key, old -> new SelectorSettings.Portal(server, old.world(), old.x1(), old.y1(), old.z1(),
+                            old.x2(), old.y2(), old.z2()));
+                    send(who, text.changed(), Values.of("what", what).put("server", serverName(server)));
+                    reopen.run();
+                }, reopen)));
+        cards.add(Cards.setting(shared, "GOLDEN_AXE", text.subtitlePortal(), text.labelPlace(), text.settingKind(), text.areaText(),
+                "map", text.labelSize(), "info", size(portal), text.areaClick(),
+                (who, click) -> {
+                    who.closeInventory();
+                    setup(who, reopen).area(text.wizardPortal(), result -> {
+                        var a = result.first();
+                        var b = result.second();
+                        editPortal(key, old -> new SelectorSettings.Portal(old.server(), result.world().fallbackName(),
+                                a.x(), a.y(), a.z(), b.x(), b.y(), b.z()));
+                        reopen.run();
+                    });
+                }));
+        cards.add(Cards.setting(shared, "SPYGLASS", text.subtitlePortal(), text.outlineName(), text.settingKind(), text.outlineText(),
+                "map", text.labelPlace(), "info", place(portal), text.outlineClick(),
+                (who, click) -> {
+                    who.closeInventory();
+                    regions.visualize(who, "portal-" + key);
+                }));
+
+        World world = Bukkit.getWorld(portal.world());
+        Panel.Card teleport = world == null ? null : Cards.teleport(shared, text.subtitlePortal(), who -> {
+            who.closeInventory();
+            Location target = new Location(world, (portal.x1() + portal.x2()) / 2.0 + 0.5, Math.min(portal.y1(), portal.y2()),
+                    (portal.z1() + portal.z2()) / 2.0 + 0.5, who.getLocation().getYaw(), who.getLocation().getPitch());
+            Teleports.of(plugin()).to(who, target).warmup(0).start();
+        });
+        Panel.Card delete = Cards.delete(shared, text.subtitlePortal(), text.deleteText(),
+                who -> screens.confirm(who, Values.of("what", what).apply(text.confirmRemove()), () -> {
+                    settings.update(current -> {
+                        Map<String, SelectorSettings.Portal> portals = new LinkedHashMap<>(current.portals());
+                        portals.remove(key);
+                        return with(current, current.servers(), portals);
+                    });
+                    build();
+                    send(who, text.removed(), Values.of("what", what));
+                    list.run();
+                }, reopen));
+        return new Panel.Spec(Values.of("portal", key).apply(text.detailTitle()), header, cards, teleport,
+                Cards.back(shared, text.listTitle(), who -> list.run()), delete);
+    }
+
+    private void editPortal(String key, java.util.function.UnaryOperator<SelectorSettings.Portal> edit) {
+        settings.update(current -> {
+            Map<String, SelectorSettings.Portal> portals = new LinkedHashMap<>(current.portals());
+            portals.computeIfPresent(key, (k, old) -> edit.apply(old));
+            return with(current, current.servers(), portals);
+        });
+        build();
     }
 
     private static SelectorSettings with(SelectorSettings current, Map<String, SelectorSettings.Server> servers,
@@ -390,10 +464,10 @@ public final class SelectorModule extends LobbyModule {
         }
         admin.closeInventory();
         setup(admin, reopen).area(messages.get().wizardPortal(),
-                result -> askServer(admin, server -> savePortal(admin, server, result, reopen), reopen));
+                result -> askServer(admin, server -> savePortal(admin, server, result), reopen));
     }
 
-    private void savePortal(Player admin, String server, SelectionResult result, Runnable reopen) {
+    private void savePortal(Player admin, String server, SelectionResult result) {
         String key = nextId(settings.get().portals().keySet(), "portal-");
         var a = result.first();
         var b = result.second();
@@ -404,7 +478,7 @@ public final class SelectorModule extends LobbyModule {
         });
         build();
         send(admin, messages.get().added(), Values.of("what", messages.get().subtitlePortal() + " " + key));
-        reopen.run();
+        openPortal(admin, key);
     }
 
     // ======================== shared ========================

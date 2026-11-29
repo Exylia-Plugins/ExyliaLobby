@@ -38,6 +38,18 @@ public record TriggersSettings(
             return new Trigger(world, min, max, area, permission, cooldown, List.copyOf(lines), leaveActions);
         }
 
+        Trigger withLeaveActions(List<String> lines) {
+            return new Trigger(world, min, max, area, permission, cooldown, actions, List.copyOf(lines));
+        }
+
+        Trigger withPermission(String node) {
+            return new Trigger(world, min, max, area, node, cooldown, actions, leaveActions);
+        }
+
+        Trigger withPlace(String newWorld, String newMin, String newMax) {
+            return new Trigger(newWorld, newMin, newMax, area, permission, cooldown, actions, leaveActions);
+        }
+
         Trigger withCooldown(Duration time) {
             return new Trigger(world, min, max, area, permission, time, actions, leaveActions);
         }

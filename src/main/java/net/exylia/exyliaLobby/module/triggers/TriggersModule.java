@@ -2,7 +2,14 @@ package net.exylia.exyliaLobby.module.triggers;
 
 import net.exylia.exyliaLobby.module.LobbyContext;
 import net.exylia.exyliaLobby.module.LobbyModule;
+import net.exylia.exyliaLobby.config.LobbyMessages;
 import net.exylia.exyliaLobby.module.shared.AdminScreens;
+import net.exylia.exyliaLobby.module.shared.Cards;
+import net.exylia.exyliaLobby.module.shared.Panel;
+import net.exylia.lib.text.Lore;
+import net.exylia.lib.util.teleport.Teleports;
+import org.bukkit.Bukkit;
+import org.bukkit.World;
 import net.exylia.lib.config.ConfigFile;
 import net.exylia.lib.interaction.Click;
 import net.exylia.lib.interaction.Interaction;
@@ -182,79 +189,217 @@ public final class TriggersModule extends LobbyModule implements Listener {
         return true;
     }
 
+    private net.exylia.exyliaLobby.config.ModuleNames.Info names() {
+        return context.hub().names().of(ID);
+    }
+
+    @Override
+    public @NotNull List<Panel.Card> hubCards(@NotNull Player viewer, @NotNull Runnable hub) {
+        TriggersMessages text = messages.get();
+        LobbyMessages.Admin shared = context.messages().get().admin();
+        Lore lore = Lore.of(Lore.Tone.PRIMARY).subtitle(text.listKind()).section(shared.information());
+        text.triggersText().forEach(lore::text);
+        lore.section("✦", shared.status()).stat("map", "info", text.triggersCount(), String.valueOf(settings.get().list().size()))
+                .action(shared.open());
+        return List.of(Panel.Card.of("STONE_BUTTON", Lore.name(Lore.Tone.PRIMARY, names().name(), text.triggersName()), lore.lines(),
+                (who, click) -> openAdmin(who, hub)));
+    }
+
     @Override
     public void openAdmin(@NotNull Player viewer, @NotNull Runnable back) {
         this.back = back;
         TriggersMessages text = messages.get();
-        screens.open(viewer, back, "Modules", text.listTitle(), text.listKind(), List.of(
-                new AdminScreens.Add("STONE_BUTTON", text.addBlockTitle(), text.addBlockText(), text.addBlockClick(), text.addBlockNext(),
+        screens.open(viewer, back, names().name(), text.listTitle(), text.listKind(), List.of(
+                new AdminScreens.Add("STONE_BUTTON", text.addBlockTitle(), text.addBlockText(), text.addBlockClick(), "",
                         admin -> add(admin, false)),
-                new AdminScreens.Add("GLASS", text.addAreaTitle(), text.addAreaText(), text.addAreaClick(), text.addAreaNext(),
+                new AdminScreens.Add("GLASS", text.addAreaTitle(), text.addAreaText(), text.addAreaClick(), "",
                         admin -> add(admin, true))),
                 this::rows);
+    }
+
+    private String place(TriggersSettings.Trigger trigger) {
+        return trigger.world() + " " + trigger.min() + (trigger.area() ? " → " + trigger.max() : "");
+    }
+
+    private String actionCount(TriggersSettings.Trigger trigger) {
+        int count = trigger.actions().size() + trigger.leaveActions().size();
+        return count == 0 ? messages.get().noActions() : "{info}" + count;
+    }
+
+    private String cooldownText(TriggersSettings.Trigger trigger) {
+        return "{info}" + TimeFormats.render(trigger.cooldown() == null ? 0 : trigger.cooldown().toMillis() / 1000.0, TimeFormats.Style.PRECISE);
+    }
+
+    private String permissionText(TriggersSettings.Trigger trigger) {
+        return trigger.permission().isBlank() ? messages.get().everyone() : "{info}" + trigger.permission();
     }
 
     private List<UiEntry> rows() {
         TriggersMessages text = messages.get();
         List<UiEntry> rows = new ArrayList<>();
-        settings.get().list().forEach((id, trigger) -> {
-            String place = "{info}" + trigger.world() + " " + trigger.min() + (trigger.area() ? " → " + trigger.max() : "");
-            int count = trigger.actions().size() + trigger.leaveActions().size();
-            rows.add(AdminScreens.row(id, trigger.area() ? "GLASS" : "STONE_BUTTON", id,
-                    trigger.area() ? text.areaSubtitle() : text.blockSubtitle(), List.of(
-                            AdminScreens.stat("map", text.labelPlace(), place),
-                            AdminScreens.stat("book", text.labelActions(), count == 0 ? text.noActions() : "{info}" + count),
-                            AdminScreens.stat("clock", text.labelCooldown(), "{info}" + TimeFormats.render(
-                                    trigger.cooldown() == null ? 0 : trigger.cooldown().toMillis() / 1000.0, TimeFormats.Style.PRECISE)),
-                            AdminScreens.stat("locked", text.labelPermission(),
-                                    trigger.permission().isBlank() ? text.everyone() : "{info}" + trigger.permission())),
-                    text.clicks(), false));
-        });
+        settings.get().list().forEach((id, trigger) ->
+                rows.add(AdminScreens.row(id, trigger.area() ? "GLASS" : "STONE_BUTTON", id,
+                        trigger.area() ? text.areaSubtitle() : text.blockSubtitle(), List.of(
+                                AdminScreens.stat("map", text.labelPlace(), "{info}" + place(trigger)),
+                                AdminScreens.stat("book", text.labelActions(), actionCount(trigger)),
+                                AdminScreens.stat("clock", text.labelCooldown(), cooldownText(trigger)),
+                                AdminScreens.stat("locked", text.labelPermission(), permissionText(trigger))),
+                        List.of(screens.openLine()), false)));
         return rows;
     }
 
     private void click(Player viewer, String click, String id) {
-        TriggersSettings.Trigger trigger = settings.get().list().get(id);
-        if (trigger == null) return;
+        if (settings.get().list().containsKey(id)) openTrigger(viewer, id);
+    }
+
+    /** One trigger's screen: its actions, cooldown, permission, place, a way to it and a way to delete it. */
+    private void openTrigger(Player viewer, String id) {
+        Panel.open(plugin(), viewer, () -> triggerSpec(viewer, id));
+    }
+
+    private Panel.Spec triggerSpec(Player viewer, String id) {
         TriggersMessages text = messages.get();
-        Runnable reopen = () -> openAdmin(viewer, back);
-        switch (click) {
-            case "left" -> {
-                viewer.closeInventory();
-                screens.inputs().answered(viewer, screens.inputs().text(viewer, text.promptAction()).maxLength(256).transports(AdminScreens.NO_SCREEN).open(),
-                        line -> {
-                            if (!line.isBlank()) {
-                                List<String> lines = new ArrayList<>(trigger.actions());
-                                lines.add(line.trim());
-                                change(viewer, id, current -> current.withActions(lines));
-                            }
-                            reopen.run();
-                        }, reopen);
-            }
-            case "right" -> {
-                viewer.closeInventory();
-                screens.inputs().answered(viewer, screens.inputs().duration(viewer, text.promptCooldown())
-                                .atLeast(Duration.ZERO).defaultValue(trigger.cooldown()).transports(AdminScreens.NO_SCREEN).open(),
-                        time -> {
-                            change(viewer, id, current -> current.withCooldown(time));
-                            reopen.run();
-                        }, reopen);
-            }
-            case "turn" -> {
-                if (trigger.actions().isEmpty()) return;
-                change(viewer, id, current -> current.withActions(current.actions().subList(0, current.actions().size() - 1)));
-                screens.update(viewer);
-            }
-            case "shift" -> screens.confirm(viewer, Values.of("trigger", id).apply(text.confirmRemove()), () -> {
-                save(list -> {
-                    list.remove(id);
-                    return list;
-                });
-                send(viewer, text.removed(), Values.of("trigger", id));
-            }, reopen);
-            default -> {
+        LobbyMessages.Admin shared = context.messages().get().admin();
+        TriggersSettings.Trigger trigger = settings.get().list().getOrDefault(id, new TriggersSettings.Trigger());
+        Runnable reopen = () -> openTrigger(viewer, id);
+        Runnable list = () -> openAdmin(viewer, back);
+        String kind = trigger.area() ? text.areaSubtitle() : text.blockSubtitle();
+
+        Lore head = Lore.of(Lore.Tone.PRIMARY).subtitle(kind).section(shared.information());
+        (trigger.area() ? text.headerAreaText() : text.headerBlockText()).forEach(head::text);
+        head.section("✦", shared.status()).stat("map", "info", text.labelPlace(), place(trigger));
+        Panel.Card header = Panel.Card.of(trigger.area() ? "GLASS" : "STONE_BUTTON",
+                Lore.name(Lore.Tone.PRIMARY, text.listKind(), id), head.lines(), null);
+
+        List<Panel.Card> cards = new ArrayList<>();
+        cards.add(Cards.setting(shared, "WRITABLE_BOOK", text.listKind(), text.actionsName(), text.settingKind(),
+                trigger.area() ? text.actionsAreaText() : text.actionsText(),
+                "book", text.labelActions(), "info", String.valueOf(trigger.actions().size()), text.actionsClick(),
+                (who, click) -> askLine(who, text.promptAction(), line -> change(who, id, current -> {
+                    List<String> lines = new ArrayList<>(current.actions());
+                    lines.add(line);
+                    return current.withActions(lines);
+                }), reopen)));
+        if (!trigger.actions().isEmpty()) {
+            cards.add(undoCard(shared, text, text.undoName(), trigger.actions(), who -> {
+                change(who, id, current -> current.withActions(current.actions().subList(0, current.actions().size() - 1)));
+                Panel.refresh(plugin(), who);
+            }));
+        }
+        if (trigger.area()) {
+            cards.add(Cards.setting(shared, "OAK_DOOR", text.listKind(), text.leaveName(), text.settingKind(), text.leaveText(),
+                    "book", text.labelActions(), "info", String.valueOf(trigger.leaveActions().size()), text.actionsClick(),
+                    (who, click) -> askLine(who, text.promptAction(), line -> change(who, id, current -> {
+                        List<String> lines = new ArrayList<>(current.leaveActions());
+                        lines.add(line);
+                        return current.withLeaveActions(lines);
+                    }), reopen)));
+            if (!trigger.leaveActions().isEmpty()) {
+                cards.add(undoCard(shared, text, text.undoLeaveName(), trigger.leaveActions(), who -> {
+                    change(who, id, current -> current.withLeaveActions(current.leaveActions().subList(0, current.leaveActions().size() - 1)));
+                    Panel.refresh(plugin(), who);
+                }));
             }
         }
+        cards.add(Cards.setting(shared, "CLOCK", text.listKind(), text.labelCooldown(), text.settingKind(), text.cooldownText(),
+                "clock", text.labelCooldown(), "letters", cooldownText(trigger), shared.change(),
+                (who, click) -> {
+                    who.closeInventory();
+                    screens.inputs().answered(who, screens.inputs().duration(who, text.promptCooldown())
+                                    .atLeast(Duration.ZERO).defaultValue(trigger.cooldown()).transports(AdminScreens.NO_SCREEN).open(),
+                            time -> {
+                                change(who, id, current -> current.withCooldown(time));
+                                reopen.run();
+                            }, reopen);
+                }));
+        cards.add(Cards.setting(shared, "NAME_TAG", text.listKind(), text.labelPermission(), text.settingKind(), text.permissionText(),
+                "locked", text.labelPermission(), "letters", permissionText(trigger), shared.change(),
+                (who, click) -> {
+                    who.closeInventory();
+                    screens.inputs().answered(who, screens.inputs().text(who, text.promptPermission()).maxLength(128)
+                                    .transports(AdminScreens.NO_SCREEN).open(),
+                            line -> {
+                                // "none" or "-" clears it; anything else is the permission node.
+                                String node = line.trim();
+                                change(who, id, current -> current.withPermission(node.equals("-") || node.equalsIgnoreCase("none") ? "" : node));
+                                reopen.run();
+                            }, reopen);
+                }));
+        if (cards.size() < 7) {
+            cards.add(Cards.setting(shared, "GOLDEN_AXE", text.listKind(), text.labelPlace(), text.settingKind(),
+                    trigger.area() ? text.placeAreaText() : text.placeBlockText(),
+                    "map", text.labelPlace(), "info", place(trigger), text.placeClick(),
+                    (who, click) -> replace(who, id, trigger.area(), reopen)));
+        }
+
+        World world = Bukkit.getWorld(trigger.world());
+        int[] min = coordinates(trigger.min());
+        int[] max = coordinates(trigger.max());
+        Panel.Card teleport = world == null || min == null || max == null ? null : Cards.teleport(shared, text.listKind(), who -> {
+            who.closeInventory();
+            Location target = new Location(world, (min[0] + max[0]) / 2.0 + 0.5, Math.max(min[1], max[1]) + 1,
+                    (min[2] + max[2]) / 2.0 + 0.5, who.getLocation().getYaw(), who.getLocation().getPitch());
+            Teleports.of(plugin()).to(who, target).warmup(0).start();
+        });
+        Panel.Card delete = Cards.delete(shared, text.listKind(), text.deleteText(),
+                who -> screens.confirm(who, Values.of("trigger", id).apply(text.confirmRemove()), () -> {
+                    save(map -> {
+                        map.remove(id);
+                        return map;
+                    });
+                    send(who, text.removed(), Values.of("trigger", id));
+                    list.run();
+                }, reopen));
+        return new Panel.Spec(Values.of("trigger", id).apply(text.detailTitle()), header, cards, teleport,
+                Cards.back(shared, text.listTitle(), who -> list.run()), delete);
+    }
+
+    /** The card that drops the last line of a list, showing which line that is. */
+    private Panel.Card undoCard(LobbyMessages.Admin shared, TriggersMessages text, String name, List<String> lines,
+                                java.util.function.Consumer<Player> run) {
+        Lore lore = Lore.of(Lore.Tone.WARNING).subtitle(text.settingKind()).section(shared.information());
+        text.undoText().forEach(lore::text);
+        lore.section("✦", shared.status()).stat("book", "letters", text.undoLast(), "{highlight}" + lines.get(lines.size() - 1))
+                .action(text.undoClick());
+        return Panel.Card.of("BARRIER", Lore.name(Lore.Tone.WARNING, text.listKind(), name), lore.lines(), (who, click) -> run.accept(who));
+    }
+
+    /** Asks one line of text; blank adds nothing. */
+    private void askLine(Player viewer, String prompt, java.util.function.Consumer<String> line, Runnable reopen) {
+        viewer.closeInventory();
+        screens.inputs().answered(viewer, screens.inputs().text(viewer, prompt).maxLength(256).transports(AdminScreens.NO_SCREEN).open(),
+                answer -> {
+                    if (!answer.isBlank()) line.accept(answer.trim());
+                    reopen.run();
+                }, reopen);
+    }
+
+    /** Moves a trigger to a new block or area; its actions stay. */
+    private void replace(Player admin, String id, boolean area, Runnable reopen) {
+        TriggersMessages text = messages.get();
+        admin.closeInventory();
+        if (area) {
+            setup(admin, reopen).area(text.wizardArea(), result -> {
+                var a = result.first();
+                var b = result.second();
+                move(admin, id, result.world().fallbackName(), a.x() + " " + a.y() + " " + a.z(), b.x() + " " + b.y() + " " + b.z());
+                reopen.run();
+            });
+        } else {
+            setup(admin, reopen).block(text.wizardBlock(), at -> {
+                String corner = at.getBlockX() + " " + at.getBlockY() + " " + at.getBlockZ();
+                move(admin, id, at.getWorld().getName(), corner, corner);
+                reopen.run();
+            });
+        }
+    }
+
+    private void move(Player admin, String id, String world, String min, String max) {
+        save(map -> {
+            map.computeIfPresent(id, (key, old) -> old.withPlace(world, min, max));
+            return map;
+        });
+        send(admin, messages.get().changed(), Values.of("trigger", id));
     }
 
     private void add(Player admin, boolean area) {
@@ -292,7 +437,7 @@ public final class TriggersModule extends LobbyModule implements Listener {
             return map;
         });
         send(admin, messages.get().added(), Values.of("trigger", id));
-        reopen.run();
+        openTrigger(admin, id);
     }
 
     private void change(Player viewer, String id, UnaryOperator<TriggersSettings.Trigger> edit) {
