@@ -1,0 +1,59 @@
+# Linia widoczna dla wszystkich, gdy gracz dołącza. %player% to jego nick. Puste nic nie wyświetla.
+join: '{letters_black}[{success}+{letters_black}] {letters}%player%'
+
+# Linia widoczna dla wszystkich, gdy gracz opuszcza serwer.
+leave: '{letters_black}[{error}-{letters_black}] {letters}%player%'
+
+# Zastępuje linię dołączenia, gdy gracz wchodzi po raz pierwszy. Puste używa zwykłej.
+first-join: '{letters_black}[{success}+{letters_black}] {highlight}%player%{letters} dołączył(a) po raz pierwszy.'
+
+# Wyświetla się samemu graczowi chwilę po dołączeniu: tytuł i krótki dźwięk.
+welcome:
+  # Duży tekst na środku ekranu. Usuń, aby nic nie wyświetlać.
+  title:
+    # Obsługuje kolory, np. {primary}, i placeholdery, np. %player_name%.
+    text: '{primary}&lWITAJ'
+    subtitle: '{letters}%player%'
+    # Odczytuje też zapisany czas: 30s, 1m30s.
+    fade-in: 0.3
+    # Sekundy, przez które jest w pełni widoczny. 0 utrzymuje go, dopóki coś go nie zatrzyma.
+    # Odczytuje też zapisany czas: 30s, 1m30s.
+    stay: 2.5
+    fade-out: 0.6
+    # auto, seconds, tenths, hundredths, clock, full, compact lub precise.
+    time-style: auto
+  # Dźwięk do odtworzenia.
+  sound:
+    # ENTITY_PLAYER_LEVELUP lub klucz, np. minecraft:entity.player.levelup.
+    name: ENTITY_EXPERIENCE_ORB_PICKUP
+    # Powyżej 1.0 nie jest głośniejszy, tylko słychać go dalej.
+    volume: 0.5
+    # Od 0.5 do 2.0.
+    pitch: 1.4
+    # MASTER, MUSIC, RECORDS, WEATHER, BLOCKS, HOSTILE, NEUTRAL, PLAYERS, AMBIENT lub VOICE.
+    category: MASTER
+  action-bar:
+    text: ''
+    duration: 3.0
+    time-style: auto
+  boss-bar:
+    text: ''
+    colour: PURPLE
+    overlay: PROGRESS
+    count-up: 0.0
+    progress: 1.0
+    time-style: auto
+  particle:
+    name: ''
+    count: 1
+    spread: 0.0
+    speed: 0.0
+  firework:
+    colours: []
+    fades: []
+    shape: BALL
+    flicker: false
+    trail: false
+
+# Linie czatu wysyłane graczowi chwilę po dołączeniu, po jednej w wierszu. %player% to jego nick.
+motd: []

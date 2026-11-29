@@ -1,0 +1,66 @@
+# Wiersze czatu. %server% to nazwa serwera z katalogu (lub jego ID).
+connecting: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Łączenie z %server%{letters}...'
+offline: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}%server%{error} jest teraz offline.'
+no-permission: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Nie możesz wejść na %server%{error}.'
+here: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Jesteś już na %server%{warning}.'
+unreachable: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Sieć jest niedostępna. Spróbuj ponownie za chwilę.'
+unknown-server: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Ten serwer nie jest skonfigurowany.'
+
+# Wiersze karty serwera. Statusy i podpowiedź kliknięcia (dwa wiersze, połączone przez <nl>).
+status-online: '{success}Online'
+status-offline: '{error}Offline'
+status-unknown: '{muted}Brak danych'
+click-join: '{info}{icon:click} Kliknij, aby wejść<nl>{letters_black}Przeniesiemy cię od razu.'
+click-locked: '{warning}{icon:locked} Zablokowane<nl>{letters_black}Potrzebujesz rangi, aby wejść.'
+click-offline: '{error}{icon:off} Offline<nl>{letters_black}Spróbuj ponownie za chwilę.'
+click-here: '{success}{icon:on} Jesteś tutaj<nl>{letters_black}Wybierz inne lobby, aby się przenieść.'
+no-lobbies: '{warning}{icon:warning} Brak lobby<nl>{letters_black}Poproś admina o ich dodanie.'
+lobbies-next: '{info}{icon:click} Kliknij, aby otworzyć<nl>{letters_black}Wybierz lobby, w którym grasz.'
+
+# Widok admina
+list-title: Selector
+list-kind: Portal serwera
+subtitle-portal: Portal serwera
+label-server: Serwer
+label-place: Miejsce
+label-size: Rozmiar
+server-missing: '{error}Brak w katalogu'
+add-portal-title: Portal
+add-portal-text:
+- ' {letters}Zaznacz obszar w świecie;'
+- ' {letters}potem wybierzesz jego serwer.'
+add-portal-click: Kliknij, aby utworzyć
+portals-name: Portale
+portals-text:
+- Obszary, które wysyłają graczy
+- na inny serwer.
+portals-count: Portale
+detail-title: '{primary}&lPORTAL {letters_black}» {highlight}%portal%'
+setting-kind: Ustawienie portalu
+header-text:
+- Wysyła każdego, kto wejdzie
+- w jego obszar, na serwer.
+server-text:
+- Serwer z katalogu,
+- na który wysyła.
+area-text:
+- Obszar, do którego wchodzą gracze.
+- Zaznacz go ponownie, aby go przenieść.
+area-click: Kliknij, aby zaznaczyć ponownie
+outline-name: Obrys
+outline-text:
+- Rysuje obszar cząsteczkami,
+- aby było widać jego krawędzie.
+outline-click: Kliknij, aby pokazać
+delete-text:
+- Usuwa portal i
+- jego obszar.
+prompt-server: '{letters}Na jaki serwer wysyłać graczy?'
+no-servers: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Najpierw dodaj serwer do katalogu (modules/selector/config.yml).'
+added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} dodano.'
+removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} usunięto.'
+changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} wysyła teraz graczy na %server%{letters}.'
+confirm-remove: 'Na pewno {highlight}usunąć{letters} %what%?'
+
+# To, co kreatory nazywają na ekranie (zwykły tekst, bez kolorów).
+wizard-portal: Portal

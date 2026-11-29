@@ -1,0 +1,16 @@
+# Gracz próbował pisać, mimo że czat jest zablokowany
+locked: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Czat jest zablokowany.'
+
+# Gracz napisał zbyt wcześnie. %time% to pozostały czas oczekiwania.
+slow-denied: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Zaczekaj {highlight}%time%{error}, zanim znów napiszesz.'
+
+# Wysyłane do lobby, gdy czat zostaje zablokowany lub odblokowany. %player% to osoba, która to zrobiła.
+lock-on: '%prefix% {highlight}%player%{letters} zablokował(a) czat.'
+lock-off: '%prefix% {highlight}%player%{letters} odblokował(a) czat.'
+
+# Wysyłane do lobby, gdy zmienia się tryb powolny. %seconds% to nowe opóźnienie.
+slow-on: '%prefix% {letters}Tryb powolny włączony: jedna wiadomość co {highlight}%seconds%s{letters}.'
+slow-off: '%prefix% {letters}Tryb powolny wyłączony.'
+
+# Wysyłane do lobby po wyczyszczeniu czatu
+cleared: '%prefix% {letters}Czat został wyczyszczony.'

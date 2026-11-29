@@ -1,0 +1,82 @@
+# Jeden wpis na id modułu: jego nazwa i krótki opis (dwie lub trzy linie po ok. 30 znaków).
+modules:
+  spawn:
+    name: Spawn
+    description:
+    - 'Punkt spawnu, /spawn, powrót'
+    - 'z próżni i odrodzenie.'
+  state:
+    name: Stan gracza
+    description:
+    - 'Tryb gry, życie, głód,'
+    - 'efekty, godzina i pogoda.'
+  protection:
+    name: Ochrona
+    description:
+    - 'Bez budowania, obrażeń, dropów,'
+    - 'mobów, ognia i eksplozji.'
+  join:
+    name: Wejście i wyjście
+    description:
+    - 'Wiadomości, tytuł powitalny'
+    - 'i komendy przy wejściu/wyjściu.'
+  hotbar:
+    name: Hotbar
+    description:
+    - 'Przedmioty otwierające menu,'
+    - 'wysyłające na serwery lub komendy.'
+  movement:
+    name: Ruch
+    description:
+    - 'Podwójny skok i'
+    - 'platformy przyspieszające.'
+  triggers:
+    name: 'Wyzwalacze'
+    description:
+    - 'Przyciski, płyty naciskowe i obszary'
+    - 'wykonujące akcje.'
+  visibility:
+    name: Widoczność
+    description:
+    - 'Gracze wybierają, kogo'
+    - 'widzą w lobby.'
+  selector:
+    name: Wybór serwera
+    description:
+    - 'Serwery i lobby z licznikiem'
+    - 'na żywo i portalami.'
+  games:
+    name: Gry
+    description:
+    - 'Wszystkie gry z pluginów Exylia'
+    - 'na jednym ekranie.'
+  hud:
+    name: HUD
+    description:
+    - 'Nagłówek i stopka listy'
+    - 'oraz ogłoszenia.'
+  pvp:
+    name: PvP w lobby
+    description:
+    - 'Dobądź miecza i walcz'
+    - 'z każdym, kto też chce.'
+  parkour:
+    name: Parkour
+    description:
+    - 'Trasy, parkour bez końca'
+    - 'i rankingi.'
+  gadgets:
+    name: Gadżety
+    description:
+    - 'Hak, perła Endu, pistolet'
+    - 'na farbę i więcej.'
+  chat:
+    name: Czat
+    description:
+    - 'Blokada czatu, tryb powolny'
+    - 'i czyszczenie czatu.'
+  onboarding:
+    name: Wprowadzenie
+    description:
+    - 'Wysyła nowych graczy'
+    - 'do ExyliaJourney.'

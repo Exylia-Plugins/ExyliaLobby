@@ -1,0 +1,95 @@
+# Boss bary podczas zakładania lub zdejmowania zestawu. %time% to pozostały czas.
+equip-bar: '{success}&lZAKŁADANIE {letters_black}» {letters}Trzymaj miecz w dłoni {letters_black}({info}%time%{letters_black})'
+unequip-bar: '{error}&lWYCHODZENIE {letters_black}» {letters}Trzymaj miecz schowany {letters_black}({info}%time%{letters_black})'
+
+# Tytuły: gdy zestaw zaczyna być zakładany i gdy już jest założony. Puste nie pokazuje żadnego.
+equip-title: '{success}&lPVP'
+equip-subtitle: '{letters}Trzymaj miecz w dłoni, aby walczyć'
+kit-on-title: '{success}&lDO WALKI'
+kit-on-subtitle: '{letters}Twój zestaw jest założony'
+
+# Linie czatu. %time% to pozostały czas walki; %victim%, %killer% i %streak% określają walkę.
+equipped: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {success}Jesteś w walce.{letters} Trafić cię może tylko ten, kto trzyma miecz w dłoni.'
+unequipped: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Opuściłeś walkę i odzyskałeś swoje rzeczy.'
+tagged: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Jesteś w walce jeszcze przez {highlight}%time%{error}. Trzymaj miecz w dłoni.'
+no-permission: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Nie możesz walczyć w lobby.'
+busy-elsewhere: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Nie możesz walczyć, gdy robisz coś innego.'
+killer: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Pokonałeś gracza {highlight}%victim%{letters}. Seria {accent}%streak%{letters}.'
+victim: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {letters}Pokonał cię {highlight}%killer%{letters}.'
+quit-killer: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%victim%{letters} opuścił serwer w trakcie walki. Seria {accent}%streak%{letters}.'
+streak-reward: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {success}Nagroda za serię{letters} za {accent}%streak%{letters} zabójstw.'
+
+# Miecz, który wszyscy noszą w lobby: jego nazwa i opis karty.
+sword-name: '{letters}PvP {letters_black}▸ <gradient:{error}:{error_light}>Miecz</gradient>'
+sword-lore:
+- '{letters_black}PvP w lobby'
+- ''
+- '{error}✎ Informacje'
+- ' {letters}Trzymaj go w dłoni, aby walczyć z'
+- ' {letters}każdym, kto robi to samo.'
+- ''
+- '{error}{icon:click} Trzymaj, aby walczyć'
+- '{letters_black}Twój zestaw zostanie założony po krótkim czasie.'
+
+# Hologram rankingu. %rank%, %name% i %kills% wypełniają każdy wiersz.
+board-title: '{primary}&lRANKING ZABÓJSTW'
+board-row: '{highlight}%rank%. {letters}%name% {letters_black}· {info}%kills%'
+board-empty: '{muted}Nikt jeszcze nie wygrał walki.'
+
+# Co zwraca placeholder rankingu dla miejsca, którego nikt jeszcze nie zajmuje.
+top-empty: '-'
+
+# Ekran admina: strefy.
+list-title: PvP w lobby
+list-kind: Strefa PvP
+subtitle-zone: Strefa PvP
+label-place: Miejsce
+label-size: Rozmiar
+label-state: Stan
+state-set: '{success}{icon:on} Ustawione'
+state-unset: '{warning}{icon:warning} Nieustawione'
+add-zone-title: Nowa strefa
+add-zone-text:
+- ' {letters}Tworzy strefę PvP: wybierz obszar,'
+- ' {letters}w którym zakładany jest zestaw.'
+add-zone-click: Kliknij, aby wybrać obszar
+zones-name: Strefy
+zones-text:
+- ' {letters}Obszary, w których zakładany jest zestaw,'
+- ' {letters}gdy gracze do nich wchodzą.'
+zones-count: Strefy
+respawn-name: Punkt odradzania
+respawn-text:
+- ' {letters}Miejsce, w którym odradza się poległy gracz:'
+- ' {letters}idź tam, spójrz we wskazanym kierunku i'
+- ' {letters}użyj {highlight}Shift + klik{letters}.'
+respawn-click: Kliknij, aby ustawić tutaj
+board-name: Tablica rankingu
+board-text:
+- ' {letters}Hologram rankingu zabójstw.'
+- ' {letters}Kliknij blok, na którym ma stać.'
+board-click: Kliknij, aby umieścić
+detail-title: Strefa %zone%
+setting-kind: Ustawienie PvP
+header-text:
+- ' {letters}Wejście zakłada zestaw;'
+- ' {letters}wyjście go zdejmuje.'
+outline-name: Obrys
+outline-text:
+- ' {letters}Pokazuje krawędzie obszaru, abyś'
+- ' {letters}widział, gdzie się kończy.'
+outline-click: Kliknij, aby pokazać
+delete-text:
+- ' {letters}Usuwa tę strefę. Gracze w środku'
+- ' {letters}zachowają swój zestaw, dopóki'
+- ' {letters}jej nie opuszczą.'
+
+# Nazwy wyświetlane na ekranie przez kreatory (zwykły tekst, bez kolorów).
+wizard-zone: Strefa PvP
+wizard-respawn: Odradzanie PvP
+wizard-board: Ranking PvP
+added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} dodano.'
+removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} usunięto.'
+confirm-remove: 'Usunąć {highlight}%what%{letters}?'
+spawn-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Odradzanie PvP ustawione tam, gdzie stałeś.'
+board-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Hologram rankingu umieszczony na klikniętym bloku.'

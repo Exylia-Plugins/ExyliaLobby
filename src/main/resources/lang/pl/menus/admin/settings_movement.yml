@@ -1,0 +1,125 @@
+# NIE EDYTUJ — GENEROWANE PONOWNIE PRZY KAŻDYM STARCIE.
+#
+# Ustawienia ruchu, które dostrajasz jako admin. Wszystko inne znajduje się w
+# modules/movement/config.yml.
+
+title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Ruch"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: RABBIT_FOOT
+    name: "<gradient:{primary}:{secondary_light}>Ruch</gradient>"
+    lore:
+      - "{letters_black}Ustawienia ruchu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Podwójny skok: jak daleko"
+      - " {letters}i jak często rzuca."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Moduł{letters_black}: %movement_state%"
+      - ""
+      - "%movement_toggle%"
+    actions:
+      - 'exylialobby:module_toggle movement'
+
+  double-jump-enabled:
+    slot: 11
+    material: FEATHER
+    name: "{letters}Ruch {letters_black}▸ <gradient:{primary}:{secondary_light}>Podwójny skok</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ruchu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Naciśnij skok ponownie w powietrzu,"
+      - " {letters}aby skoczyć drugi raz."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %movement_double_jump_enabled%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %movement_double_jump_enabled_default%"
+      - ""
+      - "%movement_double_jump_enabled_click%"
+    actions:
+      - "exylialobby:setting movement double-jump.enabled"
+
+  double-jump-forward:
+    slot: 12
+    material: ARROW
+    name: "{letters}Ruch {letters_black}▸ <gradient:{primary}:{secondary_light}>Pchnięcie do przodu</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ruchu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Poziome pchnięcie w kierunku,"
+      - " {letters}w którym patrzy gracz."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Pchnięcie{letters_black}: %movement_double_jump_forward%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %movement_double_jump_forward_default%"
+      - ""
+      - "%movement_double_jump_forward_click%"
+    actions:
+      - "exylialobby:setting movement double-jump.forward"
+
+  double-jump-vertical:
+    slot: 14
+    material: SLIME_BALL
+    name: "{letters}Ruch {letters_black}▸ <gradient:{primary}:{secondary_light}>Pchnięcie w górę</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ruchu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Jak wysoko drugi skok"
+      - " {letters}wyrzuca gracza."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Pchnięcie{letters_black}: %movement_double_jump_vertical%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %movement_double_jump_vertical_default%"
+      - ""
+      - "%movement_double_jump_vertical_click%"
+    actions:
+      - "exylialobby:setting movement double-jump.vertical"
+
+  double-jump-cooldown:
+    slot: 15
+    material: CLOCK
+    name: "{letters}Ruch {letters_black}▸ <gradient:{primary}:{secondary_light}>Czas odnowienia</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ruchu"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Czas, zanim ten sam gracz może"
+      - " {letters}ponownie wykonać podwójny skok."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:clock} {letters}Oczekiwanie{letters_black}: %movement_double_jump_cooldown%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %movement_double_jump_cooldown_default%"
+      - ""
+      - "%movement_double_jump_cooldown_click%"
+    actions:
+      - "exylialobby:setting movement double-jump.cooldown"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Wstecz {letters_black}▸ <gradient:{error}:{error_light}>%back_name%</gradient>"
+    lore:
+      - "{error}{icon:click} Kliknij, aby wrócić"
+    actions:
+      - 'exylialobby:settings_back movement'

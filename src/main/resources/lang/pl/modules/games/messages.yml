@@ -1,0 +1,2 @@
+# Wyświetlane, gdy żaden plugin na tym serwerze nie oferuje jeszcze gry.
+empty: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Na tym serwerze nie ma jeszcze żadnych gier.'

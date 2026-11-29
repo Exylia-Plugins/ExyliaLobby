@@ -1,0 +1,13 @@
+# Domyślne teksty po polsku. Tylko klucze z tekstem; reszta ustawień pochodzi z rejestru.
+
+servers:
+  survival:
+    name: '{success}Przetrwanie'
+    description:
+    - ' {letters}Buduj, handluj i odkrywaj.'
+    - ' {letters}Twój świat, twoje zasady.'
+  minigames:
+    name: '{highlight}Minigry'
+    description:
+    - ' {letters}Szybkie rundy przeciwko'
+    - ' {letters}innym graczom.'

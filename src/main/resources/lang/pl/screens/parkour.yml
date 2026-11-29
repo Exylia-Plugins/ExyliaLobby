@@ -1,0 +1,19 @@
+# Słowa ekranu parkouru (screens/parkour.html), po jednym dla każdego t="key". Kolory jak {info} działają tutaj; zachowaj %placeholders%.
+title: '{info}Parkour'
+subtitle: 'Trasy i tryby bez końca · kliknij, aby zagrać'
+done: 'ukończone trasy'
+medals: 'medale'
+kind:
+  course: 'Trasa'
+  mode: 'Tryb bez końca'
+best: 'Rekord'
+medal: 'Medal'
+difficulty: 'Trudność'
+length: 'Długość'
+runs: 'Podejścia'
+cta: 'Graj'
+empty:
+  title: 'Brak parkouru'
+  hint: 'Admin dodaje trasy za pomocą /lobbyadmin'
+keys: 'Klik · graj   PPM · szczegóły i ranking'
+close: 'Zamknij'

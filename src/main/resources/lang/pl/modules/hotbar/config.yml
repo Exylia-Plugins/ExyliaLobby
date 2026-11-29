@@ -1,0 +1,71 @@
+# Domyślne teksty po polsku. Tylko klucze z tekstem; reszta ustawień pochodzi z rejestru.
+
+sets:
+  lobby:
+    items:
+      selector:
+        name: '{letters}Lobby {letters_black}▸ <gradient:{info}:{info_light}>Serwery</gradient>'
+        lore:
+        - '{letters_black}Wybór serwera'
+        - ''
+        - '{info}✎ Informacje'
+        - ' {letters}Wszystkie serwery sieci,'
+        - ' {letters}z graczami na żywo.'
+        - ''
+        - '{info}{icon:click} Kliknij, aby otworzyć'
+        - '{letters_black}Wybierz serwer, do którego dołączysz.'
+      games:
+        name: '{letters}Lobby {letters_black}▸ <gradient:{success}:{success_light}>Gry</gradient>'
+        lore:
+        - '{letters_black}Gry'
+        - ''
+        - '{success}✎ Informacje'
+        - ' {letters}Wszystkie gry sieci,'
+        - ' {letters}gotowe do kolejki.'
+        - ''
+        - '{success}{icon:click} Kliknij, aby otworzyć'
+        - '{letters_black}Wybierz grę, w którą chcesz zagrać.'
+      parkour:
+        name: '{letters}Lobby {letters_black}▸ <gradient:{highlight}:{warning_light}>Parkour</gradient>'
+        lore:
+        - '{letters_black}Parkour'
+        - ''
+        - '{highlight}✎ Informacje'
+        - ' {letters}Trasy, twoje najlepsze czasy'
+        - ' {letters}i ranking każdej trasy.'
+        - ''
+        - '{highlight}{icon:click} Kliknij, aby otworzyć'
+        - '{letters_black}Wybierz trasę do przebiegnięcia.'
+      visibility:
+        name: '{letters}Lobby {letters_black}▸ <gradient:{info}:{info_light}>Gracze: %lobby_visibility_state%</gradient>'
+        lore:
+        - '{letters_black}Widoczność'
+        - ''
+        - '{info}✎ Informacje'
+        - ' {letters}Wybierz, kogo widzisz w lobby:'
+        - ' {letters}wszystkich, znajomych lub nikogo.'
+        - ''
+        - '{info}{icon:click} Kliknij, aby zmienić'
+        - '{letters_black}Działa natychmiast.'
+      gadgets:
+        name: '{letters}Lobby {letters_black}▸ <gradient:{accent}:{secondary_light}>Gadżety</gradient>'
+        lore:
+        - '{letters_black}Gadżety'
+        - ''
+        - '{accent}✎ Informacje'
+        - ' {letters}Kosmetyczne zabawki, by'
+        - ' {letters}umilić sobie czekanie.'
+        - ''
+        - '{accent}{icon:click} Kliknij, aby otworzyć'
+        - '{letters_black}Wybierz gadżet do użycia.'
+      profile:
+        name: '{letters}Lobby {letters_black}▸ <gradient:{primary}:{secondary_light}>Ustawienia</gradient>'
+        lore:
+        - '{letters_black}Twoje ustawienia'
+        - ''
+        - '{primary}✎ Informacje'
+        - ' {letters}Twoje preferencje, np. dla'
+        - ' {letters}czatu i ogłoszeń.'
+        - ''
+        - '{primary}{icon:click} Kliknij, aby otworzyć'
+        - '{letters_black}Zmiany są zapisywane dla ciebie.'

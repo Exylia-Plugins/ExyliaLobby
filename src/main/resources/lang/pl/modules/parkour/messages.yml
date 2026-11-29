@@ -1,0 +1,343 @@
+# /parkour bez dalszych argumentów. %courses% to lista tras, %command% to komenda.
+usage: '%prefix% {letters}Trasy: %courses%{letters}. Zagraj w jedną przez {highlight}/%command% <course>{letters} lub {highlight}/%command% endless{letters}.'
+unknown-course: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Nie ma trasy o nazwie {highlight}%course%{error}.'
+course-closed: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}{highlight}%course%{error} jest teraz zamknięta.'
+mode-off: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Ten tryb jest wyłączony.'
+
+# Tryb nieskończony bez skonfigurowanego obszaru
+no-area: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Nieskończony parkour nie ma jeszcze obszaru. Poproś o pomoc admina.'
+not-running: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Nie jesteś w żadnym parkourze.'
+
+# Zakończyłeś bieg przez /parkour leave lub przedmiot wyjścia
+left: '%prefix% {letters}Opuściłeś parkour.'
+
+# /parkour <trasa lub tryb> daleko od lobby lub gdy zatrzymuje cię inna aktywność (walka)
+not-in-lobby: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Parkour można rozpocząć tylko w lobby.'
+busy: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Dokończ to, co robisz, zanim rozpoczniesz parkour.'
+
+# Biegi na trasie. %course% to jej nazwa, %time% dotychczasowy czas, %checkpoint%/%total% postęp.
+start-title: '{primary}&l%course%'
+start-subtitle: '{letters}Start!'
+checkpoint-title: '{info}%checkpoint%{letters_black}/{info}%total%'
+
+# %delta% to jedna z linii różnicy poniżej: zielona, gdy jesteś przed swoim rekordem, czerwona, gdy za nim.
+checkpoint-subtitle: '{letters}%time% %delta%'
+delta-ahead: '{success}%delta%'
+delta-behind: '{error}%delta%'
+boss-bar: '{primary}%course% {letters_black}» {info}%time%'
+
+# Meta została osiągnięta bez wszystkich checkpointów
+missed-checkpoint: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Pominąłeś checkpoint. Zaliczaj wszystkie przed metą.'
+time-up: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Czas się skończył na trasie {highlight}%course%{error}.'
+
+# Meta poniżej minimalnego czasu trasy
+too-fast: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Ta meta była szybsza, niż pozwala ta trasa, więc się nie liczy.'
+
+# Linie czatu po mecie. %medal% to linia medalu poniżej lub pusto, %rank% to miejsce w rankingu.
+finished:
+- ''
+- '  {primary}&l%course% {letters_black}» {success}Ukończono'
+- '  {letters_black}· {letters}Czas{letters_black}: {info}%time% %record%'
+- '  {letters_black}· {letters}Rekord{letters_black}: {highlight}%best% {letters_black}(#%rank%) %medal%'
+- ''
+new-record: '{success}Nowy rekord!'
+no-record: ''
+medal-gold: '{highlight}Złoty medal'
+medal-silver: '{letters}Srebrny medal'
+medal-bronze: '{warning}Brązowy medal'
+
+# Brak miejsca w rankingu
+unranked: —
+
+# Nie udało się odczytać lub zapisać bazy danych, więc meta lub wynik nie zostały zapisane
+not-saved: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Nie udało się teraz zapisać twojego wyniku. Spróbuj za chwilę.'
+
+# Tryby nieskończone. %mode% to nazwa trybu poniżej, %score% to skoki, %left% to pozostały czas sprintu.
+endless-name: Nieskończony
+sprint-name: Sprint
+daily-name: Dzienny
+endless-boss-bar: '{primary}%mode% {letters_black}» {info}%score% {letters}skoków {letters_black}· {info}%time%'
+sprint-boss-bar: '{primary}%mode% {letters_black}» {info}%score% {letters}skoków {letters_black}· {warning}%left%'
+
+# Pokazywane, gdy ścieżka zmienia motyw. %theme% to nazwa motywu.
+theme-title: '%theme%'
+milestone-title: '{highlight}&l%score%'
+milestone-subtitle: '{letters}skoków z rzędu'
+
+# Linie czatu po zakończeniu biegu nieskończonego. %retry% to przycisk ponowienia poniżej.
+endless-ended:
+- ''
+- '  {primary}&l%mode% {letters_black}» {letters}Bieg zakończony'
+- '  {letters_black}· {letters}Punkty{letters_black}: {info}%score% {letters_black}w {info}%time% %record%'
+- '  {letters_black}· {letters}Rekord{letters_black}: {highlight}%best% {letters_black}(#%rank%)'
+- '  %retry%'
+- ''
+retry: <click:run_command:'/%command% %mode_id%'><hover:show_text:'{letters}Rozpocznij nową grę'>{success}&l[↻ JESZCZE RAZ]</hover></click>
+
+# Bieg zakończony z powodu czegoś niedozwolonego. %reason% to jeden z powodów poniżej.
+cheated: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Bieg zakończony: %reason%.'
+reasons:
+  flight: latanie
+  elytra: szybowanie
+  riptide: trójząb z nurtem
+  pearl: perła kresu
+  vehicle: jazda wierzchem lub pojazdem
+  game-mode: zmiana trybu gry
+  teleport: teleport
+  unconfirmed: nie udało się potwierdzić skoku
+
+# Twoje czasy na trasie zostały usunięte
+time-reset: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Twoje czasy na trasie {highlight}%course%{letters} zostały zresetowane.'
+
+# Komendy administracji pod /lobbyadmin parkour. %course% to ID.
+course-created: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Trasa {highlight}%course%{letters} utworzona.'
+course-exists: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Trasa o nazwie {highlight}%course%{error} już istnieje.'
+start-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Start trasy {highlight}%course%{letters} ustawiony.'
+checkpoint-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Checkpoint {highlight}%checkpoint%{letters} trasy {highlight}%course%{letters} dodany.'
+finish-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Meta trasy {highlight}%course%{letters} ustawiona.'
+course-deleted: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Trasa {highlight}%course%{letters} usunięta.'
+wrong-world: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}{highlight}%course%{error} znajduje się w świecie {highlight}%world%{error}. Ustaw tam lokalizacje.'
+
+# Etykieta nad promieniem następnego checkpointu. %checkpoint%/%total% to checkpoint, %distance% to odległość w metrach.
+beacon-label: '{letters}Checkpoint {info}%checkpoint%{letters_black}/{info}%total% {letters_black}· {info}%distance% m'
+
+# Kreatory: co pokazują na ekranie i o co pytają.
+wizard:
+  course: '{primary}&lNOWA TRASA {muted}%course%'
+  stand: '{warning}➥ {highlight}%step%{letters}: stań tam i {highlight}Shift + klik{letters}.'
+  more: Dodać checkpoint %checkpoint%? Odpowiedz nie, aby ustawić metę.
+  start: Start trasy
+  checkpoint: Checkpoint
+  finish: Meta trasy
+  kill: Blok śmierci
+  board: Ranking
+  area: Obszar nieskończony
+  area-start: Start nieskończony
+
+# Przedmioty noszone przez biegacza: powrót do ostatniego checkpointu, restart, wyjście.
+items:
+  checkpoint:
+    icon: LIGHT_WEIGHTED_PRESSURE_PLATE
+    name: '{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Checkpoint</gradient>'
+    lore:
+    - '{letters_black}Przedmiot biegu'
+    - ''
+    - '{primary}{icon:click} Kliknij, aby wrócić'
+    - '{letters_black}Do ostatniego zaliczonego checkpointu.'
+  restart:
+    icon: CLOCK
+    name: '{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Restart</gradient>'
+    lore:
+    - '{letters_black}Przedmiot biegu'
+    - ''
+    - '{primary}{icon:click} Kliknij, aby zrestartować'
+    - '{letters_black}Nowy bieg od startu.'
+  leave:
+    icon: BARRIER
+    name: '{letters}Parkour {letters_black}▸ <gradient:{error}:{error_light}>Wyjdź</gradient>'
+    lore:
+    - '{letters_black}Przedmiot biegu'
+    - ''
+    - '{error}{icon:click} Kliknij, aby wyjść'
+    - '{letters_black}Kończy bieg bez zapisywania.'
+
+# Rankingi na czacie i narzędzia administracji.
+tools:
+  # %board% to ID rankingu.
+  top-title: '%prefix% {primary}&l%board% {letters_black}» {letters}Ranking'
+
+  # %place%, %name% i %value% jednej linii.
+  top-line: '  {highlight}#%place% {letters_black}· {letters}%name% {letters_black}· {info}%value%'
+  top-empty: '%prefix% {letters}W tym rankingu nikogo jeszcze nie ma.'
+  unknown-board: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Nie ma rankingu o nazwie {highlight}%board%{error}.'
+
+  # Linie hologramu rankingu: tytuł i jedna linia na miejsce (do 10).
+  board-title: '{primary}&l%board%'
+  board-line: '{highlight}#%place% {letters}%name% {letters_black}· {info}%value%'
+  board-empty: '{letters_black}Jeszcze nikogo'
+  board-placed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Ranking {highlight}%board%{letters} umieszczony.'
+  kill-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}{highlight}%block%{letters} teraz cofa biegaczy trasy {highlight}%course%{letters} na start.'
+  medals-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Medale trasy {highlight}%course%{letters} ustawione.'
+
+  # Pytanie przed usunięciem trasy. %course% to ID.
+  confirm-delete: 'Usunąć %course% i jej ustawienia? Zapisane czasy zostają w bazie danych.'
+
+  # Pyta o nazwę obszaru.
+  prompt-area: Nazwa obszaru
+  area-saved: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Obszar nieskończony {highlight}%area%{letters} zapisany.'
+# Karty menu: linie danych, podtytuły, wiadomości i statusy. %tone% i %light% to kolory karty.
+screens:
+  'on': '{success}{icon:on} Włączone'
+  'off': '{error}{icon:off} Wyłączone'
+
+  # Wartość, która jeszcze nie istnieje: brak najlepszego czasu, brak miejsca.
+  none: '{muted}Jeszcze nie'
+
+  # Podtytuły kart. Ukończona trasa należy do ciebie, dlatego kolor sukcesu.
+  subtitle-course: '{letters_black}Trasa'
+  subtitle-course-done: '{success}Trasa · ukończona'
+  subtitle-endless: '{letters_black}Tryb nieskończony'
+  subtitle-sprint: '{letters_black}Tryb sprintu'
+  subtitle-daily: '{letters_black}Tryb dzienny'
+  subtitle-top: '{letters_black}Ranking · %board%'
+
+  # Nazwy kart: %subject% to trasa lub tryb; gradient otacza proste nazwy kolorem karty.
+  name-course: '{letters}Trasa {letters_black}▸ %subject%'
+  name-mode: '{letters}Tryb {letters_black}▸ %subject%'
+  name-row: '{letters}#%place% {letters_black}▸ %subject%'
+  gradient: <gradient:%tone%:%light%>%subject%</gradient>
+  label-rank: Miejsce
+  back-list: Trasy
+  label-today: Twoje miejsce dziś
+
+  # Etykiety sekcji na karcie.
+  label-info: '%tone%✎ Informacje'
+  label-status: '%tone%✦ Status'
+
+  # Czym jest trasa lub tryb, w jednej lub dwóch liniach. <nl> oddziela linie. %seconds% to czas trwania sprintu.
+  about-course: ' {letters}Wystartuj, dotrzyj do każdego checkpointu<nl> {letters}i {highlight}dobiegnij do mety jak najszybciej{letters}.'
+  about-endless: ' {letters}Skacz tak daleko, jak potrafisz.<nl> {letters}Twój wynik to liczba {highlight}skoków{letters}.'
+  about-sprint: ' {letters}Wykonaj jak najwięcej skoków<nl> {letters}w {highlight}%seconds% sekund{letters}.'
+  about-daily: ' {letters}Dziś ta sama droga dla wszystkich.<nl> {letters}Jeden ranking, {highlight}resetowany codziennie{letters}.'
+
+  # Linie danych: %value% to wartość.
+  stat-difficulty: '  {letters_black}· {warning}{icon:star} {letters}Trudność{letters_black}: {warning}%value%'
+  stat-best: '  {letters_black}· {info}{icon:clock} {letters}Najlepszy czas{letters_black}: {info}%value%'
+  stat-score: '  {letters_black}· {info}{icon:star} {letters}Najlepszy wynik{letters_black}: {info}%value%'
+  stat-medal: '  {letters_black}· {highlight}{icon:gold} {letters}Medal{letters_black}: %value%'
+  stat-rank: '  {letters_black}· {highlight}{icon:star} {letters}%label%{letters_black}: {highlight}%value%'
+  stat-finishes: '  {letters_black}· {success}{icon:book} {letters}Ukończenia{letters_black}: {success}%value%'
+  stat-checkpoints: '  {letters_black}· {info}{icon:info} {letters}Checkpointy{letters_black}: {info}%value%'
+
+  # Linie kliknięć karty listy (najpierw trasa, potem tryb).
+  click-course: '%tone%{icon:click} LPM {letters_black}· {letters}graj<nl>%tone%{icon:right_click} PPM {letters_black}· {letters}szczegóły<nl>{letters_black}Granie przenosi cię na start.'
+  click-mode: '%tone%{icon:click} LPM {letters_black}· {letters}graj<nl>%tone%{icon:right_click} PPM {letters_black}· {letters}ranking<nl>{letters_black}Granie przenosi cię do jego obszaru.'
+
+  # Twoje międzyczasy na ekranie szczegółów trasy: jedna linia na checkpoint, potem meta kontra złoty medal.
+  splits-none: ' {letters_black}Ukończ trasę, aby zapisać międzyczasy.'
+  split-line: '  {letters_black}· {info}{icon:clock} {letters}Checkpoint %number%{letters_black}: {info}%time%'
+  split-more: '  {letters_black}· {letters_black}i %more% więcej'
+  split-finish: '  {letters_black}· {highlight}{icon:clock} {letters}Meta{letters_black}: {info}%time% %medal%'
+  split-gold: '  {letters_black}· {highlight}{icon:gold} {letters}Złoto{letters_black}: {warning}%time% {letters_black}(%delta%{letters_black})'
+
+  # Nazwy okresów rankingu.
+  periods:
+    all: Cały czas
+    monthly: Miesięczny
+    weekly: Tygodniowy
+    daily: Dzienny
+
+  # Pytanie przed usunięciem twoich czasów. %course% to nazwa trasy.
+  confirm-reset: 'Usunąć twoje czasy na trasie %course%? Twoje miejsca w rankingach zostaną usunięte.'
+
+  # Ekrany administracji.
+  prompt-course: Nazwa trasy
+  prompt-difficulty: Trudność (Łatwa, Średnia, Trudna...)
+  prompt-gold: Czas złotego medalu w sekundach (0 = brak)
+  prompt-silver: Czas srebrnego medalu w sekundach (0 = brak)
+  prompt-bronze: Czas brązowego medalu w sekundach (0 = brak)
+  prompt-area: Nazwa obszaru
+  confirm-delete-area: 'Usunąć obszar nieskończony %area%?'
+  area-deleted: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Obszar nieskończony {highlight}%area%{letters} został usunięty.'
+  theme-toggled: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Motyw {highlight}%theme%{letters}: %state%{letters}.'
+  difficulty-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Trudność trasy {highlight}%course%{letters} ustawiona na {highlight}%difficulty%{letters}.'
+  enabled-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Trasa {highlight}%course%{letters}: %state%{letters}.'
+  not-ready: '{error}Wymaga startu i mety'
+  ready: '{success}Gotowe do gry'
+  placed: '{success}Ustawione'
+  not-placed: '{error}Nieustawione'
+  no-courses: '{muted}Brak kolejnych tras'
+  no-areas: '{muted}Brak kolejnych obszarów'
+
+# Ekrany administracji /lobbyadmin: listy tras, obszarów i motywów.
+staff:
+  title-courses: Trasy
+  kind-course: Trasa
+  title-areas: Obszary nieskończone
+  kind-area: Obszar
+  title-themes: Motywy
+  kind-theme: Motyw
+
+  # Podtytuły wierszy.
+  subtitle-course-ready: Trasa · gotowa
+  subtitle-course-setup: Trasa · brak konfiguracji
+  subtitle-area: Obszar nieskończony
+  subtitle-theme: Motyw nieskończony
+
+  # Etykiety danych wierszy.
+  label-difficulty: Trudność
+  label-checkpoints: Checkpointy
+  label-state: Status
+  label-world: Świat
+  label-start: Start
+  label-floor: Podłoże
+  label-heading: Kierunek
+  headings:
+  - Wschód
+  - Południe
+  - Zachód
+  - Północ
+  hub-kind: Zawartość parkouru
+  hub-courses-text:
+  - Trasy, które przechodzą gracze,
+  - z checkpointami i medalami.
+  hub-areas-text:
+  - Strefy, w których rysowane są
+  - biegi nieskończone.
+  hub-themes-text:
+  - Palety bloków, którymi rysowane są
+  - ścieżki nieskończone.
+
+  # Linie kliknięć wierszy, po jednej na linię.
+  # Przyciski dodawania każdej listy (sloty 45 i 46).
+  create-course:
+    title: Utwórz
+    text:
+    - ' {letters}Nadaj nazwę i ustaw'
+    - ' {letters}start, checkpointy i metę.'
+    click: Kliknij, aby zacząć
+  add-area:
+    title: Dodaj
+    text:
+    - ' {letters}Nazwij go, wybierz jego strefę'
+    - ' {letters}i stań na starcie.'
+    click: Kliknij, aby zacząć
+  edit-themes:
+    title: Edytuj bloki
+    text:
+    - ' {letters}Bloki, którymi każdy'
+    - ' {letters}motyw buduje swoją ścieżkę.'
+    click: Kliknij, aby otworzyć
+  enable-themes:
+    title: Włącz wszystkie
+    text:
+    - ' {letters}Włącza wszystkie motywy.'
+    click: Kliknij, aby włączyć
+  title-area: '{primary}&lOBSZAR {letters_black}» {highlight}%area%'
+  setting-kind-area: Ustawienie obszaru
+  area-header-text:
+  - Strefa, w której rysowane są
+  - biegi nieskończone.
+  area-box-name: Strefa
+  area-box-text:
+  - Zaznacz ją ponownie.
+  - Start pozostaje bez zmian.
+  area-box-click: Kliknij, aby zaznaczyć
+  area-start-name: Start
+  area-start-text:
+  - Stań na starcie, patrząc w
+  - kierunku biegu, i użyj {highlight}Shift + klik{letters}.
+  area-start-click: Kliknij, aby ustawić
+  area-delete-text:
+  - Usuwa obszar. Zapisane
+  - wyniki zostają.
+  title-theme: '{primary}&lMOTYW {letters_black}» {highlight}%theme%'
+  setting-kind-theme: Ustawienie motywu
+  theme-header-text:
+  - Ścieżki nieskończone go używają,
+  - dopóki jest włączony.
+  theme-blocks-name: Bloki
+  theme-blocks-text:
+  - Bloki, którymi ten motyw
+  - rysuje swoją ścieżkę.
+  theme-blocks-click: Kliknij, aby otworzyć

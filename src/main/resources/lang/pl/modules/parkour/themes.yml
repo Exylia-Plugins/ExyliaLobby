@@ -1,0 +1,15 @@
+# Domyślne teksty po polsku. Tylko klucze z tekstem; pozostałe ustawienia pochodzą z rejestru.
+
+themes:
+  stone-ruins:
+    name: Kamienne ruiny
+  end:
+    name: <gradient:{secondary}:{secondary_light}>Kraniec</gradient>
+  frozen-peaks:
+    name: <gradient:{info}:{info_light}>Zamarznięte szczyty</gradient>
+  ocean:
+    name: <gradient:{info}:{success_light}>Ocean</gradient>
+  sky-gardens:
+    name: <gradient:{success}:{success_light}>Niebiańskie ogrody</gradient>
+  deep-dark:
+    name: <gradient:{primary}:{secondary_light}>Głęboka ciemność</gradient>

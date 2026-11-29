@@ -1,0 +1,63 @@
+# /spawn, gdy nie znaleziono punktu spawnu
+no-spawn: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Spawn nie jest ustawiony. Poproś o pomoc admina.'
+
+# /spawn z czasem oczekiwania. %time% to czas oczekiwania.
+teleporting: '%prefix% {letters}Teleportacja za {highlight}%time%{letters}. Nie ruszaj się.'
+cancelled: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Teleportacja anulowana.'
+
+# Pasek bossa podczas oczekiwania na /spawn. %time% to pozostały czas (2.4s).
+warmup-bar: '{info}&lSPAWN {letters_black}» {letters}Stój w miejscu {letters_black}({info}%time%{letters_black})'
+
+# Admin ustawił spawn świata. %world% to jego nazwa.
+spawn-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Spawn świata {highlight}%world%{letters} ustawiony w twojej pozycji.'
+
+# Wyświetlane w menu spawnu: spawn tu istnieje albo nie
+state-set: '{success}{icon:on} Ustawiony'
+state-unset: '{warning}{icon:warning} Nieustawiony'
+spawn-kind: Punkt spawnu
+set-name: Ustaw spawn
+set-text:
+- Udaj się na spawn tego
+- '{highlight}świata{letters}, spójrz w stronę, w którą'
+- mają patrzeć gracze, i {highlight}kliknij z Shiftem{letters}.
+set-click: Kliknij, aby ustawić go tutaj
+areas-name: Obszary lobby
+areas-text:
+- Światy i strefy, w których
+- obowiązują zasady lobby.
+areas-count: Obszary
+label-world: Świat
+area-detail-title: '{primary}&lOBSZAR {letters_black}» {highlight}%area%'
+world-text:
+- Cały świat, w którym
+- obowiązują zasady lobby.
+box-text:
+- Strefa, w której obowiązują zasady
+- lobby, w granicach jej narożników.
+delete-world-text:
+- Przestaje traktować ten świat jako
+- lobby. Gracze w nim zostaną uwolnieni.
+delete-box-text:
+- Usuwa tę strefę z
+- obszarów lobby.
+
+# Edytor obszarów lobby: typy i status każdej karty
+kind-world: Świat lobby
+kind-box: Strefa lobby
+state-label-world: Status
+state-label-box: Rozmiar
+world-loaded: '{success}{icon:on} Załadowany'
+world-missing: '{error}{icon:off} Niezaładowany'
+
+# Rozmiar strefy. %x%, %y% i %z% to jej boki w blokach.
+box-size: '{info}%x%×%y%×%z% bloków'
+
+# Jak kreatory nazywają rzeczy na ekranie (zwykły tekst, bez kolorów): spawn świata, strefa lobby
+wizard-spawn: Spawn lobby
+wizard-box: Strefa lobby
+
+# Wiadomości edytora obszarów
+prompt-name: '{letters}Nadaj tej strefie lobby nazwę (litery, cyfry, myślniki).'
+name-taken: '{error}Ta nazwa jest już używana.'
+confirm-world: 'Przestać traktować świat {highlight}%area%{letters} jako lobby?'
+confirm-box: 'Usunąć strefę lobby {highlight}%area%{letters}?'

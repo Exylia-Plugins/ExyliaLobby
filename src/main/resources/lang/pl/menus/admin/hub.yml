@@ -1,0 +1,69 @@
+menu-version: 1
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+# NIE EDYTUJ — PLIK JEST GENEROWANY PONOWNIE PRZY KAŻDYM STARCIE.
+#
+# /lobbyadmin: centrum administracji ExyliaLobby.
+
+title: '{primary}&lLOBBY {letters_black}» {highlight}Admin'
+size: 27
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: NETHER_STAR
+    name: "<gradient:{primary}:{secondary_light}>ExyliaLobby</gradient>"
+    lore:
+      - "{letters_black}Administracja lobby"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {success}{icon:on} {letters}Włączone moduły{letters_black}: {success}%modules_on%{letters_black}/{info}%modules_total%"
+
+  modules:
+    slot: 12
+    material: COMMAND_BLOCK
+    name: "{letters}Lobby {letters_black}▸ <gradient:{primary}:{secondary_light}>Moduły</gradient>"
+    lore:
+      - "{letters_black}Sekcja konfiguracji"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Włączaj i wyłączaj każdą część"
+      - " {letters}lobby {highlight}na żywo{letters}."
+      - ""
+      - "{primary}{icon:click} Kliknij, aby otworzyć"
+    actions:
+      - 'exylialobby:admin_modules'
+
+  areas:
+    slot: 13
+    material: FILLED_MAP
+    name: "{letters}Lobby {letters_black}▸ <gradient:{primary}:{secondary_light}>Obszary</gradient>"
+    lore:
+      - "{letters_black}Sekcja konfiguracji"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Światy i strefy, w których"
+      - " {letters}obowiązują zasady lobby."
+      - ""
+      - "{primary}{icon:click} Kliknij, aby otworzyć"
+    actions:
+      - 'exylialobby:admin_areas'
+
+  reload:
+    slot: 14
+    material: CLOCK
+    name: "{letters}Lobby {letters_black}▸ <gradient:{primary}:{secondary_light}>Przeładuj</gradient>"
+    lore:
+      - "{letters_black}Konserwacja"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Wczytuje ponownie każdy plik po"
+      - " {letters}ręcznej edycji."
+      - ""
+      - "{primary}{icon:click} Kliknij, aby przeładować"
+    actions:
+      - 'exylialobby:admin_reload'

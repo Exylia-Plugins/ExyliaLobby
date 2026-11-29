@@ -1,0 +1,315 @@
+# NIE EDYTUJ — GENEROWANE OD NOWA PRZY KAŻDYM STARCIE.
+#
+# Ustawienia ochrony, które dostosowuje admin. Wszystko inne znajduje się w
+# modules/protection/config.yml.
+
+title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Ochrona"
+size: 36
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: SHIELD
+    name: "<gradient:{primary}:{secondary_light}>Ochrona</gradient>"
+    lore:
+      - "{letters_black}Ustawienia ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Zasady, które dbają o"
+      - " {letters}bezpieczeństwo lobby. Administracja"
+      - " {letters}w trybie budowania je pomija."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Moduł{letters_black}: %protection_state%"
+      - ""
+      - "%protection_toggle%"
+    actions:
+      - 'exylialobby:module_toggle protection'
+
+  block-break:
+    slot: 10
+    material: IRON_PICKAXE
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Niszczenie bloków</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Blokuje niszczenie bloków i"
+      - " {letters}nabieranie płynów."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_block_break%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_block_break_default%"
+      - ""
+      - "%protection_block_break_click%"
+    actions:
+      - "exylialobby:setting protection block-break"
+
+  block-place:
+    slot: 11
+    material: GRASS_BLOCK
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Stawianie bloków</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Blokuje stawianie bloków, wiader"
+      - " {letters}i obrazów."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_block_place%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_block_place_default%"
+      - ""
+      - "%protection_block_place_click%"
+    actions:
+      - "exylialobby:setting protection block-place"
+
+  containers:
+    slot: 12
+    material: CHEST
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Pojemniki</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Blokuje otwieranie skrzyń, pieców,"
+      - " {letters}kowadeł i podobnych."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_containers%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_containers_default%"
+      - ""
+      - "%protection_containers_click%"
+    actions:
+      - "exylialobby:setting protection containers"
+
+  doors:
+    slot: 13
+    material: OAK_DOOR
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Drzwi</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Blokuje używanie drzwi, klap"
+      - " {letters}i furtek."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_doors%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_doors_default%"
+      - ""
+      - "%protection_doors_click%"
+    actions:
+      - "exylialobby:setting protection doors"
+
+  buttons-and-levers:
+    slot: 14
+    material: STONE_BUTTON
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Przyciski i dźwignie</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Blokuje naciskanie przycisków i"
+      - " {letters}przełączanie dźwigni."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_buttons_and_levers%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_buttons_and_levers_default%"
+      - ""
+      - "%protection_buttons_and_levers_click%"
+    actions:
+      - "exylialobby:setting protection buttons-and-levers"
+
+  pressure-plates:
+    slot: 15
+    material: STONE_PRESSURE_PLATE
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Płytki naciskowe</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Blokuje wchodzenie na płytki"
+      - " {letters}naciskowe i linki potykacze."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_pressure_plates%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_pressure_plates_default%"
+      - ""
+      - "%protection_pressure_plates_click%"
+    actions:
+      - "exylialobby:setting protection pressure-plates"
+
+  frames:
+    slot: 16
+    material: ITEM_FRAME
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Ramki na przedmioty</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Blokuje obracanie, opróżnianie i"
+      - " {letters}niszczenie ramek i obrazów."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_frames%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_frames_default%"
+      - ""
+      - "%protection_frames_click%"
+    actions:
+      - "exylialobby:setting protection frames"
+
+  armor-stands:
+    slot: 19
+    material: ARMOR_STAND
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Stojaki na zbroję</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Blokuje przesuwanie, ubieranie i"
+      - " {letters}ustawianie stojaków na zbroję."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_armor_stands%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_armor_stands_default%"
+      - ""
+      - "%protection_armor_stands_click%"
+    actions:
+      - "exylialobby:setting protection armor-stands"
+
+  drop-items:
+    slot: 20
+    material: DROPPER
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Wyrzucanie przedmiotów</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Blokuje wyrzucanie przedmiotów."
+      - " {letters}Po śmierci zachowasz ekwipunek."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_drop_items%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_drop_items_default%"
+      - ""
+      - "%protection_drop_items_click%"
+    actions:
+      - "exylialobby:setting protection drop-items"
+
+  pickup-items:
+    slot: 21
+    material: HOPPER
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Podnoszenie przedmiotów</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Blokuje podnoszenie przedmiotów."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_pickup_items%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_pickup_items_default%"
+      - ""
+      - "%protection_pickup_items_click%"
+    actions:
+      - "exylialobby:setting protection pickup-items"
+
+  protect-entities:
+    slot: 22
+    material: SADDLE
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Byty</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Blokuje uderzanie stojaków na zbroję,"
+      - " {letters}zwierząt i innych mobów."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_protect_entities%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_protect_entities_default%"
+      - ""
+      - "%protection_protect_entities_click%"
+    actions:
+      - "exylialobby:setting protection protect-entities"
+
+  mob-spawning:
+    slot: 23
+    material: ZOMBIE_HEAD
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Pojawianie się mobów</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Blokuje potwory i zwierzęta, które"
+      - " {letters}pojawiają się samoistnie."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_mob_spawning%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_mob_spawning_default%"
+      - ""
+      - "%protection_mob_spawning_click%"
+    actions:
+      - "exylialobby:setting protection mob-spawning"
+
+  explosions:
+    slot: 24
+    material: TNT
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Eksplozje</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Blokuje eksplozje: bez niszczenia"
+      - " {letters}bloków i bez obrażeń."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_explosions%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_explosions_default%"
+      - ""
+      - "%protection_explosions_click%"
+    actions:
+      - "exylialobby:setting protection explosions"
+
+  hide-death-messages:
+    slot: 25
+    material: SKELETON_SKULL
+    name: "{letters}Ochrona {letters_black}▸ <gradient:{primary}:{secondary_light}>Ukrywanie komunikatów o śmierci</gradient>"
+    lore:
+      - "{letters_black}Ustawienie ochrony"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Ukrywa standardowy komunikat o śmierci"
+      - " {letters}graczy, którzy tu zginą."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączone{letters_black}: %protection_hide_death_messages%"
+      - "  {letters_black}· {info}{icon:book} {letters}Domyślnie{letters_black}: %protection_hide_death_messages_default%"
+      - ""
+      - "%protection_hide_death_messages_click%"
+    actions:
+      - "exylialobby:setting protection hide-death-messages"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Wstecz {letters_black}▸ <gradient:{error}:{error_light}>%back_name%</gradient>"
+    lore:
+      - "{error}{icon:click} Kliknij, aby wrócić"
+    actions:
+      - 'exylialobby:settings_back protection'

@@ -1,0 +1,81 @@
+added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Trigger {highlight}%trigger%{letters} został dodany. Teraz przypisz mu akcję.'
+removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Trigger {highlight}%trigger%{letters} został usunięty.'
+changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Trigger {highlight}%trigger%{letters} został zaktualizowany.'
+same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Na tym bloku jest już trigger.'
+prompt-action: '{letters}Jedna linia akcji, np. {highlight}console: say hola{letters} lub {highlight}[SERVER] games{letters}.'
+prompt-cooldown: '{letters}Czas, po którym ten sam gracz może go aktywować ponownie.'
+prompt-permission: '{letters}Uprawnienie lub {highlight}none{letters} dla wszystkich.'
+confirm-remove: 'Usunąć trigger {highlight}%trigger%{letters}?'
+list-title: 'Triggery'
+list-kind: 'Trigger'
+block-subtitle: 'Aktywuje się po użyciu lub wejściu'
+area-subtitle: 'Aktywuje się przy wejściu i wyjściu'
+label-place: 'Miejsce'
+label-actions: 'Akcje'
+label-cooldown: 'Czas odnowienia'
+label-permission: 'Uprawnienie'
+no-actions: '{warning}{icon:warning} Jeszcze brak'
+everyone: '{info}Wszyscy'
+add-block-title: 'Trigger bloku'
+add-block-text:
+- ' {letters}Kliknij przycisk, dźwignię,'
+- ' {letters}płytkę naciskową lub blok;'
+- ' {letters}po użyciu wykona akcje.'
+add-block-click: Kliknij, aby utworzyć
+add-area-title: 'Trigger obszaru'
+add-area-text:
+- ' {letters}Wybierz obszar; wykona'
+- ' {letters}akcje, gdy gracz'
+- ' {letters}do niego wejdzie.'
+add-area-click: Kliknij, aby utworzyć
+triggers-name: Triggery
+triggers-text:
+- Bloki i obszary, które wykonują
+- akcje, gdy gracze ich używają.
+triggers-count: Triggery
+detail-title: '{primary}&lTRIGGER {letters_black}» {highlight}%trigger%'
+setting-kind: Ustawienie triggera
+header-block-text:
+- Wykonuje swoje akcje, gdy gracz
+- go kliknie lub na niego wejdzie.
+header-area-text:
+- Wykonuje swoje akcje, gdy gracz
+- do niego wejdzie.
+actions-name: Akcje
+actions-text:
+- Linie, które wykonuje, np.
+- '{highlight}console: say hi{letters}.'
+- Każde kliknięcie dodaje jedną.
+actions-area-text:
+- Linie interakcji przy wejściu.
+- Każde kliknięcie dodaje jedną.
+actions-click: Kliknij, aby dodać akcję
+leave-name: Akcje przy wyjściu
+leave-text:
+- Linie interakcji, gdy gracz
+- opuszcza obszar.
+undo-name: Usuń ostatnią akcję
+undo-leave-name: Usuń ostatnią akcję przy wyjściu
+undo-text:
+- Usuwa najnowszą linię
+- z listy.
+undo-last: Ostatnia
+undo-click: Kliknij, aby usunąć
+cooldown-text:
+- Czas, zanim ten sam gracz
+- aktywuje go ponownie.
+permission-text:
+- Kto może go aktywować. Puste
+- oznacza wszystkich.
+place-block-text:
+- Blok, który obserwuje.
+- Wybierz inny, aby go przenieść.
+place-area-text:
+- Obszar, który obserwuje.
+- Wybierz go ponownie, aby przenieść.
+place-click: Kliknij, aby wybrać ponownie
+delete-text:
+- Usuwa trigger i
+- jego akcje.
+wizard-block: 'Blok triggera'
+wizard-area: 'Obszar triggera'

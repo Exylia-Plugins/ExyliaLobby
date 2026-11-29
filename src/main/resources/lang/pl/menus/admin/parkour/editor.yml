@@ -1,0 +1,210 @@
+menu-version: 5
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# One parkour course: where it starts, passes and ends, and how it is judged.
+# NIE EDYTUJ — PLIK JEST GENEROWANY PONOWNIE PRZY KAŻDYM STARCIE.
+#
+# Jedna trasa parkouru: gdzie się zaczyna, przebiega i kończy oraz jak jest oceniana.
+
+title: '{primary}&lPARKOUR {letters_black}» {highlight}%course_id%'
+size: 36
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: FEATHER
+    name: "{letters}Trasa {letters_black}▸ <gradient:{primary}:{secondary_light}>%course_name%</gradient>"
+    lore:
+      - "{letters_black}Trasa"
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:check} {letters}Stan{letters_black}: %course_state%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączona{letters_black}: %enabled%"
+
+  start:
+    slot: 11
+    material: LIME_BED
+    name: "{letters}Trasa {letters_black}▸ <gradient:{success}:{success_light}>Start</gradient>"
+    lore:
+      - "{letters_black}Ustawienie trasy"
+      - ""
+      - "{success}✎ Informacje"
+      - " {letters}Miejsce rozpoczęcia biegu: stań"
+      - " {letters}tam i {highlight}kliknij podczas skradania{letters}."
+      - ""
+      - "{success}✦ Status"
+      - "  {letters_black}· {info}{icon:compass} {letters}Start{letters_black}: %start_state%"
+      - ""
+      - "{success}{icon:click} Kliknij, aby rozpocząć"
+    actions:
+      - 'exylialobby:parkour_edit start %course_id%'
+
+  checkpoint:
+    slot: 12
+    material: LIGHT_WEIGHTED_PRESSURE_PLATE
+    name: "{letters}Trasa {letters_black}▸ <gradient:{success}:{success_light}>Dodaj checkpoint</gradient>"
+    lore:
+      - "{letters_black}Ustawienie trasy"
+      - ""
+      - "{success}✎ Informacje"
+      - " {letters}Stań na nim i {highlight}kliknij podczas skradania{letters}."
+      - " {letters}Biegacze osiągają je po kolei."
+      - ""
+      - "{success}✦ Status"
+      - "  {letters_black}· {info}{icon:check} {letters}Checkpointy{letters_black}: {info}%checkpoints%"
+      - ""
+      - "{success}{icon:click} Kliknij, aby rozpocząć"
+    actions:
+      - 'exylialobby:parkour_edit checkpoint %course_id%'
+
+  finish:
+    slot: 14
+    material: WHITE_BANNER
+    name: "{letters}Trasa {letters_black}▸ <gradient:{success}:{success_light}>Meta</gradient>"
+    lore:
+      - "{letters_black}Ustawienie trasy"
+      - ""
+      - "{success}✎ Informacje"
+      - " {letters}Miejsce zakończenia biegu: stań"
+      - " {letters}tam i {highlight}kliknij podczas skradania{letters}."
+      - ""
+      - "{success}✦ Status"
+      - "  {letters_black}· {info}{icon:star} {letters}Meta{letters_black}: %finish_state%"
+      - ""
+      - "{success}{icon:click} Kliknij, aby rozpocząć"
+    actions:
+      - 'exylialobby:parkour_edit finish %course_id%'
+
+  kill:
+    slot: 15
+    material: MAGMA_BLOCK
+    name: "{letters}Trasa {letters_black}▸ <gradient:{primary}:{secondary_light}>Bloki śmierci</gradient>"
+    lore:
+      - "{letters_black}Ustawienie trasy"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Klikaj bloki: każdy typ cofa"
+      - " {letters}biegaczy. {highlight}Kliknięcie w skradaniu{letters} kończy."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:barrier} {letters}Bloki{letters_black}: {info}%kills%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby rozpocząć"
+    actions:
+      - 'exylialobby:parkour_edit kill %course_id%'
+
+  medals:
+    slot: 20
+    material: GOLD_INGOT
+    name: "{letters}Trasa {letters_black}▸ <gradient:{primary}:{secondary_light}>Medale</gradient>"
+    lore:
+      - "{letters_black}Ustawienie trasy"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Docelowe czasy w sekundach dla"
+      - " {letters}złota, srebra i brązu."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:gold} {letters}Cele{letters_black}: {info}%medals%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby edytować"
+    actions:
+      - 'exylialobby:parkour_edit medals %course_id%'
+
+  difficulty:
+    slot: 21
+    material: NETHER_STAR
+    name: "{letters}Trasa {letters_black}▸ <gradient:{primary}:{secondary_light}>Poziom trudności</gradient>"
+    lore:
+      - "{letters_black}Ustawienie trasy"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Etykieta widoczna na jej karcie."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:crit} {letters}Trudność{letters_black}: {info}%difficulty%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby edytować"
+    actions:
+      - 'exylialobby:parkour_edit difficulty %course_id%'
+
+  rewards:
+    slot: 23
+    material: CHEST
+    name: "{letters}Trasa {letters_black}▸ <gradient:{primary}:{secondary_light}>Nagrody</gradient>"
+    lore:
+      - "{letters_black}Ustawienie trasy"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Nagrody za pierwsze i kolejne ukończenia,"
+      - " {letters}minimalny czas i limity."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:book} {letters}Edytowane w pliku tras"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby otworzyć"
+    actions:
+      - 'exylialobby:parkour_edit rewards %course_id%'
+
+  enabled:
+    slot: 24
+    material: LEVER
+    name: "{letters}Trasa {letters_black}▸ <gradient:{primary}:{secondary_light}>Włączona</gradient>"
+    lore:
+      - "{letters_black}Ustawienie trasy"
+      - ""
+      - "{primary}✎ Informacje"
+      - " {letters}Gracze nie mogą jej rozpocząć, gdy jest wyłączona."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Włączona{letters_black}: %enabled%"
+      - ""
+      - "{primary}{icon:click} Kliknij, aby włączyć lub wyłączyć"
+    actions:
+      - 'exylialobby:parkour_edit enabled %course_id%'
+
+  board:
+    slot: 27
+    material: OAK_SIGN
+    name: "{letters}Trasa {letters_black}▸ <gradient:{info}:{info_light}>Tablica</gradient>"
+    lore:
+      - "{letters_black}Hologram"
+      - ""
+      - "{info}✎ Informacje"
+      - " {letters}Hologram rankingu tej trasy"
+      - " {letters}nad blokiem."
+      - ""
+      - "{info}{icon:click} Kliknij, aby rozpocząć"
+    actions:
+      - 'exylialobby:parkour_edit board %course_id%'
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Wstecz {letters_black}▸ <gradient:{error}:{error_light}>Trasy</gradient>"
+    lore:
+      - "{error}{icon:click} Kliknij, aby wrócić"
+    actions:
+      - 'exylialobby:parkour_edit back %course_id%'
+
+  delete:
+    slot: 35
+    material: TNT
+    name: "{letters}Trasa {letters_black}▸ <gradient:{error}:{error_light}>Usuń</gradient>"
+    lore:
+      - "{letters_black}Strefa zagrożenia"
+      - ""
+      - "{error}✎ Informacje"
+      - " {letters}Usuwa trasę i jej"
+      - " {letters}ustawienia. Zapisane czasy zostają."
+      - ""
+      - "{error}{icon:click} Kliknij, aby usunąć"
+      - "{letters_black}Poprosimy o potwierdzenie."
+    actions:
+      - 'exylialobby:parkour_edit delete %course_id%'

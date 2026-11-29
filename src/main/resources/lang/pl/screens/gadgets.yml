@@ -1,0 +1,20 @@
+# Słowa ekranu gadżetów (screens/gadgets.html), po jednym na t="key". Kolory takie jak {info} działają tutaj; zachowaj %placeholders%. Linie podpowiedzi są dzielone przez <nl>.
+title: '{primary}Gadżety'
+subtitle: 'Wybierz zabawkę: trafi na twój pasek szybkiego dostępu'
+equipped: 'założone'
+tooltip: '{info}%row_title%<nl>{letters}%row_text%<nl><nl>{letters_black}Czas odnowienia {info}%row_cooldown%'
+state:
+  equipped: '● Założony'
+  locked: '● Zablokowany'
+  owned: '● Dostępny'
+cooldown: 'Czas odnowienia'
+cta:
+  put: 'Schowaj'
+  locked: 'Zablokowany'
+  equip: 'Załóż'
+empty:
+  title: 'Brak gadżetów'
+  hint: 'Poproś administrację o ich włączenie'
+'off': 'Schowaj'
+hint: 'Najedź na kartę, aby zobaczyć, co robi'
+close: 'Zamknij'

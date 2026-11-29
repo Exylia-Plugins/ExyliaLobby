@@ -1,0 +1,25 @@
+# Gracz zmienił to, co widzi. %state% to nowy tryb, z kolorem.
+changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Teraz widzisz: %state%{letters}.'
+
+# Kliknięto ponownie zbyt szybko. %time% to pozostały czas.
+cooling: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Poczekaj {highlight}%time%{warning}, zanim znów zmienisz.'
+
+# Tryb jako słowo z kolorem, dla przycisku na pasku szybkiego dostępu i czatu: %lobby_visibility_state%.
+state-everyone: '{success}Wszyscy'
+state-friends: '{info}Znajomi i Administracja'
+state-nobody: '{error}Nikt'
+
+# Wpis w /settings: kategoria, nazwa, opis i trzy opcje (zwykły tekst).
+category: Lobby
+category-text:
+- 'Jak widzisz lobby.'
+name: Widoczność graczy
+description:
+- 'Kogo widzisz, gdy jesteś w'
+- 'lobby. Administracja jest zawsze widoczna.'
+label-everyone: Wszyscy
+label-friends: Znajomi i Administracja
+label-nobody: Nikt
+
+# Wyświetlane we wpisie /settings, gdy tutaj nie można ukrywać graczy.
+unavailable: 'Wymaga PacketEvents na tym serwerze.'

@@ -1,0 +1,80 @@
+# Polskie linie czatu. %gadget% to nazwa gadżetu, %time% to pozostały czas odnowienia.
+cooling: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}%gadget%{warning} jeszcze się ładuje: {highlight}%time%{warning}.'
+no-permission: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Nie masz jeszcze gadżetu %gadget%{error}.'
+equipped: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%gadget%{letters} jest na twoim pasku szybkiego dostępu.'
+put-away: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Schowano twój gadżet.'
+unavailable: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Tego gadżetu nie można używać na tym serwerze.'
+not-now: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Nie możesz teraz użyć gadżetu.'
+
+# Ustawienie na ekranie ustawień gracza.
+setting-category: Gadżety
+setting-category-text:
+- 'Zabawki do użycia w lobby.'
+setting-name: Gadżety na mnie działają
+setting-description:
+- 'Czy gadżety innych graczy mogą cię'
+- 'odepchnąć lub pomalować twoją podłogę.'
+
+# Słowa na kartach w menu gadżetów.
+kind: Gadżet
+kind-equipped: Gadżet · Wyposażony
+kind-locked: Gadżet · Zablokowany
+label-cooldown: Czas odnowienia
+label-needs: Wymaga
+locked-note: Zapytaj Administrację, jak go odblokować.
+click-equip: Kliknij, aby wyposażyć
+click-equip-next: Trafi na twój pasek szybkiego dostępu.
+click-put: Kliknij, aby schować
+click-put-next: Twój slot na pasku zostanie zwolniony.
+
+# Każdy gadżet: jego nazwa, opis (do trzech linii), używane kliknięcie i co robi.
+cards:
+  grapple:
+    name: Hak
+    text:
+    - 'Rzuć go na ścianę lub podłogę,'
+    - 'a przyciągnie cię na miejsce.'
+    click: PPM
+    use: rzucić i zwinąć
+  ender:
+    name: Podróż Endera
+    text:
+    - 'Leć na własnej perle przez'
+    - 'powietrze i wyląduj bezpiecznie.'
+    click: PPM
+    use: rzucić i wsiąść
+  paint:
+    name: Pistolet na farbę
+    text:
+    - 'Strzały na chwilę malują podłogę.'
+    - 'Niczego nie niszczy.'
+    click: PPM
+    use: strzelać farbą
+  knockback:
+    name: Kij odrzutu
+    text:
+    - 'Odpycha każdego, kto na to pozwala.'
+    - 'Nigdy nie zadaje obrażeń.'
+    click: Uderz gracza
+    use: odepchnąć
+  leap:
+    name: Pióro skoku
+    text:
+    - 'Wyrzuć się w kierunku patrzenia'
+    - 'i wyląduj łagodnie.'
+    click: PPM
+    use: skoczyć do przodu
+  snowball:
+    name: Śnieżna armata
+    text:
+    - 'Salwa śnieżek, które odpychają'
+    - 'każdego, kto na to pozwala.'
+    click: PPM
+    use: wystrzelić salwę
+  trampoline:
+    name: Trampolina
+    text:
+    - 'Sprężysta platforma pod twoimi'
+    - 'stopami na kilka sekund.'
+    click: PPM
+    use: postawić platformę

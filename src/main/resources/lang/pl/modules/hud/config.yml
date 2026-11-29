@@ -1,0 +1,10 @@
+# Domyślne teksty po polsku. Tylko klucze z tekstem; reszta ustawień pochodzi z rejestru.
+
+tab:
+  footer:
+  - ''
+  - '{letters}Gracze w sieci{letters_black}: {success}%network_online%'
+  - ''
+announcements:
+  messages:
+  - '%prefix% {letters}Wycisz te ogłoszenia w dowolnej chwili w {highlight}/settings{letters}.'

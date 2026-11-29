@@ -1,0 +1,75 @@
+# Edytor platform: linie czatu. %pad% to ID platformy.
+pad-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Platforma wyrzutni {highlight}%pad%{letters} została dodana.'
+pad-removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Platforma wyrzutni {highlight}%pad%{letters} została usunięta.'
+pad-changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Platforma wyrzutni {highlight}%pad%{letters} została zaktualizowana.'
+same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Ten blok należy już do innej platformy.'
+
+# Wiadomości edytora platform.
+prompt-power: '{letters}Prędkość tej platformy do przodu (0.1 do 8).'
+prompt-vertical: '{letters}Prędkość tej platformy w górę (0.1 do 4).'
+confirm-remove: 'Usunąć platformę wyrzutni {highlight}%pad%{letters}?'
+pads-name: Platformy wyrzutni
+pads-text:
+- Bloki, które wyrzucają każdego,
+- kto na nich stanie.
+pads-count: Platformy
+
+# Edytor platform: teksty kart.
+list-title: Platformy wyrzutni
+list-kind: Platforma wyrzutni
+row-subtitle: Platforma wyrzutni
+label-power: Moc
+label-vertical: Wysokość
+label-direction: Kierunek
+
+# Platforma wyrzuca z każdego bloku ze swojej listy (Q na jej karcie, aby edytować).
+label-blocks: Bloki
+label-glide: Szybowanie
+label-state: Status
+direction-look: '{info}Tam, gdzie patrzą'
+
+# Kierunek stałej platformy. %yaw% to kąt w stopniach.
+direction-fixed: '{info}Stały: %yaw%°'
+add-pad-title: Platforma wyrzutni
+add-pad-text:
+- Kliknij blok, aby zmienić
+- go w platformę.
+add-pad-click: Kliknij, aby utworzyć
+detail-title: '{primary}&lPLATFORMA {letters_black}» {highlight}%pad%'
+setting-kind: Ustawienie platformy
+header-text:
+- Wyrzuca każdego, kto stoi na
+- jednym z jej bloków.
+power-text:
+- Jak daleko wyrzuca gracza
+- do przodu.
+vertical-text:
+- Jak wysoko wyrzuca
+- gracza.
+direction-text:
+- Wyrzuca tam, gdzie patrzy
+- gracz, albo zawsze tak samo.
+direction-click-look: Kliknij, aby podążać za spojrzeniem
+direction-click-fixed: Kliknij, aby ustawić kierunek
+aim-name: Wycelowanie
+aim-text:
+- Stań na platformie, spójrz
+- w stronę wyrzutu i {highlight}Shift + klik{letters}.
+aim-click: Kliknij, aby wycelować
+glide-text:
+- Gracze szybują jak na
+- elytrach, aż wylądują.
+blocks-text:
+- Każdy blok, który wyrzuca
+- z tymi ustawieniami.
+blocks-click: Kliknij, aby dodać lub usunąć
+delete-text:
+- Usuwa platformę i
+- wszystkie jej bloki.
+
+# To, co kreatory nazywają na ekranie (zwykły tekst, bez kolorów).
+wizard-pad: Platforma wyrzutni
+wizard-aim: Kierunek platformy
+wizard-blocks: Bloki platformy
+block-added: '[sound:BLOCK_NOTE_BLOCK_PLING|0.6|1.6]%prefix% {success}+ {letters}Blok dodany {letters_black}({info}%count%{letters_black})'
+block-removed: '[sound:BLOCK_NOTE_BLOCK_BASS|0.6|1.0]%prefix% {error}- {letters}Blok usunięty {letters_black}({info}%count%{letters_black})'

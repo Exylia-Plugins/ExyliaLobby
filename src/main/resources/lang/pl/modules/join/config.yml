@@ -1,0 +1,7 @@
+# Domyślne teksty po polsku. Tylko klucze z tekstem; reszta ustawień pochodzi z rejestru.
+
+groups:
+- permission: exylialobby.join.vip
+  priority: 10
+  join: '{highlight}&l★ {letters}VIP {highlight}%player%{letters} dołączył do lobby'
+  leave: ''
