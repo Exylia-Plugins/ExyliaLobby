@@ -7,7 +7,13 @@ import net.exylia.lib.text.Values;
 import net.exylia.lib.ui.UiEntry;
 import net.exylia.exyliaLobby.config.LobbyMessages;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.World;
+import net.exylia.exyliaLobby.module.shared.Cards;
+import net.exylia.exyliaLobby.module.shared.Panel;
+import net.exylia.lib.text.Lore;
+import net.exylia.lib.util.teleport.Teleports;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
@@ -124,6 +130,54 @@ final class AreasEditor {
             boxes.put(name, box);
             return new LobbyConfig.Areas(areas.worlds(), boxes, areas.worldguardRegions());
         });
+    }
+
+    // ======================== one area ========================
+
+    /** One area's screen: what it is, a way to it and a way to remove it. */
+    void openDetail(Player viewer, String kind, String id) {
+        boolean world = kind.equals("world");
+        LobbyConfig.Areas areas = module.context().config().get().areas();
+        if (world ? !areas.worlds().contains(id) : !areas.boxes().containsKey(id)) return;
+        Panel.open(module.context().plugin(), viewer, () -> spec(viewer, world, id));
+    }
+
+    private Panel.Spec spec(Player viewer, boolean world, String id) {
+        SpawnMessages text = module.messages().get();
+        LobbyMessages.Admin shared = module.context().messages().get().admin();
+        LobbyConfig.Box box = world ? null : module.context().config().get().areas().boxes().get(id);
+        String kind = world ? text.kindWorld() : text.kindBox();
+
+        Lore head = Lore.of(Lore.Tone.PRIMARY).subtitle(kind).section(shared.information());
+        (world ? text.worldText() : text.boxText()).forEach(head::text);
+        head.section("✦", shared.status()).stat("map", "info", text.labelWorld(), world ? id : box == null ? "?" : box.world())
+                .stat("redstone", "info", world ? text.stateLabelWorld() : text.stateLabelBox(),
+                        world ? (Bukkit.getWorld(id) != null ? text.worldLoaded() : text.worldMissing()) : box == null ? "{error}?" : size(text, box));
+        Panel.Card header = Panel.Card.of(world ? "GRASS_BLOCK" : "FILLED_MAP", Lore.name(Lore.Tone.PRIMARY, kind, id), head.lines(), null);
+
+        Location target = target(world, id, box);
+        Panel.Card teleport = target == null ? null : Cards.teleport(shared, kind, who -> {
+            who.closeInventory();
+            Teleports.of(module.context().plugin()).to(who, target).warmup(0).start();
+        });
+        Panel.Card delete = Cards.delete(shared, kind, world ? text.deleteWorldText() : text.deleteBoxText(),
+                who -> remove(who, world ? "world" : "box", id));
+        return new Panel.Spec(Values.of("area", id).apply(text.areaDetailTitle()), header, List.of(), teleport,
+                Cards.back(shared, text.areasName(), who -> open(who)), delete);
+    }
+
+    private Location target(boolean world, String id, LobbyConfig.Box box) {
+        if (world) {
+            World found = Bukkit.getWorld(id);
+            return found == null ? null : found.getSpawnLocation();
+        }
+        World found = box == null ? null : Bukkit.getWorld(box.world());
+        var min = box == null ? null : CORNER.matcher(box.min());
+        var max = box == null ? null : CORNER.matcher(box.max());
+        if (found == null || !min.matches() || !max.matches()) return null;
+        return new Location(found, (Integer.parseInt(min.group(1)) + Integer.parseInt(max.group(1))) / 2.0 + 0.5,
+                Math.min(Integer.parseInt(min.group(2)), Integer.parseInt(max.group(2))),
+                (Integer.parseInt(min.group(3)) + Integer.parseInt(max.group(3))) / 2.0 + 0.5);
     }
 
     // ======================== remove ========================

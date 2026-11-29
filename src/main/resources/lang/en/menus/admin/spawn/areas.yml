@@ -1,4 +1,4 @@
-menu-version: 2
+menu-version: 3
 # DO NOT EDIT — REGENERATED ON EVERY STARTUP.
 #
 # The lobby areas: the worlds and boxes where the lobby rules apply.
@@ -31,10 +31,9 @@ pagination:
       - "  {letters_black}· {info}{icon:map} {letters}World{letters_black}: {info}%area_world%"
       - "  {letters_black}· {info}{icon:redstone} {letters}%area_state_label%{letters_black}: %area_state%"
       - ""
-      - "{error}{icon:right_click} Right-click {letters_black}· {letters}remove"
-      - "{letters_black}You will be asked to confirm."
+      - "{primary}{icon:click} Click to open"
     actions:
-      - 'right: exylialobby:spawn_area_remove %area_kind% %area_id%'
+      - \'exylialobby:spawn_area_open %area_kind% %area_id%\'
 
   navigation:
     previous:

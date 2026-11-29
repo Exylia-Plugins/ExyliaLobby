@@ -1,4 +1,4 @@
-menu-version: 2
+menu-version: 3
 # НЕ РЕДАКТИРОВАТЬ — ПЕРЕСОЗДАЁТСЯ ПРИ КАЖДОМ ЗАПУСКЕ.
 #
 # Зоны лобби: миры и области, где действуют правила лобби.
@@ -31,10 +31,9 @@ pagination:
       - "  {letters_black}· {info}{icon:map} {letters}Мир{letters_black}: {info}%area_world%"
       - "  {letters_black}· {info}{icon:redstone} {letters}%area_state_label%{letters_black}: %area_state%"
       - ""
-      - "{error}{icon:right_click} ПКМ {letters_black}· {letters}убрать"
-      - "{letters_black}Вас попросят подтвердить."
+      - "{primary}{icon:click} Click to open"
     actions:
-      - 'right: exylialobby:spawn_area_remove %area_kind% %area_id%'
+      - \'exylialobby:spawn_area_open %area_kind% %area_id%\'
 
   navigation:
     previous:

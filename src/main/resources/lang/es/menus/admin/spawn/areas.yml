@@ -1,4 +1,4 @@
-menu-version: 2
+menu-version: 3
 # NO EDITAR — SE REGENERA EN CADA INICIO.
 #
 # Las áreas del lobby: los mundos y zonas donde rigen las reglas del lobby.
@@ -31,10 +31,9 @@ pagination:
       - "  {letters_black}· {info}{icon:map} {letters}Mundo{letters_black}: {info}%area_world%"
       - "  {letters_black}· {info}{icon:redstone} {letters}%area_state_label%{letters_black}: %area_state%"
       - ""
-      - "{error}{icon:right_click} Clic derecho {letters_black}· {letters}quitar"
-      - "{letters_black}Se te pedirá confirmar."
+      - "{primary}{icon:click} Click to open"
     actions:
-      - 'right: exylialobby:spawn_area_remove %area_kind% %area_id%'
+      - \'exylialobby:spawn_area_open %area_kind% %area_id%\'
 
   navigation:
     previous:

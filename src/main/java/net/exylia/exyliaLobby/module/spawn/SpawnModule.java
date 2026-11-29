@@ -6,7 +6,12 @@ import net.exylia.exyliaLobby.area.AreaCause;
 import net.exylia.exyliaLobby.config.LobbyConfig;
 import net.exylia.exyliaLobby.module.LobbyContext;
 import net.exylia.exyliaLobby.module.LobbyModule;
+import net.exylia.exyliaLobby.config.LobbyMessages;
+import net.exylia.exyliaLobby.module.shared.Cards;
 import net.exylia.exyliaLobby.module.shared.Countdown;
+import net.exylia.exyliaLobby.module.shared.Panel;
+import net.exylia.lib.text.Lore;
+import org.jetbrains.annotations.Nullable;
 import net.exylia.lib.action.ActionResult;
 import net.exylia.lib.action.PluginActions;
 import net.exylia.lib.config.ConfigFile;
@@ -41,7 +46,6 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Function;
-import java.util.function.Supplier;
 
 /**
  * Spawn point, {@code /spawn}, spawn on join, void return, respawn at spawn and the lobby areas editor.
@@ -52,7 +56,6 @@ public final class SpawnModule extends LobbyModule {
 
     public static final String ID = "spawn";
     public static final String PERMISSION = "exylialobby.spawn";
-    static final String DETAIL = "admin/spawn/detail";
     static final String AREAS = "admin/spawn/areas";
 
     private ConfigFile<SpawnSettings> settings;
@@ -81,7 +84,6 @@ public final class SpawnModule extends LobbyModule {
 
     @Override
     protected void start() {
-        context.hub().menu(DETAIL);
         context.hub().menu(AREAS);
         editor = new AreasEditor(this);
         listen(new SpawnListener(this));
@@ -223,12 +225,40 @@ public final class SpawnModule extends LobbyModule {
 
     @Override
     public void openAdmin(@NotNull Player viewer, @NotNull Runnable back) {
-        openDetail(viewer);
+        context.hub().openModule(viewer, ID);
     }
 
-    void openDetail(Player viewer) {
-        Supplier<String> state = () -> spawnIsSet(viewer.getWorld()) ? messages.get().stateSet() : messages.get().stateUnset();
-        ui().open(viewer, DETAIL, Map.of("spawn_state", state, "spawn_world", (Supplier<String>) () -> viewer.getWorld().getName()));
+    private net.exylia.exyliaLobby.config.ModuleNames.Info names() {
+        return context.hub().names().of(ID);
+    }
+
+    @Override
+    public @NotNull List<Panel.Card> hubCards(@NotNull Player viewer, @NotNull Runnable hub) {
+        SpawnMessages text = messages.get();
+        LobbyMessages.Admin shared = context.messages().get().admin();
+        Lore set = Lore.of(Lore.Tone.SUCCESS).subtitle(text.spawnKind()).section(shared.information());
+        text.setText().forEach(set::text);
+        set.section("✦", shared.status()).stat("map", "info", text.labelWorld(), viewer.getWorld().getName())
+                .stat("compass", "info", text.spawnKind(), spawnIsSet(viewer.getWorld()) ? text.stateSet() : text.stateUnset())
+                .action(text.setClick());
+        Lore areas = Lore.of(Lore.Tone.PRIMARY).subtitle(text.areasName()).section(shared.information());
+        text.areasText().forEach(areas::text);
+        LobbyConfig.Areas all = context.config().get().areas();
+        areas.section("✦", shared.status()).stat("map", "info", text.areasCount(), String.valueOf(all.worlds().size() + all.boxes().size()))
+                .action(shared.open());
+        return List.of(
+                Panel.Card.of("LIME_BED", Lore.name(Lore.Tone.SUCCESS, names().name(), text.setName()), set.lines(),
+                        (who, click) -> setSpawn(who)),
+                Panel.Card.of("FILLED_MAP", Lore.name(Lore.Tone.PRIMARY, names().name(), text.areasName()), areas.lines(),
+                        (who, click) -> openAreas(who, names().name(), hub)));
+    }
+
+    @Override
+    public @Nullable Panel.Card hubSecondary(@NotNull Player viewer, @NotNull Runnable hub) {
+        return Cards.teleport(context.messages().get().admin(), names().name(), who -> {
+            who.closeInventory();
+            teleport(who);
+        });
     }
 
     /**
@@ -252,19 +282,6 @@ public final class SpawnModule extends LobbyModule {
 
     @Override
     protected void actions(PluginActions actions) {
-        actions.registerSync("spawn_set", Permissions.ADMIN, (action, args) -> {
-            setSpawn(action.player());
-            return ActionResult.success();
-        });
-        actions.registerSync("spawn_tp", Permissions.ADMIN, (action, args) -> {
-            teleport(action.player());
-            return ActionResult.success();
-        });
-        actions.registerSync("spawn_areas", Permissions.ADMIN, (action, args) -> {
-            Player viewer = action.player();
-            openAreas(viewer, "Spawn", () -> openDetail(viewer));
-            return ActionResult.success();
-        });
         actions.registerSync("spawn_areas_back", Permissions.ADMIN, (action, args) -> {
             Player viewer = action.player();
             areaBacks.getOrDefault(viewer.getUniqueId(), () -> context.hub().open(viewer)).run();
@@ -278,8 +295,8 @@ public final class SpawnModule extends LobbyModule {
             editor.addBox(action.player());
             return ActionResult.success();
         });
-        actions.registerSync("spawn_area_remove", Permissions.ADMIN, (action, args) -> {
-            editor.remove(action.player(), args.string(0, ""), args.string(1, ""));
+        actions.registerSync("spawn_area_open", Permissions.ADMIN, (action, args) -> {
+            editor.openDetail(action.player(), args.string(0, ""), args.string(1, ""));
             return ActionResult.success();
         });
     }
@@ -287,7 +304,7 @@ public final class SpawnModule extends LobbyModule {
     private void setSpawn(Player admin) {
         admin.closeInventory();
         String world = admin.getWorld().getName();
-        setup(admin, () -> openDetail(admin)).spawn(messages.get().wizardSpawn(), world, here -> {
+        setup(admin, () -> context.hub().openModule(admin, ID)).spawn(messages.get().wizardSpawn(), world, here -> {
             String in = here.getWorld().getName();
             SpawnSettings.Point point = new SpawnSettings.Point(in, here.getX(), here.getY(), here.getZ(), here.getYaw(), here.getPitch());
             settings.update(current -> {
@@ -297,7 +314,7 @@ public final class SpawnModule extends LobbyModule {
                         current.voidReturn(), current.voidY(), points);
             });
             send(admin, messages.get().spawnSet(), Values.of("world", in));
-            openDetail(admin);
+            context.hub().openModule(admin, ID);
         });
     }
 

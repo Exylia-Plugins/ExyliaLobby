@@ -2,6 +2,8 @@ package net.exylia.exyliaLobby.module.spawn;
 
 import net.exylia.lib.config.Comment;
 
+import java.util.List;
+
 /** {@code lang/<language>/modules/spawn/messages.yml}. */
 public record SpawnMessages(
         @Comment("/spawn when no spawn point could be found")
@@ -16,6 +18,21 @@ public record SpawnMessages(
         @Comment("Shown on the Spawn screen: a spawn is set here, or not")
         String stateSet,
         String stateUnset,
+        @Comment("The cards of the Spawn screen: set the spawn, and the lobby areas.")
+        String spawnKind,
+        String setName,
+        List<String> setText,
+        String setClick,
+        String areasName,
+        List<String> areasText,
+        String areasCount,
+        String labelWorld,
+        @Comment("One lobby area's screen. %area% is its name.")
+        String areaDetailTitle,
+        List<String> worldText,
+        List<String> boxText,
+        List<String> deleteWorldText,
+        List<String> deleteBoxText,
         @Comment("Lobby areas editor: kinds and states shown on each card")
         String kindWorld,
         String kindBox,
@@ -42,6 +59,19 @@ public record SpawnMessages(
                 "[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Spawn of {highlight}%world%{letters} set where you stood.",
                 "{success}{icon:on} Set",
                 "{warning}{icon:warning} Not set",
+                "Spawn point",
+                "Set spawn",
+                List.of(" {letters}Walk to the spawn of this", " {highlight}world{letters}, face the way players", " {letters}should look and {highlight}sneak-click{letters}."),
+                "Click to set it here",
+                "Lobby areas",
+                List.of(" {letters}The worlds and boxes where", " {letters}the lobby rules apply."),
+                "Areas",
+                "World",
+                "Area %area%",
+                List.of(" {letters}A whole world where the", " {letters}lobby rules apply."),
+                List.of(" {letters}A box where the lobby rules", " {letters}apply, inside its corners."),
+                List.of(" {letters}Stops treating this world as", " {letters}lobby. Players in it are freed."),
+                List.of(" {letters}Removes this box from the", " {letters}lobby areas."),
                 "Lobby world",
                 "Lobby box",
                 "State",

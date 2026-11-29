@@ -9,7 +9,12 @@ import net.exylia.exyliaLobby.module.shared.Boards;
 import net.exylia.exyliaLobby.module.hotbar.HotbarModule;
 import net.exylia.exyliaLobby.module.protection.ProtectionModule;
 import net.exylia.exyliaLobby.module.state.StateModule;
+import net.exylia.exyliaLobby.config.LobbyMessages;
 import net.exylia.exyliaLobby.module.shared.AdminScreens;
+import net.exylia.exyliaLobby.module.shared.Cards;
+import net.exylia.exyliaLobby.module.shared.Panel;
+import net.exylia.lib.text.Lore;
+import net.exylia.lib.util.teleport.Teleports;
 import net.exylia.exyliaLobby.module.shared.Countdown;
 import net.exylia.exyliaLobby.module.shared.Slots;
 import net.exylia.exyliaLobby.module.spawn.SpawnModule;
@@ -844,15 +849,45 @@ public final class PvpModule extends LobbyModule implements Busy {
         return true;
     }
 
+    private net.exylia.exyliaLobby.config.ModuleNames.Info names() {
+        return context.hub().names().of(ID);
+    }
+
+    private String state(boolean set) {
+        return set ? messages.get().stateSet() : messages.get().stateUnset();
+    }
+
+    @Override
+    public @NotNull List<Panel.Card> hubCards(@NotNull Player viewer, @NotNull Runnable hub) {
+        PvpMessages text = messages.get();
+        LobbyMessages.Admin shared = context.messages().get().admin();
+        Lore zones = Lore.of(Lore.Tone.PRIMARY).subtitle(text.listKind()).section(shared.information());
+        text.zonesText().forEach(zones::text);
+        zones.section("✦", shared.status()).stat("map", "info", text.zonesCount(), String.valueOf(settings.get().zones().size()))
+                .action(shared.open());
+        Lore respawn = Lore.of(Lore.Tone.PRIMARY).subtitle(text.listKind()).section(shared.information());
+        text.respawnText().forEach(respawn::text);
+        respawn.section("✦", shared.status()).stat("compass", "info", text.labelState(), state(settings.get().respawn().set()))
+                .action(text.respawnClick());
+        Lore board = Lore.of(Lore.Tone.PRIMARY).subtitle(text.listKind()).section(shared.information());
+        text.boardText().forEach(board::text);
+        board.section("✦", shared.status()).stat("map", "info", text.labelState(), state(settings.get().board().set()))
+                .action(text.boardClick());
+        return List.of(
+                Panel.Card.of("IRON_SWORD", Lore.name(Lore.Tone.PRIMARY, names().name(), text.zonesName()), zones.lines(),
+                        (who, click) -> openAdmin(who, hub)),
+                Panel.Card.of("RED_BED", Lore.name(Lore.Tone.PRIMARY, names().name(), text.respawnName()), respawn.lines(),
+                        (who, click) -> setRespawn(who, hub)),
+                Panel.Card.of("PAPER", Lore.name(Lore.Tone.PRIMARY, names().name(), text.boardName()), board.lines(),
+                        (who, click) -> setBoard(who, hub)));
+    }
+
     @Override
     public void openAdmin(@NotNull Player viewer, @NotNull Runnable back) {
         this.back = back;
         PvpMessages text = messages.get();
-        screens.open(viewer, back, "Modules", text.listTitle(), text.listKind(), List.of(
-                new AdminScreens.Add("IRON_SWORD", text.addZoneTitle(), text.addZoneText(), text.addZoneClick(), text.addZoneNext(),
-                        this::addZone),
-                new AdminScreens.Add("RED_BED", text.addRespawnTitle(), text.addRespawnText(), text.addRespawnClick(),
-                        text.addRespawnNext(), admin -> setRespawn(admin, () -> openAdmin(admin, back)))),
+        screens.open(viewer, back, names().name(), text.listTitle(), text.listKind(), List.of(
+                new AdminScreens.Add("IRON_SWORD", text.addZoneTitle(), text.addZoneText(), text.addZoneClick(), "", this::addZone)),
                 this::rows);
     }
 
@@ -863,28 +898,60 @@ public final class PvpModule extends LobbyModule implements Busy {
             PvpSettings.Zone zone = entry.getValue();
             rows.add(AdminScreens.row(entry.getKey(), "IRON_SWORD", entry.getKey(), text.subtitleZone(), List.of(
                     AdminScreens.stat("map", text.labelPlace(), "{info}" + zone.world() + " " + zone.x1() + " " + zone.y1() + " " + zone.z1()),
-                    AdminScreens.stat("hopper", text.labelSize(), "{info}" + (Math.abs(zone.x2() - zone.x1()) + 1) + "x"
-                            + (Math.abs(zone.y2() - zone.y1()) + 1) + "x" + (Math.abs(zone.z2() - zone.z1()) + 1))),
-                    text.clicksZone(), false));
+                    AdminScreens.stat("hopper", text.labelSize(), "{info}" + size(zone))),
+                    List.of(screens.openLine()), false));
         }
         return rows;
     }
 
+    private static String size(PvpSettings.Zone zone) {
+        return (Math.abs(zone.x2() - zone.x1()) + 1) + "x" + (Math.abs(zone.y2() - zone.y1()) + 1) + "x" + (Math.abs(zone.z2() - zone.z1()) + 1);
+    }
+
     private void click(Player viewer, String click, String id) {
-        if (!settings.get().zones().containsKey(id)) return;
+        if (settings.get().zones().containsKey(id)) openZone(viewer, id);
+    }
+
+    /** One zone's screen: where it is, its outline, a way to it and a way to delete it. */
+    private void openZone(Player viewer, String id) {
+        Panel.open(plugin(), viewer, () -> zoneSpec(viewer, id));
+    }
+
+    private Panel.Spec zoneSpec(Player viewer, String id) {
         PvpMessages text = messages.get();
-        switch (click) {
-            case "left", "right" -> {
-                viewer.closeInventory();
-                regions.visualize(viewer, "zone-" + id);
-            }
-            case "shift" -> screens.confirm(viewer, Values.of("what", text.subtitleZone() + " " + id).apply(text.confirmRemove()), () -> {
-                saveZones(map -> map.remove(id));
-                send(viewer, text.removed(), Values.of("what", text.subtitleZone() + " " + id));
-            }, () -> openAdmin(viewer, back));
-            default -> {
-            }
-        }
+        LobbyMessages.Admin shared = context.messages().get().admin();
+        PvpSettings.Zone zone = settings.get().zones().getOrDefault(id, new PvpSettings.Zone());
+        Runnable reopen = () -> openZone(viewer, id);
+        Runnable list = () -> openAdmin(viewer, back);
+
+        Lore head = Lore.of(Lore.Tone.PRIMARY).subtitle(text.listKind()).section(shared.information());
+        text.headerText().forEach(head::text);
+        head.section("✦", shared.status())
+                .stat("map", "info", text.labelPlace(), zone.world() + " " + zone.x1() + " " + zone.y1() + " " + zone.z1())
+                .stat("hopper", "info", text.labelSize(), size(zone));
+        Panel.Card header = Panel.Card.of("IRON_SWORD", Lore.name(Lore.Tone.PRIMARY, text.subtitleZone(), id), head.lines(), null);
+
+        List<Panel.Card> cards = List.of(Cards.setting(shared, "SPYGLASS", text.subtitleZone(), text.outlineName(), text.settingKind(),
+                text.outlineText(), "hopper", text.labelSize(), "info", size(zone), text.outlineClick(), (who, click) -> {
+                    who.closeInventory();
+                    regions.visualize(who, "zone-" + id);
+                }));
+
+        World world = Bukkit.getWorld(zone.world());
+        Panel.Card teleport = world == null ? null : Cards.teleport(shared, text.subtitleZone(), who -> {
+            Location target = new Location(world, (zone.x1() + zone.x2()) / 2.0 + 0.5, Math.min(zone.y1(), zone.y2()),
+                    (zone.z1() + zone.z2()) / 2.0 + 0.5, who.getLocation().getYaw(), who.getLocation().getPitch());
+            who.closeInventory();
+            Teleports.of(plugin()).to(who, target).warmup(0).start();
+        });
+        Panel.Card delete = Cards.delete(shared, text.subtitleZone(), text.deleteText(),
+                who -> screens.confirm(who, Values.of("what", text.subtitleZone() + " " + id).apply(text.confirmRemove()), () -> {
+                    saveZones(map -> map.remove(id));
+                    send(who, text.removed(), Values.of("what", text.subtitleZone() + " " + id));
+                    list.run();
+                }, reopen));
+        return new Panel.Spec(Values.of("zone", id).apply(text.detailTitle()), header, cards, teleport,
+                Cards.back(shared, text.listTitle(), who -> list.run()), delete);
     }
 
     private void addZone(Player admin) {
@@ -893,18 +960,18 @@ public final class PvpModule extends LobbyModule implements Busy {
         setup(admin, reopen).area(messages.get().wizardZone(), result -> {
             var a = result.first();
             var b = result.second();
-            put(admin, new PvpSettings.Zone(result.world().fallbackName(), a.x(), a.y(), a.z(), b.x(), b.y(), b.z()));
-            reopen.run();
+            openZone(admin, put(admin, new PvpSettings.Zone(result.world().fallbackName(), a.x(), a.y(), a.z(), b.x(), b.y(), b.z())));
         });
     }
 
-    private void put(Player admin, PvpSettings.Zone zone) {
+    private String put(Player admin, PvpSettings.Zone zone) {
         Map<String, PvpSettings.Zone> all = settings.get().zones();
         int number = all.size() + 1;
         while (all.containsKey("zone-" + number)) number++;
         String key = "zone-" + number;
         saveZones(map -> map.put(key, zone));
         send(admin, messages.get().added(), Values.of("what", messages.get().subtitleZone() + " " + key));
+        return key;
     }
 
     private void saveZones(java.util.function.Consumer<Map<String, PvpSettings.Zone>> change) {
