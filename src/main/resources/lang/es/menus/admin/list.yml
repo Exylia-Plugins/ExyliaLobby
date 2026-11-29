@@ -3,7 +3,7 @@ menu-version: 1
 #
 # La lista que comparten las pantallas de admin de los módulos del hub: plataformas, portales, zonas.
 
-title: '{primary}&lHUB {letters_black}» {highlight}%list_title% {muted}%current_page%/%total_pages%'
+title: '{primary}&lLOBBY {letters_black}» {highlight}%list_title% {muted}%current_page%/%total_pages%'
 size: 54
 type: PAGINATION
 

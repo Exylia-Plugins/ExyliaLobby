@@ -359,9 +359,14 @@ public final class TriggersModule extends LobbyModule implements Listener {
                                 java.util.function.Consumer<Player> run) {
         Lore lore = Lore.of(Lore.Tone.WARNING).subtitle(text.settingKind()).section(shared.information());
         text.undoText().forEach(lore::text);
-        lore.section("✦", shared.status()).stat("book", "letters", text.undoLast(), "{highlight}" + lines.get(lines.size() - 1))
+        lore.section("✦", shared.status()).stat("book", "letters", text.undoLast(), "{highlight}" + net.exylia.lib.text.Text.escape(shorten(lines.get(lines.size() - 1))))
                 .action(text.undoClick());
         return Panel.Card.of("BARRIER", Lore.name(Lore.Tone.WARNING, text.listKind(), name), lore.lines(), (who, click) -> run.accept(who));
+    }
+
+    /** A long action line cut to fit a lore line. */
+    private static String shorten(String line) {
+        return line.length() <= 24 ? line : line.substring(0, 23) + "…";
     }
 
     /** Asks one line of text; blank adds nothing. */

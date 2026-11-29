@@ -96,7 +96,7 @@ public record TriggersMessages(
                 List.of("Runs its actions when a", "player clicks or steps on it."),
                 List.of("Runs its actions when a", "player walks into it."),
                 "Actions",
-                List.of("Interaction lines it runs, such as", "{highlight}console: say hi{letters}. Each click adds one."),
+                List.of("The lines it runs, such as", "{highlight}console: say hi{letters}.", "Each click adds one."),
                 List.of("Interaction lines it runs on", "entering. Each click adds one."),
                 "Click to add an action",
                 "Leave actions",

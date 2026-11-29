@@ -33,7 +33,7 @@ pagination:
       - ""
       - "{primary}{icon:click} Click to open"
     actions:
-      - \'exylialobby:spawn_area_open %area_kind% %area_id%\'
+      - 'exylialobby:spawn_area_open %area_kind% %area_id%'
 
   navigation:
     previous:

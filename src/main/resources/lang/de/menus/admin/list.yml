@@ -3,7 +3,7 @@ menu-version: 1
 #
 # Die Liste, die sich der Admin-Screen aller Hub-Module teilt: Launchpads, Portale, Zonen.
 
-title: '{primary}&lHUB {letters_black}» {highlight}%list_title% {muted}%current_page%/%total_pages%'
+title: '{primary}&lLOBBY {letters_black}» {highlight}%list_title% {muted}%current_page%/%total_pages%'
 size: 54
 type: PAGINATION
 
