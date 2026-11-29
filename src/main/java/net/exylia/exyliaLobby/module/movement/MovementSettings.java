@@ -75,26 +75,37 @@ public record MovementSettings(
      * @param power    horizontal speed
      * @param vertical upward speed
      * @param fixed    throw in {@code yaw} (Minecraft degrees: 0 south, 90 west, 180 north, -90 east) instead of where the player looks
+     * @param glide    the player glides, as with an elytra, until they land
+     * @param disabled the pad is kept but throws nobody
      */
-    public record Pad(List<String> blocks, double power, double vertical, boolean fixed, double yaw) {
+    public record Pad(List<String> blocks, double power, double vertical, boolean fixed, double yaw, boolean glide,
+                      boolean disabled) {
         public Pad() {
-            this(new ArrayList<>(), 1.6, 0.9, false, 0);
+            this(new ArrayList<>(), 1.6, 0.9, false, 0, false, false);
         }
 
         public Pad withBlocks(List<String> blocks) {
-            return new Pad(blocks, power, vertical, fixed, yaw);
+            return new Pad(blocks, power, vertical, fixed, yaw, glide, disabled);
         }
 
         public Pad withPower(double power) {
-            return new Pad(blocks, power, vertical, fixed, yaw);
+            return new Pad(blocks, power, vertical, fixed, yaw, glide, disabled);
         }
 
         public Pad withVertical(double vertical) {
-            return new Pad(blocks, power, vertical, fixed, yaw);
+            return new Pad(blocks, power, vertical, fixed, yaw, glide, disabled);
         }
 
         public Pad aimed(boolean fixed, double yaw) {
-            return new Pad(blocks, power, vertical, fixed, yaw);
+            return new Pad(blocks, power, vertical, fixed, yaw, glide, disabled);
+        }
+
+        public Pad withGlide(boolean glide) {
+            return new Pad(blocks, power, vertical, fixed, yaw, glide, disabled);
+        }
+
+        public Pad withDisabled(boolean disabled) {
+            return new Pad(blocks, power, vertical, fixed, yaw, glide, disabled);
         }
     }
 

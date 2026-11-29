@@ -42,7 +42,7 @@ import java.util.function.UnaryOperator;
  *   the lobby, and also for everyone already inside when the module is switched on ({@link AreaCause#MODULE})
  *   or off ({@link AreaCause#DISABLE}), so a module never has to track that itself. Whatever {@code enter}
  *   changes on a player, {@code leave} gives back.</li>
- *   <li>{@link #openAdmin}: the module's own admin screen, reached from its card in {@code /lobbyadmin}.</li>
+ *   <li>{@link #hubCards}: what the module's screen in {@code /lobbyadmin} lists besides its switch and settings.</li>
  * </ul>
  */
 public abstract class LobbyModule extends PluginModule {
@@ -192,13 +192,27 @@ public abstract class LobbyModule extends PluginModule {
     protected void leave(@NotNull Player player, @NotNull AreaCause cause) {
     }
 
-    /** Whether this module has an admin screen of its own; its card then opens it. */
+    /** Whether this module has content of its own to edit (pads, portals, courses): its screen then lists {@link #hubCards}. */
     public boolean hasAdmin() {
         return false;
     }
 
-    /** Opens this module's admin screen. {@code back} reopens the screen the admin came from. */
+    /** Opens this module's main content list. {@code back} reopens the screen the admin came from. */
     public void openAdmin(@NotNull Player viewer, @NotNull Runnable back) {
+    }
+
+    /**
+     * The cards of this module's screen between its header (the on/off switch) and the Settings card: one per thing
+     * the admin edits here (Launch pads, Portals, Courses). Each opens its own screen whose Back runs {@code hub}.
+     * At most six, with Settings.
+     */
+    public @NotNull java.util.List<net.exylia.exyliaLobby.module.shared.Panel.Card> hubCards(@NotNull Player viewer, @NotNull Runnable hub) {
+        return java.util.List.of();
+    }
+
+    /** The secondary action of this module's screen (slot 18), such as teleporting to the spawn; {@code null} for none. */
+    public @org.jetbrains.annotations.Nullable net.exylia.exyliaLobby.module.shared.Panel.Card hubSecondary(@NotNull Player viewer, @NotNull Runnable hub) {
+        return null;
     }
 
     /** Called by the core for a crossing; never call it yourself. */

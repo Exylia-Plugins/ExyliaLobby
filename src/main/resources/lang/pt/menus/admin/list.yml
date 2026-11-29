@@ -33,11 +33,7 @@ pagination:
       - ""
       - "%row_clicks%"
     actions:
-      - 'left: exylialobby:screen_row %screen_id% left %row_id%'
-      - 'right: exylialobby:screen_row %screen_id% right %row_id%'
-      - 'shift_left: exylialobby:screen_row %screen_id% turn %row_id%'
-      - 'shift_right: exylialobby:screen_row %screen_id% shift %row_id%'
-      - 'drop: exylialobby:screen_row %screen_id% drop %row_id%'
+      - 'exylialobby:screen_row %screen_id% open %row_id%'
 
   navigation:
     previous:
@@ -71,7 +67,6 @@ items:
       - "%add1_text%"
       - ""
       - "{success}{icon:click} %add1_click%"
-      - "{letters_black}%add1_next%"
     actions:
       - 'exylialobby:screen_add %screen_id% 0'
 
@@ -87,7 +82,6 @@ items:
       - "%add2_text%"
       - ""
       - "{success}{icon:click} %add2_click%"
-      - "{letters_black}%add2_next%"
     actions:
       - 'exylialobby:screen_add %screen_id% 1'
 

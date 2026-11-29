@@ -5,6 +5,9 @@ import net.exylia.exyliaLobby.Permissions;
 import net.exylia.exyliaLobby.config.LobbyMessages;
 import net.exylia.exyliaLobby.config.ModuleNames;
 import net.exylia.exyliaLobby.module.LobbyModule;
+import net.exylia.exyliaLobby.module.shared.Cards;
+import net.exylia.exyliaLobby.module.shared.Panel;
+import net.exylia.lib.text.Lore;
 import net.exylia.exyliaLobby.module.spawn.SpawnModule;
 import net.exylia.lib.action.ActionResult;
 import net.exylia.lib.action.Actions;
@@ -38,7 +41,7 @@ public final class AdminHub {
     public static final String HUB = "admin/hub";
     public static final String MODULES = "admin/modules";
     private static final String DIRECTORY = "menus/admin";
-    private static final List<String> MENUS = List.of(HUB, MODULES);
+    private static final List<String> MENUS = List.of(HUB, MODULES, Panel.MENU);
 
     private final ExyliaLobby lobby;
     private final PluginMenus menus;
@@ -107,6 +110,11 @@ public final class AdminHub {
                 "modules_total", String.valueOf(lobby.getRegistered().size())));
     }
 
+    /** How each module is named and described. */
+    public @NotNull ModuleNames names() {
+        return lobby.getNames().get();
+    }
+
     public void openModules(@NotNull Player viewer) {
         menus.open(viewer, MODULES, Map.of(), this::moduleRows);
     }
@@ -125,6 +133,7 @@ public final class AdminHub {
                     .withFormatted("module_description", String.join("<nl>", info.description().stream().map(line -> " {letters}" + line).toList()))
                     .withFormatted("module_state", () -> module.isEnabled() ? text.on() : text.off())
                     .with("module_glow", () -> String.valueOf(module.isEnabled()))
+                    .withFormatted("module_click", lobby.getMessages().get().admin().configure())
                     .build());
         }
         return rows;
@@ -144,15 +153,12 @@ public final class AdminHub {
             openAreas(action.player());
             return ActionResult.success();
         });
-        actions.registerSync("admin_settings", Permissions.ADMIN, (action, args) -> {
-            settings.openHub(action.player());
-            return ActionResult.success();
-        });
         settings.register(actions, Permissions.ADMIN);
         actions.registerSync("admin_reload", Permissions.ADMIN, (action, args) -> {
             reload(action.player());
             return ActionResult.success();
         });
+        Panel.register(lobby.getPlugin());
         actions.registerSync("module_toggle", Permissions.ADMIN, (action, args) -> {
             toggle(action.player(), args.string(0, ""));
             return ActionResult.success();
@@ -184,29 +190,74 @@ public final class AdminHub {
         return lobby.getRegistered().stream().filter(module -> module.getId().equals(id)).findFirst();
     }
 
-    /** Opens a module's own admin screen when it has one and runs, else its settings file. */
-    private void openModule(Player viewer, String id) {
+    /**
+     * A module's screen, the one click of its card in the Modules list. A module that only has settings opens its
+     * settings page (its header is the switch); one with content of its own, or one that is off, opens the shared
+     * panel: the switch, its content cards, then Settings.
+     */
+    public void openModule(@NotNull Player viewer, @NotNull String id) {
         module(id).ifPresent(module -> {
-            if (module.isEnabled() && module.hasAdmin()) {
-                module.openAdmin(viewer, () -> openModules(viewer));
+            if (module.isEnabled() && !module.hasAdmin() && SettingsMenus.hasPage(id)) {
+                settings.openPage(viewer, id);
                 return;
             }
-            openSettings(viewer, module.getId());
+            Panel.open(lobby.getPlugin(), viewer, () -> moduleSpec(viewer, module));
         });
     }
 
-    /** The settings page of a module, or the settings hub for a module with none. */
-    public void openSettings(@NotNull Player viewer, @NotNull String moduleId) {
-        if (SettingsMenus.hasPage(moduleId)) {
-            settings.openPage(viewer, moduleId);
-        } else {
-            settings.openHub(viewer);
+    private Panel.Spec moduleSpec(Player viewer, LobbyModule module) {
+        LobbyMessages.Admin text = lobby.getMessages().get().admin();
+        ModuleNames.Info info = lobby.getNames().get().of(module.getId());
+        boolean on = module.isEnabled();
+        Runnable hub = () -> openModule(viewer, module.getId());
+
+        List<Panel.Card> cards = new ArrayList<>();
+        Panel.Card secondary = null;
+        if (on) {
+            cards.addAll(module.hubCards(viewer, hub));
+            secondary = module.hubSecondary(viewer, hub);
+            if (SettingsMenus.hasPage(module.getId())) {
+                Lore lore = Lore.of(Lore.Tone.PRIMARY).subtitle(text.settingsKind()).section(text.information());
+                text.settingsText().forEach(lore::text);
+                cards.add(Panel.Card.of("COMPARATOR", Lore.name(Lore.Tone.PRIMARY, info.name(), text.settingsName()),
+                        lore.action(text.open()).lines(), (who, click) -> settings.openPage(who, module.getId())));
+            } else if (cards.isEmpty()) {
+                Lore lore = Lore.of(Lore.Tone.INFO).subtitle(text.settingsKind()).section(text.information());
+                text.fileOnly().forEach(line -> lore.text(line.replace("%file%", "modules/" + module.getId() + "/config.yml")));
+                cards.add(Panel.Card.of("PAPER", Lore.name(Lore.Tone.INFO, info.name(), text.settingsName()), lore.lines(), null));
+            }
         }
+        return new Panel.Spec(text.moduleTitle().replace("%module%", info.name()), header(module, info, text), cards,
+                secondary, Cards.back(text, text.modulesName(), this::openModules), null);
     }
 
-    private void toggle(Player viewer, String id) {
-        module(id).ifPresent(module -> {
-            ModuleSwitches.toggle(lobby, viewer, module, null, () -> menus.update(viewer, MODULES, Map.of()));
-        });
+    /** A module's header: what it does, whether it runs, and the click that switches it. */
+    private Panel.Card header(LobbyModule module, ModuleNames.Info info, LobbyMessages.Admin text) {
+        boolean on = module.isEnabled();
+        LobbyMessages.Modules states = lobby.getMessages().get().modules();
+        Lore lore = Lore.of(on ? Lore.Tone.SUCCESS : Lore.Tone.PRIMARY).subtitle(text.moduleKind()).section(text.information());
+        info.description().forEach(lore::text);
+        if (!on) text.offText().forEach(line -> lore.text("{highlight}" + line));
+        lore.section("✦", text.status()).stat("redstone", "info", text.state(), on ? states.on() : states.off())
+                .action(on ? text.turnOff() : text.turnOn());
+        return new Panel.Card(module.icon().name(), Lore.name(on ? Lore.Tone.SUCCESS : Lore.Tone.PRIMARY, info.name()),
+                lore.lines(), on, (viewer, click) -> toggle(viewer, module.getId()));
+    }
+
+    /** The settings page's way back: the module's screen when it has one, else the Modules list. */
+    void settingsBack(@NotNull Player viewer, @NotNull String id) {
+        if (module(id).map(LobbyModule::hasAdmin).orElse(false)) openModule(viewer, id);
+        else openModules(viewer);
+    }
+
+    /** Opens a module's settings page. */
+    public void openSettings(@NotNull Player viewer, @NotNull String moduleId) {
+        settings.openPage(viewer, moduleId);
+    }
+
+    /** Switches a module and shows its screen as it is now. */
+    void toggle(Player viewer, String id) {
+        module(id).ifPresent(module -> ModuleSwitches.toggle(lobby, viewer, module, null,
+                () -> lobby.getTasks().runAtEntity(viewer, () -> openModule(viewer, id))));
     }
 }

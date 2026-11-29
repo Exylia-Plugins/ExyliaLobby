@@ -23,7 +23,7 @@ items:
       - "  {letters_black}· {success}{icon:on} {letters}Module an{letters_black}: {success}%modules_on%{letters_black}/{info}%modules_total%"
 
   modules:
-    slot: 11
+    slot: 12
     material: COMMAND_BLOCK
     name: "{letters}Lobby {letters_black}▸ <gradient:{primary}:{secondary_light}>Module</gradient>"
     lore:
@@ -34,12 +34,11 @@ items:
       - " {letters}an oder aus, {highlight}live{letters}."
       - ""
       - "{primary}{icon:click} Klicke zum Öffnen"
-      - "{letters_black}Jedes Modul mit seinem Status."
     actions:
       - 'exylialobby:admin_modules'
 
   areas:
-    slot: 12
+    slot: 13
     material: FILLED_MAP
     name: "{letters}Lobby {letters_black}▸ <gradient:{primary}:{secondary_light}>Bereiche</gradient>"
     lore:
@@ -50,28 +49,11 @@ items:
       - " {letters}die Lobby-Regeln gelten."
       - ""
       - "{primary}{icon:click} Klicke zum Öffnen"
-      - "{letters_black}Welt hinzufügen oder Box wählen."
     actions:
       - 'exylialobby:admin_areas'
 
-  settings:
-    slot: 14
-    material: COMPARATOR
-    name: "{letters}Lobby {letters_black}▸ <gradient:{primary}:{secondary_light}>&lEINSTELLUNGEN</gradient>"
-    lore:
-      - "{letters_black}Konfiguration"
-      - ""
-      - "{primary}✎ Information"
-      - " {letters}Jede Einstellung jedes Moduls"
-      - " {letters}ohne die {highlight}Dateien{letters} zu bearbeiten."
-      - ""
-      - "{primary}{icon:click} Klicke zum Öffnen"
-      - "{letters_black}Einstellungen jeder Datei."
-    actions:
-      - 'exylialobby:admin_settings'
-
   reload:
-    slot: 15
+    slot: 14
     material: CLOCK
     name: "{letters}Lobby {letters_black}▸ <gradient:{primary}:{secondary_light}>Neu laden</gradient>"
     lore:
@@ -82,6 +64,5 @@ items:
       - " {letters}du sie von Hand bearbeitet hast."
       - ""
       - "{primary}{icon:click} Klicke zum Neuladen"
-      - "{letters_black}Probleme stehen im Chat."
     actions:
       - 'exylialobby:admin_reload'

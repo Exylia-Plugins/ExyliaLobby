@@ -34,13 +34,9 @@ pagination:
       - "{primary}✦ Estado"
       - "  {letters_black}· {info}{icon:redstone} {letters}Estado{letters_black}: %module_state%"
       - ""
-      - "{primary}{icon:click} Clic izquierdo {letters_black}· {letters}activar o desactivar"
-      - "{letters_black}Se aplica al instante."
-      - "{primary}{icon:right_click} Clic derecho {letters_black}· {letters}abrir"
-      - "{letters_black}Su pantalla o sus ajustes."
+      - "{primary}{icon:click} %module_click%"
     actions:
-      - 'left: exylialobby:module_toggle %module_id%'
-      - 'right: exylialobby:module_open %module_id%'
+      - 'exylialobby:module_open %module_id%'
 
   navigation:
     previous:

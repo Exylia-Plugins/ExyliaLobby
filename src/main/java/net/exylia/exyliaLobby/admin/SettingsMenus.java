@@ -30,7 +30,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * The settings hub and one page per module: the values an admin tunes while the server runs, drawn from the
+* One settings page per module: the values an admin tunes while the server runs, drawn from the
  * module's own settings file. A page of a module that is off opens the Modules screen instead.
  *
  * <p>Gadget cooldowns live in a map of records, which {@link ConfigEdits} does not edit, so they are handled here.
@@ -70,7 +70,7 @@ final class SettingsMenus {
     }
 
     static List<String> menuIds() {
-        List<String> ids = new ArrayList<>(List.of(HUB));
+        List<String> ids = new ArrayList<>();
         PAGES.keySet().forEach(id -> ids.add(HUB + "_" + id));
         return ids;
     }
@@ -88,7 +88,7 @@ final class SettingsMenus {
     }
 
     private ConfigEdits edits(String id) {
-        return ConfigEdits.of(lobby.getPlugin(), () -> file(id));
+        return ConfigEdits.of(lobby.getPlugin(), () -> file(id)).brief();
     }
 
     private static String name(String page, String key) {
@@ -100,6 +100,10 @@ final class SettingsMenus {
         Map<String, Object> context = new LinkedHashMap<>(edits(id).placeholders(id + "_"));
         context.put(id + "_state", (Supplier<String>) () -> module(id).isPresent()
                 ? "{success}{icon:on} " + Phrases.tr("On") : "{error}{icon:off} " + Phrases.tr("Off"));
+        context.put("back_name", lobby.getRegistered().stream().anyMatch(m -> m.getId().equals(id) && m.hasAdmin())
+                ? lobby.getNames().get().of(id).name() : lobby.getMessages().get().admin().modulesName());
+        context.put(id + "_toggle", (Supplier<String>) () -> "{primary}{icon:click} " + (module(id).isPresent()
+                ? lobby.getMessages().get().admin().turnOff() : lobby.getMessages().get().admin().turnOn()));
         if (id.equals(GADGETS) && file(id) != null) {
             for (String gadget : new GadgetsSettings().gadgets().keySet()) {
                 String name = name(id, "gadgets." + gadget + ".cooldown");
@@ -111,32 +115,17 @@ final class SettingsMenus {
         return context;
     }
 
-    void openHub(Player admin) {
-        Map<String, Object> context = new LinkedHashMap<>();
-        PAGES.forEach((id, shown) -> {
-            for (String key : shown) {
-                context.put(name(id, key), "{muted}—");
-            }
-            context.putAll(values(id));
-        });
-        menus.open(admin, HUB, context);
-    }
-
     void openPage(Player admin, String id) {
-        if (!PAGES.containsKey(id)) {
-            openHub(admin);
-            return;
-        }
-        if (file(id) == null) {
-            hub.openModules(admin);
+        if (!PAGES.containsKey(id) || file(id) == null) {
+            hub.openModule(admin, id);
             return;
         }
         menus.open(admin, HUB + "_" + id, values(id));
     }
 
     void register(PluginActions actions, String permission) {
-        actions.registerSync("settings_hub", permission, (action, args) -> {
-            openHub(action.player());
+        actions.registerSync("settings_back", permission, (action, args) -> {
+            hub.settingsBack(action.player(), args.string(0, ""));
             return ActionResult.success();
         });
         actions.registerSync("settings_page", permission, (action, args) -> {
@@ -186,7 +175,6 @@ final class SettingsMenus {
     private String cooldownHint(String gadget) {
         List<String> lines = new ArrayList<>();
         lines.add("{primary}{icon:click} " + Phrases.tr("Click to change"));
-        lines.add("{letters_black}" + Phrases.tr("Type the new value."));
         if (current(gadget) != defaults(gadget)) {
             lines.add("{primary}{icon:right_click} " + Phrases.tr("Shift-right-click {letters_black}· {letters}reset"));
         }

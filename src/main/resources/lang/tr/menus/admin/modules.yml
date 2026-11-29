@@ -34,13 +34,9 @@ pagination:
       - "{primary}✦ Durum"
       - "  {letters_black}· {info}{icon:redstone} {letters}Durum{letters_black}: %module_state%"
       - ""
-      - "{primary}{icon:click} Sol tık {letters_black}· {letters}aç / kapat"
-      - "{letters_black}Anında uygulanır, restart yok."
-      - "{primary}{icon:right_click} Sağ tık {letters_black}· {letters}aç"
-      - "{letters_black}Ekranını veya ayarlarını açar."
+      - "{primary}{icon:click} %module_click%"
     actions:
-      - 'left: exylialobby:module_toggle %module_id%'
-      - 'right: exylialobby:module_open %module_id%'
+      - 'exylialobby:module_open %module_id%'
 
   navigation:
     previous:

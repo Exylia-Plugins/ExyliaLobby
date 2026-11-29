@@ -3,7 +3,14 @@ package net.exylia.exyliaLobby.module.movement;
 import net.exylia.exyliaLobby.module.Busy;
 import net.exylia.exyliaLobby.module.LobbyContext;
 import net.exylia.exyliaLobby.module.LobbyModule;
+import net.exylia.exyliaLobby.config.LobbyMessages;
 import net.exylia.exyliaLobby.module.shared.AdminScreens;
+import net.exylia.exyliaLobby.module.shared.Cards;
+import net.exylia.exyliaLobby.module.shared.Panel;
+import net.exylia.lib.text.Lore;
+import net.exylia.lib.util.teleport.Teleports;
+import org.bukkit.Bukkit;
+import org.bukkit.World;
 import net.exylia.lib.task.Tasks;
 import net.exylia.lib.config.ConfigFile;
 import net.exylia.lib.movement.DoubleJump;
@@ -104,6 +111,7 @@ public final class MovementModule extends LobbyModule {
         List<JumpPad> list = new ArrayList<>();
         for (Map.Entry<String, MovementSettings.Pad> entry : config.list().entrySet()) {
             MovementSettings.Pad pad = entry.getValue();
+            if (pad.disabled()) continue;
             for (int i = 0; i < pad.blocks().size(); i++) {
                 String[] at = pad.blocks().get(i).trim().split("\\s+");
                 if (at.length != 4) {
@@ -118,7 +126,7 @@ public final class MovementModule extends LobbyModule {
                     plugin().getLogger().warning("Launch pad " + entry.getKey() + ": '" + pad.blocks().get(i) + "' is not 'world x y z', skipped.");
                     continue;
                 }
-                list.add(pad.fixed() ? built.towards((float) pad.yaw()) : built);
+                list.add((pad.fixed() ? built.towards((float) pad.yaw()) : built).withGlide(pad.glide()));
             }
         }
         return list;
@@ -142,14 +150,27 @@ public final class MovementModule extends LobbyModule {
     }
 
     @Override
+    public @NotNull List<Panel.Card> hubCards(@NotNull Player viewer, @NotNull Runnable hub) {
+        MovementMessages text = messages.get();
+        LobbyMessages.Admin shared = context.messages().get().admin();
+        Lore lore = Lore.of(Lore.Tone.PRIMARY).subtitle(text.listKind()).section(shared.information());
+        text.padsText().forEach(lore::text);
+        lore.section("✦", shared.status()).stat("map", "info", text.padsCount(), String.valueOf(settings.get().pads().list().size()))
+                .action(shared.open());
+        return List.of(Panel.Card.of("SLIME_BLOCK", Lore.name(Lore.Tone.PRIMARY, names().name(), text.padsName()), lore.lines(),
+                (who, click) -> openAdmin(who, hub)));
+    }
+
+    private net.exylia.exyliaLobby.config.ModuleNames.Info names() {
+        return context.hub().names().of(ID);
+    }
+
+    @Override
     public void openAdmin(@NotNull Player viewer, @NotNull Runnable back) {
         this.back = back;
         MovementMessages text = messages.get();
-        screens.open(viewer, back, "Modules", text.listTitle(), text.listKind(), List.of(
-                new AdminScreens.Add("SLIME_BLOCK", text.addPadTitle(), text.addPadText(), text.addPadClick(), text.addPadNext(),
-                        admin -> add(admin, false)),
-                new AdminScreens.Add("SPYGLASS", text.addAimedTitle(), text.addAimedText(), text.addAimedClick(), text.addAimedNext(),
-                        admin -> add(admin, true))),
+        screens.open(viewer, back, names().name(), text.listTitle(), text.listKind(), List.of(
+                new AdminScreens.Add("SLIME_BLOCK", text.addPadTitle(), text.addPadText(), text.addPadClick(), "", this::add)),
                 this::rows);
     }
 
@@ -161,84 +182,152 @@ public final class MovementModule extends LobbyModule {
         List<UiEntry> rows = new ArrayList<>();
         for (Map.Entry<String, MovementSettings.Pad> entry : settings.get().pads().list().entrySet()) {
             MovementSettings.Pad pad = entry.getValue();
-            List<String> clicks = new ArrayList<>(text.clicks());
-            clicks.add(text.clickBlocks());
             rows.add(AdminScreens.row(entry.getKey(), "SLIME_BLOCK", entry.getKey(), text.rowSubtitle(), List.of(
+                    AdminScreens.stat("on", text.labelState(), state(!pad.disabled())),
                     AdminScreens.stat("map", text.labelBlocks(), "{info}" + pad.blocks().size()),
                     AdminScreens.stat("blaze", text.labelPower(), "{info}" + pad.power()),
                     AdminScreens.stat("arrow", text.labelVertical(), "{info}" + pad.vertical()),
-                    AdminScreens.stat("compass", text.labelDirection(), pad.fixed()
-                            ? Values.of("yaw", Math.round(pad.yaw())).apply(text.directionFixed()) : text.directionLook())),
-                    clicks, false));
+                    AdminScreens.stat("compass", text.labelDirection(), direction(pad))),
+                    List.of(screens.openLine()), !pad.disabled()));
         }
         return rows;
     }
 
-    private void click(Player viewer, String click, String id) {
-        MovementSettings.Pad pad = settings.get().pads().list().get(id);
-        if (pad == null) return;
+    private String direction(MovementSettings.Pad pad) {
         MovementMessages text = messages.get();
-        Runnable reopen = () -> openAdmin(viewer, back);
-        switch (click) {
-            case "left" -> ask(viewer, text.promptPower(), pad.power(), 0.1, 8, value -> change(viewer, id, current -> current.withPower(value)));
-            case "right" -> ask(viewer, text.promptVertical(), pad.vertical(), 0.1, 4, value -> change(viewer, id, current -> current.withVertical(value)));
-            case "turn" -> {
-                if (pad.fixed()) {
-                    change(viewer, id, current -> current.aimed(false, current.yaw()));
-                    screens.update(viewer);
-                    return;
-                }
-                // The aim is a facing, so it is asked the way a spawn is: stand on the pad looking where it throws.
-                viewer.closeInventory();
-                setup(viewer, reopen).spawn(text.wizardAim(), id, where -> {
-                    change(viewer, id, current -> current.aimed(true, where.getYaw()));
-                    reopen.run();
+        return pad.fixed() ? Values.of("yaw", Math.round(pad.yaw())).apply(text.directionFixed()) : text.directionLook();
+    }
+
+    private String state(boolean on) {
+        LobbyMessages.Modules states = context.messages().get().modules();
+        return on ? states.on() : states.off();
+    }
+
+    private void click(Player viewer, String click, String id) {
+        if (settings.get().pads().list().containsKey(id)) openPad(viewer, id);
+    }
+
+    /** One pad's screen: its switch, how it throws, its blocks, a way to it and a way to delete it. */
+    private void openPad(Player viewer, String id) {
+        Panel.open(plugin(), viewer, () -> padSpec(viewer, id));
+    }
+
+    private Panel.Spec padSpec(Player viewer, String id) {
+        MovementMessages text = messages.get();
+        LobbyMessages.Admin shared = context.messages().get().admin();
+        MovementSettings.Pad pad = settings.get().pads().list().getOrDefault(id, new MovementSettings.Pad());
+        Runnable reopen = () -> openPad(viewer, id);
+        Runnable list = () -> openAdmin(viewer, back);
+
+        boolean on = !pad.disabled();
+        Lore head = Lore.of(on ? Lore.Tone.SUCCESS : Lore.Tone.PRIMARY).subtitle(text.listKind()).section(shared.information());
+        text.headerText().forEach(head::text);
+        head.section("✦", shared.status()).stat("redstone", "info", text.labelState(), state(on))
+                .action(on ? shared.turnOff() : shared.turnOn());
+        Panel.Card header = new Panel.Card("SLIME_BLOCK", Lore.name(on ? Lore.Tone.SUCCESS : Lore.Tone.PRIMARY, text.listKind(), id),
+                head.lines(), on, (who, click) -> {
+                    change(who, id, current -> current.withDisabled(!current.disabled()));
+                    Panel.refresh(plugin(), who);
                 });
-            }
-            case "drop" -> {
-                viewer.closeInventory();
-                editBlocks(viewer, id, reopen);
-            }
-            case "shift" -> screens.confirm(viewer, Values.of("pad", id).apply(text.confirmRemove()), () -> {
-                savePads(list -> {
-                    list.remove(id);
-                    return list;
-                });
-                send(viewer, text.padRemoved(), Values.of("pad", id));
-            }, reopen);
-            default -> {
-            }
+
+        List<Panel.Card> cards = new ArrayList<>();
+        cards.add(Cards.setting(shared, "BLAZE_POWDER", text.listKind(), text.labelPower(), text.settingKind(), text.powerText(),
+                "blaze", text.labelPower(), "info", String.valueOf(pad.power()), shared.change(),
+                (who, click) -> ask(who, text.promptPower(), pad.power(), 0.1, 8,
+                        value -> change(who, id, current -> current.withPower(value)), reopen)));
+        cards.add(Cards.setting(shared, "FEATHER", text.listKind(), text.labelVertical(), text.settingKind(), text.verticalText(),
+                "arrow", text.labelVertical(), "info", String.valueOf(pad.vertical()), shared.change(),
+                (who, click) -> ask(who, text.promptVertical(), pad.vertical(), 0.1, 4,
+                        value -> change(who, id, current -> current.withVertical(value)), reopen)));
+        cards.add(Cards.setting(shared, "COMPASS", text.listKind(), text.labelDirection(), text.settingKind(), text.directionText(),
+                "compass", text.labelDirection(), "info", direction(pad),
+                pad.fixed() ? text.directionClickLook() : text.directionClickFixed(),
+                (who, click) -> {
+                    if (pad.fixed()) {
+                        change(who, id, current -> current.aimed(false, current.yaw()));
+                        Panel.refresh(plugin(), who);
+                    } else {
+                        aim(who, id, reopen);
+                    }
+                }));
+        if (pad.fixed()) {
+            cards.add(Cards.setting(shared, "SPYGLASS", text.listKind(), text.aimName(), text.settingKind(), text.aimText(),
+                    "compass", text.labelDirection(), "info", direction(pad), text.aimClick(),
+                    (who, click) -> aim(who, id, reopen)));
+        }
+        cards.add(Cards.setting(shared, "ELYTRA", text.listKind(), text.labelGlide(), text.settingKind(), text.glideText(),
+                "feather", text.labelGlide(), "info", state(pad.glide()), shared.change(),
+                (who, click) -> {
+                    change(who, id, current -> current.withGlide(!current.glide()));
+                    Panel.refresh(plugin(), who);
+                }));
+        cards.add(Cards.setting(shared, "GRASS_BLOCK", text.listKind(), text.labelBlocks(), text.settingKind(), text.blocksText(),
+                "map", text.labelBlocks(), "info", String.valueOf(pad.blocks().size()), text.blocksClick(),
+                (who, click) -> {
+                    who.closeInventory();
+                    editBlocks(who, id, reopen);
+                }));
+
+        Panel.Card teleport = pad.blocks().isEmpty() ? null : Cards.teleport(shared, text.listKind(), who -> teleport(who, pad));
+        Panel.Card delete = Cards.delete(shared, text.listKind(), text.deleteText(),
+                who -> screens.confirm(who, Values.of("pad", id).apply(text.confirmRemove()), () -> {
+                    savePads(pads -> {
+                        pads.remove(id);
+                        return pads;
+                    });
+                    send(who, text.padRemoved(), Values.of("pad", id));
+                    list.run();
+                }, reopen));
+        return new Panel.Spec(Values.of("pad", id).apply(text.detailTitle()), header, cards, teleport,
+                Cards.back(shared, text.listTitle(), who -> list.run()), delete);
+    }
+
+    /** Stand on the pad looking where it throws and sneak-click: the aim is a facing, asked the way a spawn is. */
+    private void aim(Player viewer, String id, Runnable reopen) {
+        viewer.closeInventory();
+        setup(viewer, reopen).spawn(messages.get().wizardAim(), id, where -> {
+            change(viewer, id, current -> current.aimed(true, where.getYaw()));
+            reopen.run();
+        });
+    }
+
+    private void teleport(Player viewer, MovementSettings.Pad pad) {
+        String[] at = pad.blocks().get(0).trim().split("\\s+");
+        World world = at.length == 4 ? Bukkit.getWorld(at[0]) : null;
+        if (world == null) return;
+        try {
+            Location target = new Location(world, Integer.parseInt(at[1]) + 0.5, Integer.parseInt(at[2]) + 1, Integer.parseInt(at[3]) + 0.5,
+                    viewer.getLocation().getYaw(), viewer.getLocation().getPitch());
+            viewer.closeInventory();
+            Teleports.of(plugin()).to(viewer, target).warmup(0).start();
+        } catch (NumberFormatException ignored) {
+            // A hand-edited block that is not "world x y z": nothing to go to.
         }
     }
 
     /**
-     * Click a block to add it to the pad, or one of its blocks to take it off; the wizard comes back after each click
-     * until cancelled, which reopens the list.
+     * Click blocks to add them to the pad or take them off, all in one go; a sneak-click (or the cancel word) brings
+     * the admin back to the pad's screen.
      */
     private void editBlocks(Player viewer, String id, Runnable reopen) {
         MovementMessages text = messages.get();
-        setup(viewer, reopen).block(text.wizardBlocks(), id, at -> {
+        setup(viewer, reopen).blocks(text.wizardBlocks(), id, at -> {
             MovementSettings.Pad pad = settings.get().pads().list().get(id);
-            if (pad == null) {
-                reopen.run();
+            if (pad == null) return;
+            String block = MovementSettings.block(at.getWorld().getName(), at.getBlockX(), at.getBlockY(), at.getBlockZ());
+            String other = owner(block);
+            if (other != null && !other.equals(id)) {
+                send(viewer, text.samePlace(), Values.of());
                 return;
             }
-            String block = MovementSettings.block(at.getWorld().getName(), at.getBlockX(), at.getBlockY(), at.getBlockZ());
-            if (!pad.blocks().contains(block) && owner(block) != null) {
-                send(viewer, text.samePlace(), Values.of());
-            } else {
-                List<String> blocks = new ArrayList<>(pad.blocks());
-                boolean added = !blocks.remove(block);
-                if (added) blocks.add(block);
-                savePads(list -> {
-                    list.computeIfPresent(id, (key, old) -> old.withBlocks(blocks));
-                    return list;
-                });
-                send(viewer, added ? text.blockAdded() : text.blockRemoved(), Values.of("pad", id).put("count", blocks.size()));
-            }
-            Tasks.of(plugin()).runAtEntity(viewer, () -> {
-                if (viewer.isOnline()) editBlocks(viewer, id, reopen);
+            List<String> blocks = new ArrayList<>(pad.blocks());
+            boolean added = !blocks.remove(block);
+            if (added) blocks.add(block);
+            savePads(list -> {
+                list.computeIfPresent(id, (key, old) -> old.withBlocks(blocks));
+                return list;
             });
+            send(viewer, added ? text.blockAdded() : text.blockRemoved(), Values.of("pad", id).put("count", blocks.size()));
         });
     }
 
@@ -250,9 +339,9 @@ public final class MovementModule extends LobbyModule {
         return null;
     }
 
-    private void ask(Player viewer, String prompt, double current, double min, double max, java.util.function.DoubleConsumer apply) {
+    private void ask(Player viewer, String prompt, double current, double min, double max,
+                     java.util.function.DoubleConsumer apply, Runnable reopen) {
         viewer.closeInventory();
-        Runnable reopen = () -> openAdmin(viewer, back);
         screens.inputs().answered(viewer, screens.inputs().decimal(viewer, prompt)
                         .range(BigDecimal.valueOf(min), BigDecimal.valueOf(max)).defaultValue(BigDecimal.valueOf(current)).transports(AdminScreens.NO_SCREEN).open(),
                 value -> {
@@ -267,41 +356,31 @@ public final class MovementModule extends LobbyModule {
             if (old != null) list.put(id, edit.apply(old));
             return list;
         });
-        send(viewer, messages.get().padChanged(), Values.of("pad", id));
     }
 
-    /** A new pad: a clicked block that throws the way the runner looks, or (aimed) the block stood on, throwing that way. */
-    private void add(Player admin, boolean aimed) {
+    /** A new pad on a clicked block, throwing the way the runner looks; its screen opens next. */
+    private void add(Player admin) {
         MovementMessages text = messages.get();
         Runnable reopen = () -> openAdmin(admin, back);
         admin.closeInventory();
-        if (aimed) {
-            setup(admin, reopen).spawn(text.wizardAimed(), where -> {
-                Block feet = where.getBlock();
-                save(admin, feet.getType().isAir() ? feet.getRelative(0, -1, 0) : feet, true, where.getYaw(), reopen);
+        setup(admin, reopen).block(text.wizardPad(), at -> {
+            Block block = at.getBlock();
+            String place = MovementSettings.block(block.getWorld().getName(), block.getX(), block.getY(), block.getZ());
+            if (owner(place) != null) {
+                send(admin, text.samePlace(), Values.of());
+                reopen.run();
+                return;
+            }
+            int number = settings.get().pads().list().size() + 1;
+            while (settings.get().pads().list().containsKey("pad-" + number)) number++;
+            String id = "pad-" + number;
+            savePads(list -> {
+                list.put(id, new MovementSettings.Pad().withBlocks(new ArrayList<>(List.of(place))));
+                return list;
             });
-        } else {
-            setup(admin, reopen).block(text.wizardPad(), at -> save(admin, at.getBlock(), false, 0, reopen));
-        }
-    }
-
-    private void save(Player admin, Block block, boolean fixed, float yaw, Runnable reopen) {
-        MovementMessages text = messages.get();
-        String at = MovementSettings.block(block.getWorld().getName(), block.getX(), block.getY(), block.getZ());
-        if (owner(at) != null) {
-            send(admin, text.samePlace(), Values.of());
-            reopen.run();
-            return;
-        }
-        int number = settings.get().pads().list().size() + 1;
-        while (settings.get().pads().list().containsKey("pad-" + number)) number++;
-        String id = "pad-" + number;
-        savePads(list -> {
-            list.put(id, new MovementSettings.Pad(new ArrayList<>(List.of(at)), 1.6, 0.9, fixed, yaw));
-            return list;
+            send(admin, text.padAdded(), Values.of("pad", id));
+            openPad(admin, id);
         });
-        send(admin, text.padAdded(), Values.of("pad", id));
-        reopen.run();
     }
 
     // ======================== shared ========================

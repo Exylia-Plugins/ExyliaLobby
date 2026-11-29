@@ -148,6 +148,11 @@ public final class AdminScreens {
                 .build();
     }
 
+    /** The one action line of a row: a click opens what the row is. */
+    public @NotNull String openLine() {
+        return "{primary}{icon:click} " + context.messages().get().admin().configure();
+    }
+
     /** A stat line of a card: {@code · icon Label: value}, the icon a named ExyliaLib sprite. */
     public static @NotNull String stat(@NotNull String icon, @NotNull String label, @NotNull String value) {
         return "  {letters_black}· {info}{icon:" + icon + "} {letters}" + label + "{letters_black}: " + value;

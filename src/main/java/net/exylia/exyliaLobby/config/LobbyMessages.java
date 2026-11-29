@@ -1,5 +1,7 @@
 package net.exylia.exyliaLobby.config;
 
+import java.util.List;
+
 import net.exylia.lib.config.Comment;
 
 /**
@@ -16,12 +18,64 @@ public record LobbyMessages(
 
         Modules modules,
 
-        Areas areas) {
+        Areas areas,
+
+        @Comment("Words every admin screen shares: module screens, detail screens, Back and Delete.")
+        Admin admin) {
 
     public LobbyMessages() {
         this("{primary}&lLOBBY {letters_black}•<reset>",
                 "[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {letters}The {highlight}%module%{letters} module is switched off.",
-                new Modules(), new Areas());
+                new Modules(), new Areas(), new Admin());
+    }
+
+    public LobbyMessages(String prefix, String moduleOff, Modules modules, Areas areas) {
+        this(prefix, moduleOff, modules, areas, new Admin());
+    }
+
+    /**
+     * The shared card words. {@code moduleTitle} is a module screen's title, with {@code %module%}; {@code fileOnly}
+     * says where a module without in-game settings is set up, with {@code %file%}.
+     */
+    public record Admin(
+            String moduleTitle,
+            String moduleKind,
+            String information,
+            String status,
+            String state,
+            String turnOn,
+            String turnOff,
+            List<String> offText,
+            List<String> fileOnly,
+            String open,
+            String configure,
+            String change,
+            String settingsName,
+            String settingsKind,
+            List<String> settingsText,
+            String back,
+            String modulesName,
+            String deleteName,
+            String deleteKind,
+            String deleteClick,
+            String confirmNote,
+            String teleportName,
+            String teleportKind,
+            String teleportClick) {
+
+        public Admin() {
+            this("{primary}&lLOBBY {letters_black}» {highlight}%module%",
+                    "Lobby module", "Information", "Status", "State",
+                    "Click to turn on", "Click to turn off",
+                    List.of("Turn the module on to", "set it up."),
+                    List.of("Set up in its file:", "{highlight}%file%"),
+                    "Click to open", "Click to configure", "Click to change",
+                    "Settings", "Module settings",
+                    List.of("The values you tune while", "the server runs."),
+                    "Click to go back", "Modules",
+                    "Delete", "Danger zone", "Click to delete", "You will be asked to confirm.",
+                    "Teleport", "Test", "Click to teleport");
+        }
     }
 
     public record Modules(
