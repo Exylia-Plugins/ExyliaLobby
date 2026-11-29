@@ -178,7 +178,6 @@ screens:
   no-courses: '{muted}Başka parkur yok'
   no-areas: '{muted}Başka alan yok'
 staff:
-  back: Parkur
   title-courses: Parkurlar
   kind-course: Parkur
   title-areas: Sonsuz alanlar
@@ -195,55 +194,26 @@ staff:
   label-world: Dünya
   label-start: Başlangıç
   label-floor: Zemin
-  clicks-course:
-  - '{primary}{icon:click} Sol tık {letters_black}· {letters}düzenle'
-  - '{primary}{icon:right_click} Sağ tık {letters_black}· {letters}aç / kapat'
-  - '{error}{icon:right_click} Shift + sağ tık {letters_black}· {letters}sil'
-  - '{letters_black}Onay istenecek.'
-  clicks-area:
-  - '{error}{icon:right_click} Sağ tık {letters_black}· {letters}sil'
-  - '{letters_black}Onay istenecek.'
-  clicks-theme:
-  - '{primary}{icon:click} Tık {letters_black}· {letters}aç / kapat'
-  - '{letters_black}Açıkken sonsuz yollar kullanır.'
   create-course:
     title: Oluştur
     text:
     - ' {letters}Ona ad ver, sonra başlangıcı,'
     - ' {letters}kontrol noktalarını ve bitişi ayarla.'
     click: Başlamak için tıkla
-    next: Bitince düzenleyicisi açılır.
-  settings-courses:
-    title: Ayarlar
-    text:
-    - ' {letters}Modlar, hile koruması,'
-    - ' {letters}sıralamalar ve fazlası.'
-    click: Açmak için tıkla
-    next: Tüm parkur ayarları.
   add-area:
     title: Ekle
     text:
     - ' {letters}Ad ver, kutusunu seç, sonra'
     - ' {letters}koşuların başladığı yerde dur.'
     click: Başlamak için tıkla
-    next: Koşular baktığın yöne gider.
-  settings-areas:
-    title: Ayarlar
-    text:
-    - ' {letters}Yol ayarı, kilometre taşları'
-    - ' {letters}ve sonsuz modlar.'
-    click: Açmak için tıkla
-    next: Tüm parkur ayarları.
   edit-themes:
     title: Blokları düzenle
     text:
     - ' {letters}Her temanın yolunu'
     - ' {letters}çizdiği bloklar.'
     click: Açmak için tıkla
-    next: Temalar dosyasını açar.
   enable-themes:
     title: Hepsini etkinleştir
     text:
     - ' {letters}Tüm temaları açar.'
     click: Etkinleştirmek için tıkla
-    next: Sonsuz yollar hepsini kullanır.

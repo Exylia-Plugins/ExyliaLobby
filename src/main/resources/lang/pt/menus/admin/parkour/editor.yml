@@ -1,4 +1,4 @@
-menu-version: 4
+menu-version: 5
 # NÃO EDITE — REGENERADO A CADA INICIALIZAÇÃO.
 #
 # Um percurso de parkour: onde começa, passa e termina, e como é julgado.
@@ -38,7 +38,6 @@ items:
       - "  {letters_black}· {info}{icon:compass} {letters}Largada{letters_black}: %start_state%"
       - ""
       - "{success}{icon:click} Clique para começar"
-      - "{letters_black}Substitui a largada."
     actions:
       - 'exylialobby:parkour_edit start %course_id%'
 
@@ -57,7 +56,6 @@ items:
       - "  {letters_black}· {info}{icon:check} {letters}Checkpoints{letters_black}: {info}%checkpoints%"
       - ""
       - "{success}{icon:click} Clique para começar"
-      - "{letters_black}Entra depois do último."
     actions:
       - 'exylialobby:parkour_edit checkpoint %course_id%'
 
@@ -76,7 +74,6 @@ items:
       - "  {letters_black}· {info}{icon:star} {letters}Chegada{letters_black}: %finish_state%"
       - ""
       - "{success}{icon:click} Clique para começar"
-      - "{letters_black}Substitui a chegada."
     actions:
       - 'exylialobby:parkour_edit finish %course_id%'
 
@@ -95,7 +92,6 @@ items:
       - "  {letters_black}· {info}{icon:barrier} {letters}Blocos{letters_black}: {info}%kills%"
       - ""
       - "{primary}{icon:click} Clique para começar"
-      - "{letters_black}Depois clique no bloco."
     actions:
       - 'exylialobby:parkour_edit kill %course_id%'
 
@@ -114,7 +110,6 @@ items:
       - "  {letters_black}· {info}{icon:gold} {letters}Metas{letters_black}: {info}%medals%"
       - ""
       - "{primary}{icon:click} Clique para editar"
-      - "{letters_black}Pede três números."
     actions:
       - 'exylialobby:parkour_edit medals %course_id%'
 
@@ -132,7 +127,6 @@ items:
       - "  {letters_black}· {info}{icon:crit} {letters}Dificuldade{letters_black}: {info}%difficulty%"
       - ""
       - "{primary}{icon:click} Clique para editar"
-      - "{letters_black}Texto livre, como Difícil."
     actions:
       - 'exylialobby:parkour_edit difficulty %course_id%'
 
@@ -151,7 +145,6 @@ items:
       - "  {letters_black}· {info}{icon:book} {letters}Editado no arquivo de percursos"
       - ""
       - "{primary}{icon:click} Clique para abrir"
-      - "{letters_black}Escolha este percurso lá."
     actions:
       - 'exylialobby:parkour_edit rewards %course_id%'
 
@@ -169,7 +162,6 @@ items:
       - "  {letters_black}· {info}{icon:redstone} {letters}Ativo{letters_black}: %enabled%"
       - ""
       - "{primary}{icon:click} Clique para ativar/desativar"
-      - "{letters_black}Muda na hora."
     actions:
       - 'exylialobby:parkour_edit enabled %course_id%'
 
@@ -185,7 +177,6 @@ items:
       - " {letters}percurso sobre um bloco."
       - ""
       - "{info}{icon:click} Clique para começar"
-      - "{letters_black}Substitui o ranking dele."
     actions:
       - 'exylialobby:parkour_edit board %course_id%'
 

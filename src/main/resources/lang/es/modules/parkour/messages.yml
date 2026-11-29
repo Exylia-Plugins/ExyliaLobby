@@ -237,7 +237,6 @@ screens:
 
 # Las pantallas de staff de /lobbyadmin: listas de recorridos, áreas y temas.
 staff:
-  back: Parkour
   title-courses: Recorridos
   kind-course: Recorrido
   title-areas: Áreas infinitas
@@ -257,17 +256,6 @@ staff:
   label-start: Inicio
   label-floor: Suelo
   # Líneas de clic de las filas, una por línea.
-  clicks-course:
-  - '{primary}{icon:click} Clic izquierdo {letters_black}· {letters}editar'
-  - '{primary}{icon:right_click} Clic derecho {letters_black}· {letters}activar o apagar'
-  - '{error}{icon:right_click} Shift + clic derecho {letters_black}· {letters}eliminar'
-  - '{letters_black}Se te pedirá confirmar.'
-  clicks-area:
-  - '{error}{icon:right_click} Clic derecho {letters_black}· {letters}eliminar'
-  - '{letters_black}Se te pedirá confirmar.'
-  clicks-theme:
-  - '{primary}{icon:click} Clic {letters_black}· {letters}activar o apagar'
-  - '{letters_black}Los caminos infinitos lo usan si está activo.'
   # Los botones de añadir de cada lista (slots 45 y 46).
   create-course:
     title: Crear
@@ -275,38 +263,20 @@ staff:
     - ' {letters}Ponle nombre y fija su inicio,'
     - ' {letters}checkpoints y meta.'
     click: Clic para empezar
-    next: Abre su editor al terminar.
-  settings-courses:
-    title: Ajustes
-    text:
-    - ' {letters}Modos, anticheat, rankings'
-    - ' {letters}y el resto.'
-    click: Clic para abrir
-    next: Todos los ajustes de parkour.
   add-area:
     title: Añadir
     text:
     - ' {letters}Ponle nombre, selecciona su caja'
     - ' {letters}y colócate donde empiezan.'
     click: Clic para empezar
-    next: Las carreras van hacia donde mires.
-  settings-areas:
-    title: Ajustes
-    text:
-    - ' {letters}Ajuste del camino, hitos'
-    - ' {letters}y los modos infinitos.'
-    click: Clic para abrir
-    next: Todos los ajustes de parkour.
   edit-themes:
     title: Editar bloques
     text:
     - ' {letters}Los bloques con los que cada'
     - ' {letters}tema dibuja su camino.'
     click: Clic para abrir
-    next: Abre el archivo de temas.
   enable-themes:
     title: Activar todos
     text:
     - ' {letters}Activa todos los temas.'
     click: Clic para activar
-    next: Los caminos infinitos usan todos.

@@ -1,36 +1,41 @@
 package net.exylia.exyliaLobby.module.parkour;
 
 import net.exylia.exyliaLobby.Permissions;
+import net.exylia.exyliaLobby.config.LobbyMessages;
 import net.exylia.exyliaLobby.module.shared.AdminScreens;
+import net.exylia.exyliaLobby.module.shared.Cards;
+import net.exylia.exyliaLobby.module.shared.Panel;
 import net.exylia.lib.action.ActionResult;
 import net.exylia.lib.action.PluginActions;
 import net.exylia.lib.input.Inputs;
 import net.exylia.lib.web.WebEditor;
+import net.exylia.lib.util.teleport.Teleports;
+import net.exylia.lib.text.Lore;
 import net.exylia.lib.text.Values;
 import net.exylia.lib.ui.Menus;
 import net.exylia.lib.ui.UiEntry;
+import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.Material;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
 /**
- * The staff screens: a hub, the course list and editor, the endless areas and the themes. Every edit goes through
- * the same {@link ParkourModule} methods the {@code /lobbyadmin parkour} commands use.
+ * The staff screens: the module screen's three cards, the course list and editor, and the endless area and theme lists
+ * with a screen each. A click on a row opens its screen, where every setting is one card. Every edit goes through the
+ * same {@link ParkourModule} methods the {@code /lobbyadmin parkour} commands use.
  */
 final class ParkourAdminScreens {
 
-    static final String HUB = "admin/parkour/hub";
     static final String EDITOR = "admin/parkour/editor";
 
     private final ParkourModule module;
-    private final Map<UUID, Runnable> backs = new ConcurrentHashMap<>();
     private AdminScreens courses;
     private AdminScreens areas;
     private AdminScreens themes;
@@ -40,7 +45,6 @@ final class ParkourAdminScreens {
     }
 
     void register() {
-        module.ctx().hub().menu(HUB);
         module.ctx().hub().menu(EDITOR);
         courses = new AdminScreens(module.ctx(), "parkour", this::courseClick);
         courses.register();
@@ -51,63 +55,56 @@ final class ParkourAdminScreens {
     }
 
     void clear() {
-        backs.clear();
         for (AdminScreens screen : new AdminScreens[]{courses, areas, themes}) {
             if (screen != null) screen.clear();
         }
     }
 
     void registerActions(PluginActions actions) {
-        actions.registerSync("parkour_admin_open", Permissions.ADMIN, (action, args) -> {
-            Player admin = action.player();
-            switch (args.string(0, "")) {
-                case "courses" -> openCourses(admin);
-                case "areas" -> openAreas(admin);
-                case "themes" -> openThemes(admin);
-                default -> {
-                }
-            }
-            return ActionResult.success();
-        });
-        actions.registerSync("parkour_admin_back", Permissions.ADMIN, (action, args) -> {
-            backs.getOrDefault(action.player().getUniqueId(), () -> module.ctx().hub().open(action.player())).run();
-            return ActionResult.success();
-        });
         actions.registerSync("parkour_edit", Permissions.ADMIN, (action, args) -> {
             edit(action.player(), args.string(0, ""), args.string(1, ""));
             return ActionResult.success();
         });
     }
 
-    // ======================== hub ========================
+    // ======================== module screen ========================
 
-    void openHub(Player admin, Runnable back) {
-        backs.put(admin.getUniqueId(), back);
-        Menus.of(module.ctx().plugin()).open(admin, HUB, Map.of(
-                "courses_total", (Supplier<String>) () -> String.valueOf(module.catalogue().courses().size()),
-                "courses_ready", (Supplier<String>) () -> String.valueOf(module.catalogue().courses().values().stream()
-                        .filter(ParkourCourses.Course::ready).count()),
-                "areas_total", (Supplier<String>) () -> String.valueOf(module.rules().endless().areas().size()),
-                "themes_on", (Supplier<String>) () -> String.valueOf(module.themeSet().themes().values().stream()
-                        .filter(ParkourThemes.Theme::enabled).count())));
+    /** The cards of the module's screen: courses, endless areas and themes, each with how many there are. */
+    List<Panel.Card> hubCards(Player viewer) {
+        ParkourMessages.Staff t = module.text().staff();
+        LobbyMessages.Admin shared = module.ctx().messages().get().admin();
+        return List.of(
+                hubCard(shared, "FILLED_MAP", t.titleCourses(), t.hubCoursesText(), "check", module.catalogue().courses().size(),
+                        this::openCourses),
+                hubCard(shared, "GRASS_BLOCK", t.titleAreas(), t.hubAreasText(), "map", module.rules().endless().areas().size(),
+                        this::openAreas),
+                hubCard(shared, "PAINTING", t.titleThemes(), t.hubThemesText(), "pickaxe", module.themeSet().themes().size(),
+                        this::openThemes));
     }
 
-    private void hub(Player admin) {
-        openHub(admin, backs.getOrDefault(admin.getUniqueId(), () -> module.ctx().hub().open(admin)));
+    private Panel.Card hubCard(LobbyMessages.Admin shared, String icon, String title, List<String> text, String statIcon, int count,
+                               java.util.function.Consumer<Player> open) {
+        Lore lore = Lore.of(Lore.Tone.PRIMARY).subtitle(module.text().staff().hubKind()).section(shared.information());
+        text.forEach(lore::text);
+        lore.section("✦", shared.status()).stat(statIcon, "info", title, String.valueOf(count)).action(shared.open());
+        return Panel.Card.of(icon, Lore.name(Lore.Tone.PRIMARY, moduleName(), title), lore.lines(), (who, click) -> open.accept(who));
     }
 
-    private void settings(Player admin, Runnable reopen) {
-        module.ctx().hub().openSettings(admin, module.getId());
+    private String moduleName() {
+        return module.ctx().hub().names().of(ParkourModule.ID).name();
+    }
+
+    /** Back to the module's own screen. */
+    private void openModule(Player admin) {
+        module.ctx().hub().openModule(admin, ParkourModule.ID);
     }
 
     // ======================== courses ========================
 
     void openCourses(Player admin) {
         ParkourMessages.Staff t = module.text().staff();
-        courses.open(admin, () -> hub(admin), t.back(), t.titleCourses(), t.kindCourse(), List.of(
-                button("WRITABLE_BOOK", t.createCourse(), this::create),
-                button("COMPARATOR", t.settingsCourses(), player -> settings(player, () -> openCourses(player)))),
-                () -> courseRows());
+        courses.open(admin, () -> openModule(admin), moduleName(), t.titleCourses(), t.kindCourse(), List.of(
+                button("WRITABLE_BOOK", t.createCourse(), this::create)), () -> courseRows());
     }
 
     private List<UiEntry> courseRows() {
@@ -119,22 +116,12 @@ final class ParkourAdminScreens {
                 List.of(AdminScreens.stat("star", staff.labelDifficulty(), "{info}" + course.difficulty()),
                         AdminScreens.stat("check", staff.labelCheckpoints(), "{info}" + course.checkpoints().size()),
                         AdminScreens.stat("redstone", staff.labelState(), course.enabled() ? t.on() : t.off())),
-                staff.clicksCourse(), course.enabled())));
+                List.of(courses.openLine()), course.enabled())));
         return rows;
     }
 
     private void courseClick(Player admin, String click, String id) {
-        switch (click) {
-            case "left" -> openEditor(admin, id);
-            case "right" -> {
-                module.toggleCourse(admin, id);
-                courses.update(admin);
-            }
-            case "shift" -> courses.confirm(admin, Values.of("course", id).apply(module.text().tools().confirmDelete()),
-                    () -> module.delete(admin, id, deleted -> openCourses(admin)), () -> openCourses(admin));
-            default -> {
-            }
-        }
+        if (module.catalogue().courses().containsKey(id)) openEditor(admin, id);
     }
 
     private void create(Player admin) {
@@ -267,10 +254,8 @@ final class ParkourAdminScreens {
 
     void openAreas(Player admin) {
         ParkourMessages.Staff t = module.text().staff();
-        areas.open(admin, () -> hub(admin), t.back(), t.titleAreas(), t.kindArea(), List.of(
-                button("GRASS_BLOCK", t.addArea(), this::addArea),
-                button("COMPARATOR", t.settingsAreas(), player -> settings(player, () -> openAreas(player)))),
-                () -> areaRows());
+        areas.open(admin, () -> openModule(admin), moduleName(), t.titleAreas(), t.kindArea(), List.of(
+                button("GRASS_BLOCK", t.addArea(), this::addArea)), () -> areaRows());
     }
 
     private List<UiEntry> areaRows() {
@@ -278,29 +263,89 @@ final class ParkourAdminScreens {
         List<UiEntry> rows = new ArrayList<>();
         module.rules().endless().areas().forEach((id, area) -> rows.add(AdminScreens.row(id, "GRASS_BLOCK", id, t.subtitleArea(),
                 List.of(AdminScreens.stat("map", t.labelWorld(), "{info}" + area.world()), AdminScreens.stat("compass", t.labelStart(), "{info}" + area.start())),
-                t.clicksArea(), false)));
+                List.of(areas.openLine()), false)));
         return rows;
     }
 
     private void areaClick(Player admin, String click, String id) {
-        if (click.equals("right")) {
-            admin.closeInventory();
-            module.deleteArea(admin, id, () -> openAreas(admin));
-        }
+        if (module.rules().endless().areas().containsKey(id)) openArea(admin, id);
     }
 
     private void addArea(Player admin) {
         admin.closeInventory();
         var inputs = Inputs.of(module.ctx().plugin());
-        inputs.answered(admin, inputs.slug(admin, module.text().screens().promptArea()).transports(AdminScreens.NO_SCREEN).open(), name -> module.endlessArea(admin, name, () -> openAreas(admin)),
-                () -> openAreas(admin));
+        inputs.answered(admin, inputs.slug(admin, module.text().screens().promptArea()).transports(AdminScreens.NO_SCREEN).open(), name -> {
+            String id = ParkourCourses.id(name);
+            // Its screen opens when the wizard saved it; the list when it was cancelled.
+            module.endlessArea(admin, name, () -> {
+                if (module.rules().endless().areas().containsKey(id)) openArea(admin, id);
+                else openAreas(admin);
+            });
+        }, () -> openAreas(admin));
+    }
+
+    /** One area's screen: where it is and where runs start, a way to it and a way to delete it. */
+    private void openArea(Player admin, String id) {
+        Panel.open(module.ctx().plugin(), admin, () -> areaSpec(admin, id));
+    }
+
+    private Panel.Spec areaSpec(Player admin, String id) {
+        ParkourMessages.Staff t = module.text().staff();
+        LobbyMessages.Admin shared = module.ctx().messages().get().admin();
+        ParkourSettings.Area area = module.rules().endless().areas().getOrDefault(id, new ParkourSettings.Area());
+        Runnable reopen = () -> openArea(admin, id);
+        String heading = t.headings().get(Math.floorMod(area.heading(), t.headings().size()));
+
+        Lore head = Lore.of(Lore.Tone.PRIMARY).subtitle(t.subtitleArea()).section(shared.information());
+        t.areaHeaderText().forEach(head::text);
+        head.section("✦", shared.status()).stat("map", "info", t.labelWorld(), area.world());
+        Panel.Card header = Panel.Card.of("GRASS_BLOCK", Lore.name(Lore.Tone.PRIMARY, t.kindArea(), id), head.lines(), null);
+
+        Lore start = Lore.of(Lore.Tone.PRIMARY).subtitle(t.settingKindArea()).section(shared.information());
+        t.areaStartText().forEach(start::text);
+        start.section("✦", shared.status()).stat("compass", "info", t.labelStart(), area.start())
+                .stat("arrow", "info", t.labelHeading(), heading).action(t.areaStartClick());
+        List<Panel.Card> cards = List.of(
+                Cards.setting(shared, "SPYGLASS", t.kindArea(), t.areaBoxName(), t.settingKindArea(), t.areaBoxText(),
+                        "map", t.labelWorld(), "info", area.world(), t.areaBoxClick(),
+                        (who, click) -> {
+                            who.closeInventory();
+                            module.endlessArea(who, id, reopen);
+                        }),
+                Panel.Card.of("LIME_BED", Lore.name(Lore.Tone.PRIMARY, t.kindArea(), t.areaStartName()), start.lines(),
+                        (who, click) -> module.setAreaStart(who, id, reopen)));
+
+        Panel.Card teleport = Cards.teleport(shared, t.kindArea(), who -> teleport(who, area));
+        Panel.Card delete = Cards.delete(shared, t.kindArea(), t.areaDeleteText(), who -> {
+            who.closeInventory();
+            module.deleteArea(who, id, deleted -> {
+                if (deleted) openAreas(who);
+                else reopen.run();
+            });
+        });
+        return new Panel.Spec(Values.of("area", id).apply(t.titleArea()), header, cards, teleport,
+                Cards.back(shared, t.titleAreas(), who -> openAreas(who)), delete);
+    }
+
+    private void teleport(Player admin, ParkourSettings.Area area) {
+        String[] at = area.start().trim().split("\\s+");
+        World world = Bukkit.getWorld(area.world());
+        if (world == null || at.length != 3) return;
+        try {
+            Location target = new Location(world, Integer.parseInt(at[0]) + 0.5, Integer.parseInt(at[1]) + 1, Integer.parseInt(at[2]) + 0.5,
+                    admin.getLocation().getYaw(), admin.getLocation().getPitch());
+            admin.closeInventory();
+            Teleports.of(module.ctx().plugin()).to(admin, target).warmup(0).start();
+        } catch (NumberFormatException ignored) {
+            // A hand-edited start that is not "x y z": nothing to go to.
+        }
     }
 
     // ======================== themes ========================
 
     void openThemes(Player admin) {
         ParkourMessages.Staff t = module.text().staff();
-        themes.open(admin, () -> hub(admin), t.back(), t.titleThemes(), t.kindTheme(), List.of(
+        themes.open(admin, () -> openModule(admin), moduleName(), t.titleThemes(), t.kindTheme(), List.of(
                 button("PAINTING", t.editThemes(), player -> {
                     player.closeInventory();
                     WebEditor.open(player, module.ctx().plugin());
@@ -319,18 +364,47 @@ final class ParkourAdminScreens {
         module.themeSet().themes().forEach((id, theme) -> rows.add(AdminScreens.row(id, icon(theme.floor(), "STONE"), id, staff.subtitleTheme(),
                 List.of(AdminScreens.stat("redstone", staff.labelState(), theme.enabled() ? t.on() : t.off()),
                         AdminScreens.stat("pickaxe", staff.labelFloor(), "{info}" + theme.floor())),
-                staff.clicksTheme(), theme.enabled())));
+                List.of(themes.openLine()), theme.enabled())));
         return rows;
     }
 
     private void themeClick(Player admin, String click, String id) {
-        if (!click.equals("left")) return;
-        module.toggleTheme(admin, id);
-        themes.update(admin);
+        if (module.themeSet().themes().containsKey(id)) openTheme(admin, id);
+    }
+
+    /** One theme's screen: its switch and the way to its blocks. */
+    private void openTheme(Player admin, String id) {
+        Panel.open(module.ctx().plugin(), admin, () -> themeSpec(id));
+    }
+
+    private Panel.Spec themeSpec(String id) {
+        ParkourMessages.Staff t = module.text().staff();
+        LobbyMessages.Admin shared = module.ctx().messages().get().admin();
+        LobbyMessages.Modules states = module.ctx().messages().get().modules();
+        ParkourThemes.Theme theme = module.themeSet().themes().getOrDefault(id, new ParkourThemes.Theme());
+        boolean on = theme.enabled();
+        Lore.Tone tone = on ? Lore.Tone.SUCCESS : Lore.Tone.PRIMARY;
+
+        Lore head = Lore.of(tone).subtitle(t.subtitleTheme()).section(shared.information());
+        t.themeHeaderText().forEach(head::text);
+        head.section("✦", shared.status()).stat("redstone", "info", t.labelState(), on ? states.on() : states.off())
+                .action(on ? shared.turnOff() : shared.turnOn());
+        Panel.Card header = new Panel.Card(icon(theme.floor(), "STONE"), Lore.name(tone, t.kindTheme(), id), head.lines(), on,
+                (who, click) -> {
+                    module.toggleTheme(who, id);
+                    Panel.refresh(module.ctx().plugin(), who);
+                });
+        Panel.Card blocks = Cards.setting(shared, "BRICKS", t.kindTheme(), t.themeBlocksName(), t.settingKindTheme(), t.themeBlocksText(),
+                "pickaxe", t.labelFloor(), "info", theme.floor(), t.themeBlocksClick(), (who, click) -> {
+                    who.closeInventory();
+                    WebEditor.open(who, module.ctx().plugin());
+                });
+        return new Panel.Spec(Values.of("theme", id).apply(t.titleTheme()), header, List.of(blocks), null,
+                Cards.back(shared, t.titleThemes(), who -> openThemes(who)), null);
     }
 
     private static AdminScreens.Add button(String icon, ParkourMessages.Button text, java.util.function.Consumer<Player> run) {
-        return new AdminScreens.Add(icon, text.title(), text.text(), text.click(), text.next(), run);
+        return new AdminScreens.Add(icon, text.title(), text.text(), text.click(), "", run);
     }
 
     /** A block or item name as a material, with block data after {@code [} dropped; the fallback when it is not one. */

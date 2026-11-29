@@ -237,7 +237,6 @@ screens:
 
 # Die Staff-Bildschirme von /lobbyadmin: Listen von Kursen, Bereichen und Themes.
 staff:
-  back: Parkour
   title-courses: Kurse
   kind-course: Kurs
   title-areas: Endlos-Bereiche
@@ -257,17 +256,6 @@ staff:
   label-start: Start
   label-floor: Boden
   # Klickzeilen der Zeilen, eine pro Zeile.
-  clicks-course:
-  - '{primary}{icon:click} Linksklick {letters_black}· {letters}bearbeiten'
-  - '{primary}{icon:right_click} Rechtsklick {letters_black}· {letters}an- oder ausschalten'
-  - '{error}{icon:right_click} Shift + Rechtsklick {letters_black}· {letters}löschen'
-  - '{letters_black}Du musst es bestätigen.'
-  clicks-area:
-  - '{error}{icon:right_click} Rechtsklick {letters_black}· {letters}löschen'
-  - '{letters_black}Du musst es bestätigen.'
-  clicks-theme:
-  - '{primary}{icon:click} Klick {letters_black}· {letters}an- oder ausschalten'
-  - '{letters_black}Endlos-Wege nutzen es, wenn aktiv.'
   # Die Hinzufügen-Buttons jeder Liste (Slots 45 und 46).
   create-course:
     title: Erstellen
@@ -275,38 +263,20 @@ staff:
     - ' {letters}Gib ihm einen Namen und setze'
     - ' {letters}Start, Checkpoints und Ziel.'
     click: Klick zum Starten
-    next: Öffnet danach seinen Editor.
-  settings-courses:
-    title: Einstellungen
-    text:
-    - ' {letters}Modi, Anticheat, Rankings'
-    - ' {letters}und alles Weitere.'
-    click: Klick zum Öffnen
-    next: Alle Parkour-Einstellungen.
   add-area:
     title: Hinzufügen
     text:
     - ' {letters}Benenne ihn, wähle seine Box'
     - ' {letters}und stell dich an den Start.'
     click: Klick zum Starten
-    next: Läufe gehen in deine Blickrichtung.
-  settings-areas:
-    title: Einstellungen
-    text:
-    - ' {letters}Wegeinstellung, Meilensteine'
-    - ' {letters}und die Endlos-Modi.'
-    click: Klick zum Öffnen
-    next: Alle Parkour-Einstellungen.
   edit-themes:
     title: Blöcke bearbeiten
     text:
     - ' {letters}Die Blöcke, mit denen jedes'
     - ' {letters}Theme seinen Weg baut.'
     click: Klick zum Öffnen
-    next: Öffnet die Theme-Datei.
   enable-themes:
     title: Alle aktivieren
     text:
     - ' {letters}Aktiviert alle Themes.'
     click: Klick zum Aktivieren
-    next: Endlos-Wege nutzen alle.

@@ -1,4 +1,4 @@
-menu-version: 4
+menu-version: 5
 # DÜZENLEME — HER AÇILIŞTA YENİDEN OLUŞTURULUR.
 #
 # Tek bir parkur: nerede başlar, geçer ve biter, nasıl değerlendirilir.
@@ -38,7 +38,6 @@ items:
       - "  {letters_black}· {info}{icon:compass} {letters}Başlangıç{letters_black}: %start_state%"
       - ""
       - "{success}{icon:click} Başlamak için tıkla"
-      - "{letters_black}Başlangıcı değiştirir."
     actions:
       - 'exylialobby:parkour_edit start %course_id%'
 
@@ -57,7 +56,6 @@ items:
       - "  {letters_black}· {info}{icon:check} {letters}Kontrol noktaları{letters_black}: {info}%checkpoints%"
       - ""
       - "{success}{icon:click} Başlamak için tıkla"
-      - "{letters_black}Sonuncudan sonra eklenir."
     actions:
       - 'exylialobby:parkour_edit checkpoint %course_id%'
 
@@ -76,7 +74,6 @@ items:
       - "  {letters_black}· {info}{icon:star} {letters}Bitiş{letters_black}: %finish_state%"
       - ""
       - "{success}{icon:click} Başlamak için tıkla"
-      - "{letters_black}Bitişi değiştirir."
     actions:
       - 'exylialobby:parkour_edit finish %course_id%'
 
@@ -95,7 +92,6 @@ items:
       - "  {letters_black}· {info}{icon:barrier} {letters}Bloklar{letters_black}: {info}%kills%"
       - ""
       - "{primary}{icon:click} Başlamak için tıkla"
-      - "{letters_black}Sonra bloğa tıkla."
     actions:
       - 'exylialobby:parkour_edit kill %course_id%'
 
@@ -114,7 +110,6 @@ items:
       - "  {letters_black}· {info}{icon:gold} {letters}Hedefler{letters_black}: {info}%medals%"
       - ""
       - "{primary}{icon:click} Düzenlemek için tıkla"
-      - "{letters_black}Üç sayı sorar."
     actions:
       - 'exylialobby:parkour_edit medals %course_id%'
 
@@ -132,7 +127,6 @@ items:
       - "  {letters_black}· {info}{icon:crit} {letters}Zorluk{letters_black}: {info}%difficulty%"
       - ""
       - "{primary}{icon:click} Düzenlemek için tıkla"
-      - "{letters_black}Serbest metin, örn. Zor."
     actions:
       - 'exylialobby:parkour_edit difficulty %course_id%'
 
@@ -151,7 +145,6 @@ items:
       - "  {letters_black}· {info}{icon:book} {letters}Parkurlar dosyasında düzenlenir"
       - ""
       - "{primary}{icon:click} Açmak için tıkla"
-      - "{letters_black}Orada bu parkuru seç."
     actions:
       - 'exylialobby:parkour_edit rewards %course_id%'
 
@@ -169,7 +162,6 @@ items:
       - "  {letters_black}· {info}{icon:redstone} {letters}Etkin{letters_black}: %enabled%"
       - ""
       - "{primary}{icon:click} Açıp kapatmak için tıkla"
-      - "{letters_black}Anında değişir."
     actions:
       - 'exylialobby:parkour_edit enabled %course_id%'
 
@@ -185,7 +177,6 @@ items:
       - " {letters}bir bloğun üstünde."
       - ""
       - "{info}{icon:click} Başlamak için tıkla"
-      - "{letters_black}Mevcut sıralamayı değiştirir."
     actions:
       - 'exylialobby:parkour_edit board %course_id%'
 

@@ -1,4 +1,4 @@
-menu-version: 4
+menu-version: 5
 # НЕ РЕДАКТИРОВАТЬ — ПЕРЕСОЗДАЁТСЯ ПРИ КАЖДОМ ЗАПУСКЕ.
 #
 # Одна трасса паркура: где она начинается, проходит и заканчивается, и как оценивается.
@@ -38,7 +38,6 @@ items:
       - "  {letters_black}· {info}{icon:compass} {letters}Старт{letters_black}: %start_state%"
       - ""
       - "{success}{icon:click} Нажмите, чтобы начать"
-      - "{letters_black}Заменяет старт."
     actions:
       - 'exylialobby:parkour_edit start %course_id%'
 
@@ -57,7 +56,6 @@ items:
       - "  {letters_black}· {info}{icon:check} {letters}Чекпоинты{letters_black}: {info}%checkpoints%"
       - ""
       - "{success}{icon:click} Нажмите, чтобы начать"
-      - "{letters_black}Идёт после последнего."
     actions:
       - 'exylialobby:parkour_edit checkpoint %course_id%'
 
@@ -76,7 +74,6 @@ items:
       - "  {letters_black}· {info}{icon:star} {letters}Финиш{letters_black}: %finish_state%"
       - ""
       - "{success}{icon:click} Нажмите, чтобы начать"
-      - "{letters_black}Заменяет финиш."
     actions:
       - 'exylialobby:parkour_edit finish %course_id%'
 
@@ -95,7 +92,6 @@ items:
       - "  {letters_black}· {info}{icon:barrier} {letters}Блоки{letters_black}: {info}%kills%"
       - ""
       - "{primary}{icon:click} Нажмите, чтобы начать"
-      - "{letters_black}Затем кликните по блоку."
     actions:
       - 'exylialobby:parkour_edit kill %course_id%'
 
@@ -114,7 +110,6 @@ items:
       - "  {letters_black}· {info}{icon:gold} {letters}Цели{letters_black}: {info}%medals%"
       - ""
       - "{primary}{icon:click} Нажмите, чтобы изменить"
-      - "{letters_black}Спросит три числа."
     actions:
       - 'exylialobby:parkour_edit medals %course_id%'
 
@@ -132,7 +127,6 @@ items:
       - "  {letters_black}· {info}{icon:crit} {letters}Сложность{letters_black}: {info}%difficulty%"
       - ""
       - "{primary}{icon:click} Нажмите, чтобы изменить"
-      - "{letters_black}Любой текст, например Hard."
     actions:
       - 'exylialobby:parkour_edit difficulty %course_id%'
 
@@ -151,7 +145,6 @@ items:
       - "  {letters_black}· {info}{icon:book} {letters}Правится в файле трасс"
       - ""
       - "{primary}{icon:click} Нажмите, чтобы открыть"
-      - "{letters_black}Выберите там эту трассу."
     actions:
       - 'exylialobby:parkour_edit rewards %course_id%'
 
@@ -169,7 +162,6 @@ items:
       - "  {letters_black}· {info}{icon:redstone} {letters}Включена{letters_black}: %enabled%"
       - ""
       - "{primary}{icon:click} Нажмите, чтобы вкл/выкл"
-      - "{letters_black}Меняется сразу."
     actions:
       - 'exylialobby:parkour_edit enabled %course_id%'
 
@@ -185,7 +177,6 @@ items:
       - " {letters}над блоком."
       - ""
       - "{info}{icon:click} Нажмите, чтобы начать"
-      - "{letters_black}Заменяет её топ."
     actions:
       - 'exylialobby:parkour_edit board %course_id%'
 

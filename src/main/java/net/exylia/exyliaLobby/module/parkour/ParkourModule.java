@@ -166,8 +166,8 @@ public final class ParkourModule extends LobbyModule implements Busy {
     }
 
     @Override
-    public void openAdmin(@NotNull Player viewer, @NotNull Runnable back) {
-        adminScreens.openHub(viewer, back);
+    public @NotNull List<net.exylia.exyliaLobby.module.shared.Panel.Card> hubCards(@NotNull Player viewer, @NotNull Runnable hub) {
+        return adminScreens.hubCards(viewer);
     }
 
     LobbyContext ctx() {
@@ -403,14 +403,14 @@ public final class ParkourModule extends LobbyModule implements Busy {
         String id = ParkourCourses.id(typed);
         if (!known(admin, typed)) return;
         admin.closeInventory();
-        setup(admin, back).block(messages.get().wizard().kill(), id, at -> {
+        // One run: every click adds a block type, a sneak-click (or the cancel word) brings the admin back.
+        setup(admin, back).blocks(messages.get().wizard().kill(), id, at -> {
             String type = at.getBlock().getType().name();
             edit(admin, id, at, course -> {
                 List<String> kills = new ArrayList<>(course.killBlocks());
                 if (!kills.contains(type)) kills.add(type);
                 return withKills(course, kills);
             }, messages.get().tools().killAdded(), Values.of("course", id).put("block", type));
-            if (back != null) back.run();
         });
     }
 
@@ -490,22 +490,45 @@ public final class ParkourModule extends LobbyModule implements Busy {
         });
     }
 
-    void deleteArea(Player admin, String name, Runnable reopen) {
+    /** Asks first; {@code done} gets whether the area was deleted (false on no or cancel). */
+    void deleteArea(Player admin, String name, java.util.function.Consumer<Boolean> done) {
         var inputs = Inputs.of(plugin());
         inputs.answered(admin, inputs.confirm(admin, Values.of("area", name).apply(messages.get().screens().confirmDeleteArea()))
                 .dangerous().transports(AdminScreens.NO_SCREEN).open(), yes -> {
             if (yes) {
-                settings.update(current -> {
-                    Map<String, ParkourSettings.Area> map = new LinkedHashMap<>(current.endless().areas());
-                    map.remove(name);
-                    ParkourSettings.Endless e = current.endless();
-                    return current.withEndless(new ParkourSettings.Endless(map, e.ahead(), e.behind(), e.themeEvery(),
-                            e.milestones(), e.fallDepth(), e.bestMarker(), e.milestoneRewards(), e.milestonePeriod(), e.tuning()));
-                });
+                setAreas(map -> map.remove(name));
                 send(admin, messages.get().screens().areaDeleted(), Values.of("area", name));
             }
-            reopen.run();
-        }, reopen);
+            done.accept(yes);
+        }, () -> done.accept(false));
+    }
+
+    void changeArea(String name, UnaryOperator<ParkourSettings.Area> edit) {
+        setAreas(map -> map.computeIfPresent(name, (key, old) -> edit.apply(old)));
+    }
+
+    private void setAreas(java.util.function.Consumer<Map<String, ParkourSettings.Area>> change) {
+        settings.update(current -> {
+            Map<String, ParkourSettings.Area> map = new LinkedHashMap<>(current.endless().areas());
+            change.accept(map);
+            ParkourSettings.Endless e = current.endless();
+            return current.withEndless(new ParkourSettings.Endless(map, e.ahead(), e.behind(), e.themeEvery(),
+                    e.milestones(), e.fallDepth(), e.bestMarker(), e.milestoneRewards(), e.milestonePeriod(), e.tuning()));
+        });
+    }
+
+    /** Where runs of an area start and which way they head, taken from where the admin stands and faces. */
+    void setAreaStart(Player admin, String name, Runnable back) {
+        admin.closeInventory();
+        setup(admin, back).spawn(messages.get().wizard().areaStart(), name, at -> {
+            changeArea(name, area -> new ParkourSettings.Area(area.world(), area.min(), area.max(),
+                    at.getBlockX() + " " + (at.getBlockY() - 1) + " " + at.getBlockZ(), heading(at)));
+            back.run();
+        });
+    }
+
+    private static int heading(Location at) {
+        return Math.floorMod(Math.round((at.getYaw() + 90f) / 90f), 4);
     }
 
     private void edit(Player admin, String typed, Location where, UnaryOperator<ParkourCourses.Course> change, String done, Values values) {
@@ -616,18 +639,11 @@ public final class ParkourModule extends LobbyModule implements Busy {
                     Location at = values.getLocation(from);
                     var a = result.first();
                     var b = result.second();
-                    int heading = Math.floorMod(Math.round((at.getYaw() + 90f) / 90f), 4);
                     ParkourSettings.Area area = new ParkourSettings.Area(result.world().fallbackName(),
                             Math.min(a.x(), b.x()) + " " + Math.min(a.y(), b.y()) + " " + Math.min(a.z(), b.z()),
                             Math.max(a.x(), b.x()) + " " + Math.max(a.y(), b.y()) + " " + Math.max(a.z(), b.z()),
-                            at.getBlockX() + " " + (at.getBlockY() - 1) + " " + at.getBlockZ(), heading);
-                    settings.update(current -> {
-                        Map<String, ParkourSettings.Area> map = new LinkedHashMap<>(current.endless().areas());
-                        map.put(name, area);
-                        ParkourSettings.Endless e = current.endless();
-                        return current.withEndless(new ParkourSettings.Endless(map, e.ahead(), e.behind(), e.themeEvery(),
-                                e.milestones(), e.fallDepth(), e.bestMarker(), e.milestoneRewards(), e.milestonePeriod(), e.tuning()));
-                    });
+                            at.getBlockX() + " " + (at.getBlockY() - 1) + " " + at.getBlockZ(), heading(at));
+                    setAreas(map -> map.put(name, area));
                     send(admin, messages.get().tools().areaSaved(), Values.of("area", name));
                 })
                 .build();

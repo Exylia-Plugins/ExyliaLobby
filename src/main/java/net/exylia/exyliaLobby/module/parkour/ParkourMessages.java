@@ -160,16 +160,15 @@ public record ParkourMessages(
                 new Staff());
     }
 
-    /** One add button of a staff list: card name, description lines, click line and the line saying what happens next. */
-    public record Button(String title, List<String> text, String click, String next) {
+    /** One add button of a staff list: card name, description lines and click line. */
+    public record Button(String title, List<String> text, String click) {
         public Button() {
-            this("", List.of(), "", "");
+            this("", List.of(), "");
         }
     }
 
-    /** Text of the staff lists (courses, endless areas, themes); the editor and hub keep theirs in their menu files. */
+    /** Text of the staff screens: the module's cards, the lists and the area and theme screens; the course editor keeps its own in its menu file. */
     public record Staff(
-            String back,
             String titleCourses,
             String kindCourse,
             String titleAreas,
@@ -181,48 +180,77 @@ public record ParkourMessages(
             String subtitleCourseSetup,
             String subtitleArea,
             String subtitleTheme,
-            @Comment("Stat labels of the rows.")
+            @Comment("Stat labels.")
             String labelDifficulty,
             String labelCheckpoints,
             String labelState,
             String labelWorld,
             String labelStart,
             String labelFloor,
-            @Comment("Click lines of the rows, one per line.")
-            List<String> clicksCourse,
-            List<String> clicksArea,
-            List<String> clicksTheme,
+            String labelHeading,
+            @Comment("The four headings of an endless area, as the wizard counts them.")
+            List<String> headings,
+            @Comment("The module screen's three cards: what each list holds.")
+            String hubKind,
+            List<String> hubCoursesText,
+            List<String> hubAreasText,
+            List<String> hubThemesText,
             @Comment("The add buttons of each list (slots 45 and 46).")
             Button createCourse,
-            Button settingsCourses,
             Button addArea,
-            Button settingsAreas,
             Button editThemes,
-            Button enableThemes) {
+            Button enableThemes,
+            @Comment("An endless area's screen. %area% is its id.")
+            String titleArea,
+            String settingKindArea,
+            List<String> areaHeaderText,
+            String areaBoxName,
+            List<String> areaBoxText,
+            String areaBoxClick,
+            String areaStartName,
+            List<String> areaStartText,
+            String areaStartClick,
+            List<String> areaDeleteText,
+            @Comment("A theme's screen. %theme% is its id.")
+            String titleTheme,
+            String settingKindTheme,
+            List<String> themeHeaderText,
+            String themeBlocksName,
+            List<String> themeBlocksText,
+            String themeBlocksClick) {
         public Staff() {
-            this("Parkour", "Courses", "Course", "Endless areas", "Area", "Themes", "Theme",
+            this("Courses", "Course", "Endless areas", "Area", "Themes", "Theme",
                     "Course · ready", "Course · setup needed", "Endless area", "Endless theme",
-                    "Difficulty", "Checkpoints", "State", "World", "Start", "Floor",
-                    List.of("{primary}{icon:click} Left-click {letters_black}· {letters}edit",
-                            "{primary}{icon:right_click} Right-click {letters_black}· {letters}turn on or off",
-                            "{error}{icon:right_click} Shift-right-click {letters_black}· {letters}delete",
-                            "{letters_black}You will be asked to confirm."),
-                    List.of("{error}{icon:right_click} Right-click {letters_black}· {letters}delete",
-                            "{letters_black}You will be asked to confirm."),
-                    List.of("{primary}{icon:click} Click {letters_black}· {letters}turn on or off",
-                            "{letters_black}Endless paths use it while on."),
+                    "Difficulty", "Checkpoints", "State", "World", "Start", "Floor", "Heading",
+                    List.of("East", "South", "West", "North"),
+                    "Parkour content",
+                    List.of("Courses players run,", "with checkpoints and medals."),
+                    List.of("The boxes endless runs", "are drawn inside."),
+                    List.of("The block palettes endless", "paths are drawn in."),
                     new Button("Create", List.of(" {letters}Name it, then set its start,", " {letters}checkpoints and finish."),
-                            "Click to start", "Opens its editor when done."),
-                    new Button("Settings", List.of(" {letters}Modes, anti-cheat, boards", " {letters}and the rest."),
-                            "Click to open", "Every parkour setting."),
+                            "Click to start"),
                     new Button("Add", List.of(" {letters}Name it, select its box,", " {letters}then stand where runs start."),
-                            "Click to start", "Runs head the way you face."),
-                    new Button("Settings", List.of(" {letters}Path tuning, milestones", " {letters}and the endless modes."),
-                            "Click to open", "Every parkour setting."),
+                            "Click to start"),
                     new Button("Edit blocks", List.of(" {letters}The blocks each theme", " {letters}draws its path with."),
-                            "Click to open", "Opens the themes file."),
+                            "Click to open"),
                     new Button("Enable all", List.of(" {letters}Turns every theme on."),
-                            "Click to enable", "Endless paths use them all."));
+                            "Click to enable"),
+                    "{primary}&lAREA {letters_black}» {highlight}%area%",
+                    "Area setting",
+                    List.of("The box endless runs are", "drawn inside."),
+                    "Box",
+                    List.of("Select the box again.", "The start stays as it is."),
+                    "Click to select",
+                    "Start",
+                    List.of("Stand where runs start, facing", "the way they head, and {highlight}sneak-click{letters}."),
+                    "Click to set",
+                    List.of("Removes the area. Saved", "scores stay."),
+                    "{primary}&lTHEME {letters_black}» {highlight}%theme%",
+                    "Theme setting",
+                    List.of("Endless paths use it", "while it is on."),
+                    "Blocks",
+                    List.of("The blocks this theme draws", "its path with."),
+                    "Click to open");
         }
     }
 

@@ -237,7 +237,6 @@ screens:
 
 # Les écrans staff de /lobbyadmin : listes de parcours, zones et thèmes.
 staff:
-  back: Parkour
   title-courses: Parcours
   kind-course: Parcours
   title-areas: Zones infinies
@@ -257,17 +256,6 @@ staff:
   label-start: Départ
   label-floor: Sol
   # Lignes de clic des lignes, une par ligne.
-  clicks-course:
-  - '{primary}{icon:click} Clic gauche {letters_black}· {letters}modifier'
-  - '{primary}{icon:right_click} Clic droit {letters_black}· {letters}activer ou désactiver'
-  - '{error}{icon:right_click} Shift + clic droit {letters_black}· {letters}supprimer'
-  - '{letters_black}Une confirmation te sera demandée.'
-  clicks-area:
-  - '{error}{icon:right_click} Clic droit {letters_black}· {letters}supprimer'
-  - '{letters_black}Une confirmation te sera demandée.'
-  clicks-theme:
-  - '{primary}{icon:click} Clic {letters_black}· {letters}activer ou désactiver'
-  - '{letters_black}Les chemins infinis l’utilisent si actif.'
   # Les boutons d’ajout de chaque liste (slots 45 et 46).
   create-course:
     title: Créer
@@ -275,38 +263,20 @@ staff:
     - ' {letters}Nomme-le, puis définis son départ,'
     - ' {letters}ses checkpoints et son arrivée.'
     click: Clique pour commencer
-    next: Ouvre son éditeur à la fin.
-  settings-courses:
-    title: Réglages
-    text:
-    - ' {letters}Modes, anti-triche, classements'
-    - ' {letters}et le reste.'
-    click: Clique pour ouvrir
-    next: Tous les réglages du parkour.
   add-area:
     title: Ajouter
     text:
     - ' {letters}Nomme-la, sélectionne sa zone,'
     - ' {letters}puis place-toi au départ des runs.'
     click: Clique pour commencer
-    next: Les runs partent là où tu regardes.
-  settings-areas:
-    title: Réglages
-    text:
-    - ' {letters}Réglage du chemin, paliers'
-    - ' {letters}et modes infinis.'
-    click: Clique pour ouvrir
-    next: Tous les réglages du parkour.
   edit-themes:
     title: Modifier les blocs
     text:
     - ' {letters}Les blocs avec lesquels chaque'
     - ' {letters}thème dessine son chemin.'
     click: Clique pour ouvrir
-    next: Ouvre le fichier des thèmes.
   enable-themes:
     title: Tout activer
     text:
     - ' {letters}Active tous les thèmes.'
     click: Clique pour activer
-    next: Les chemins infinis les utilisent tous.

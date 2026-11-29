@@ -237,7 +237,6 @@ screens:
 
 # Экраны персонала /lobbyadmin: списки трасс, областей и тем.
 staff:
-  back: Паркур
   title-courses: Трассы
   kind-course: Трасса
   title-areas: Бесконечные области
@@ -257,17 +256,6 @@ staff:
   label-start: Старт
   label-floor: Пол
   # Строки кликов строк, по одной на строку.
-  clicks-course:
-  - '{primary}{icon:click} ЛКМ {letters_black}· {letters}изменить'
-  - '{primary}{icon:right_click} ПКМ {letters_black}· {letters}вкл/выкл'
-  - '{error}{icon:right_click} Shift+ПКМ {letters_black}· {letters}удалить'
-  - '{letters_black}Вас попросят подтвердить.'
-  clicks-area:
-  - '{error}{icon:right_click} ПКМ {letters_black}· {letters}удалить'
-  - '{letters_black}Вас попросят подтвердить.'
-  clicks-theme:
-  - '{primary}{icon:click} Клик {letters_black}· {letters}вкл/выкл'
-  - '{letters_black}Бесконечные пути берут её, пока включена.'
   # Кнопки добавления каждого списка (слоты 45 и 46).
   create-course:
     title: Создать
@@ -275,38 +263,20 @@ staff:
     - ' {letters}Назовите её, затем задайте старт,'
     - ' {letters}чекпоинты и финиш.'
     click: Нажмите, чтобы начать
-    next: В конце откроется редактор.
-  settings-courses:
-    title: Настройки
-    text:
-    - ' {letters}Режимы, античит, топы'
-    - ' {letters}и остальное.'
-    click: Нажмите, чтобы открыть
-    next: Все настройки паркура.
   add-area:
     title: Добавить
     text:
     - ' {letters}Назовите, выделите область,'
     - ' {letters}затем встаньте на старт забегов.'
     click: Нажмите, чтобы начать
-    next: Забеги идут туда, куда вы смотрите.
-  settings-areas:
-    title: Настройки
-    text:
-    - ' {letters}Настройка путей, вехи'
-    - ' {letters}и бесконечные режимы.'
-    click: Нажмите, чтобы открыть
-    next: Все настройки паркура.
   edit-themes:
     title: Изменить блоки
     text:
     - ' {letters}Блоки, из которых каждая'
     - ' {letters}тема строит свой путь.'
     click: Нажмите, чтобы открыть
-    next: Откроет файл тем.
   enable-themes:
     title: Включить все
     text:
     - ' {letters}Включает каждую тему.'
     click: Нажмите, чтобы включить
-    next: Бесконечные пути берут все.

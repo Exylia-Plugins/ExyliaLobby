@@ -1,4 +1,4 @@
-menu-version: 4
+menu-version: 5
 # DO NOT EDIT — REGENERATED ON EVERY STARTUP.
 #
 # One parkour course: where it starts, passes and ends, and how it is judged.
@@ -38,7 +38,6 @@ items:
       - "  {letters_black}· {info}{icon:compass} {letters}Start{letters_black}: %start_state%"
       - ""
       - "{success}{icon:click} Click to start"
-      - "{letters_black}Replaces the start."
     actions:
       - 'exylialobby:parkour_edit start %course_id%'
 
@@ -57,7 +56,6 @@ items:
       - "  {letters_black}· {info}{icon:check} {letters}Checkpoints{letters_black}: {info}%checkpoints%"
       - ""
       - "{success}{icon:click} Click to start"
-      - "{letters_black}Added after the last one."
     actions:
       - 'exylialobby:parkour_edit checkpoint %course_id%'
 
@@ -76,7 +74,6 @@ items:
       - "  {letters_black}· {info}{icon:star} {letters}Finish{letters_black}: %finish_state%"
       - ""
       - "{success}{icon:click} Click to start"
-      - "{letters_black}Replaces the finish."
     actions:
       - 'exylialobby:parkour_edit finish %course_id%'
 
@@ -88,14 +85,13 @@ items:
       - "{letters_black}Course setting"
       - ""
       - "{primary}✎ Information"
-      - " {letters}Click a block: every block of"
-      - " {letters}its type sends runners back."
+      - " {letters}Click blocks: each type sends"
+      - " {letters}runners back. {highlight}Sneak-click{letters} ends."
       - ""
       - "{primary}✦ Status"
       - "  {letters_black}· {info}{icon:barrier} {letters}Blocks{letters_black}: {info}%kills%"
       - ""
       - "{primary}{icon:click} Click to start"
-      - "{letters_black}Then click the block."
     actions:
       - 'exylialobby:parkour_edit kill %course_id%'
 
@@ -114,7 +110,6 @@ items:
       - "  {letters_black}· {info}{icon:gold} {letters}Targets{letters_black}: {info}%medals%"
       - ""
       - "{primary}{icon:click} Click to edit"
-      - "{letters_black}Asks three numbers."
     actions:
       - 'exylialobby:parkour_edit medals %course_id%'
 
@@ -132,7 +127,6 @@ items:
       - "  {letters_black}· {info}{icon:crit} {letters}Difficulty{letters_black}: {info}%difficulty%"
       - ""
       - "{primary}{icon:click} Click to edit"
-      - "{letters_black}Free text, such as Hard."
     actions:
       - 'exylialobby:parkour_edit difficulty %course_id%'
 
@@ -151,7 +145,6 @@ items:
       - "  {letters_black}· {info}{icon:book} {letters}Edited in the courses file"
       - ""
       - "{primary}{icon:click} Click to open"
-      - "{letters_black}Pick this course there."
     actions:
       - 'exylialobby:parkour_edit rewards %course_id%'
 
@@ -169,7 +162,6 @@ items:
       - "  {letters_black}· {info}{icon:redstone} {letters}Enabled{letters_black}: %enabled%"
       - ""
       - "{primary}{icon:click} Click to turn on or off"
-      - "{letters_black}Changes at once."
     actions:
       - 'exylialobby:parkour_edit enabled %course_id%'
 
@@ -185,7 +177,6 @@ items:
       - " {letters}this course over a block."
       - ""
       - "{info}{icon:click} Click to start"
-      - "{letters_black}Replaces its board."
     actions:
       - 'exylialobby:parkour_edit board %course_id%'
 
