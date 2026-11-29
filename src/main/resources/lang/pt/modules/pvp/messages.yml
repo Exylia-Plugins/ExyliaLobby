@@ -45,23 +45,44 @@ list-kind: Zona de PvP
 subtitle-zone: Zona de PvP
 label-place: Local
 label-size: Tamanho
-clicks-zone:
-- '{primary}{icon:click} Clique esquerdo {letters_black}· {letters}mostrar o contorno'
-- '{error}{icon:right_click} Shift + clique direito {letters_black}· {letters}remover'
-- '{letters_black}Remover pede confirmação.'
-add-zone-title: Zona
+label-state: Estado
+state-set: '{success}{icon:on} Definido'
+state-unset: '{warning}{icon:warning} Não definido'
+add-zone-title: Nova zona
 add-zone-text:
-- ' {letters}Selecione uma caixa; o kit entra'
-- ' {letters}quando os jogadores entram nela.'
-add-zone-click: Clique para começar
-add-zone-next: Sair da caixa tira o kit.
-add-respawn-title: Respawn
-add-respawn-text:
-- ' {letters}Onde um jogador abatido volta:'
-- ' {letters}vá até lá, olhe na direção'
-- ' {letters}certa e faça {highlight}Shift + clique{letters}.'
-add-respawn-click: Clique para começar
-add-respawn-next: Substitui o respawn do PvP.
+- ' {letters}Cria uma zona de PvP: selecione uma'
+- ' {letters}zona onde o kit é equipado.'
+add-zone-click: Clique para selecionar a zona
+zones-name: Zonas
+zones-text:
+- ' {letters}Zonas onde o kit é equipado'
+- ' {letters}quando os jogadores entram.'
+zones-count: Zonas
+respawn-name: Ponto de renascimento
+respawn-text:
+- ' {letters}Onde volta um jogador morto: vá até lá,'
+- ' {letters}olhe para o lado certo e'
+- ' {letters}faça {highlight}Shift + clique{letters}.'
+respawn-click: Clique para definir aqui
+board-name: Placar de topo
+board-text:
+- ' {letters}O holograma do top de abates.'
+- ' {letters}Clique no bloco onde ele fica.'
+board-click: Clique para colocar
+detail-title: Zona %zone%
+setting-kind: Ajuste de PvP
+header-text:
+- ' {letters}Entrar equipa o kit;'
+- ' {letters}sair retira-o.'
+outline-name: Contorno
+outline-text:
+- ' {letters}Mostra as bordas da zona para'
+- ' {letters}ver onde ela termina.'
+outline-click: Clique para mostrar
+delete-text:
+- ' {letters}Remove esta zona. Quem estiver'
+- ' {letters}dentro mantém o kit até'
+- ' {letters}sair.'
 
 # O que os assistentes nomeiam na tela (texto simples, sem cores).
 wizard-zone: Zona PvP

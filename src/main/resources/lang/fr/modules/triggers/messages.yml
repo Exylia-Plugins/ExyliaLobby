@@ -4,6 +4,7 @@ changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Déclenc
 same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Il y a déjà un déclencheur sur ce bloc.'
 prompt-action: '{letters}Une ligne d’action, comme {highlight}console: say salut{letters} ou {highlight}[SERVER] games{letters}.'
 prompt-cooldown: '{letters}Temps avant que le même joueur le relance.'
+prompt-permission: '{letters}Une permission, ou {highlight}none{letters} pour tout le monde.'
 confirm-remove: 'Supprimer le déclencheur {highlight}%trigger%{letters} ?'
 list-title: 'Déclencheurs'
 list-kind: 'Déclencheur'
@@ -15,25 +16,66 @@ label-cooldown: 'Délai'
 label-permission: 'Permission'
 no-actions: '{warning}{icon:warning} Aucune'
 everyone: '{info}Tout le monde'
-clicks:
-- '{primary}{icon:click} Clic gauche {letters_black}· {letters}ajouter une action'
-- '{primary}{icon:right_click} Clic droit {letters_black}· {letters}modifier le délai'
-- '{primary}{icon:click} Maj + clic gauche {letters_black}· {letters}retirer la dernière action'
-- '{error}{icon:right_click} Maj + clic droit {letters_black}· {letters}supprimer'
-- '{letters_black}La suppression demande confirmation.'
 add-block-title: 'Déclencheur de bloc'
 add-block-text:
 - ' {letters}Clique un bouton, levier,'
 - ' {letters}plaque ou bloc ; il lance'
 - ' {letters}ses actions à l’usage.'
-add-block-click: 'Clique pour commencer'
-add-block-next: 'Ajoute ensuite ses actions ici.'
+add-block-click: Clique pour créer
 add-area-title: 'Déclencheur de zone'
 add-area-text:
 - ' {letters}Sélectionne une zone ; elle'
 - ' {letters}lance ses actions quand un'
 - ' {letters}joueur y entre.'
-add-area-click: 'Clique pour commencer'
-add-area-next: 'Ajoute ensuite ses actions ici.'
+add-area-click: Clique pour créer
+triggers-name: Déclencheurs
+triggers-text:
+- Blocs et zones qui exécutent des
+- actions quand les joueurs les utilisent.
+triggers-count: Déclencheurs
+detail-title: '{primary}&lDÉCLENCHEUR {letters_black}» {highlight}%trigger%'
+setting-kind: Réglage du déclencheur
+header-block-text:
+- Exécute ses actions quand un joueur
+- le clique ou marche dessus.
+header-area-text:
+- Exécute ses actions quand un
+- joueur y entre.
+actions-name: Actions
+actions-text:
+- Les lignes qu'il exécute, comme
+- '{highlight}console: say salut{letters}.'
+- Chaque clic en ajoute une.
+actions-area-text:
+- Lignes d'interaction exécutées à
+- l'entrée. Chaque clic en ajoute une.
+actions-click: Clique pour ajouter une action
+leave-name: Actions de sortie
+leave-text:
+- Lignes d'interaction exécutées quand
+- un joueur en sort.
+undo-name: Retirer la dernière action
+undo-leave-name: Retirer la dernière action de sortie
+undo-text:
+- Retire la ligne la plus récente
+- de la liste.
+undo-last: Dernière
+undo-click: Clique pour la retirer
+cooldown-text:
+- Délai avant que le même joueur
+- le redéclenche.
+permission-text:
+- Qui peut le déclencher. Vide
+- signifie tout le monde.
+place-block-text:
+- Le bloc qu'il surveille.
+- Sélectionne-en un autre pour le déplacer.
+place-area-text:
+- La zone qu'il surveille.
+- Sélectionne-la de nouveau pour la déplacer.
+place-click: Clique pour resélectionner
+delete-text:
+- Supprime le déclencheur et
+- ses actions.
 wizard-block: 'Bloc du déclencheur'
 wizard-area: 'Zone du déclencheur'

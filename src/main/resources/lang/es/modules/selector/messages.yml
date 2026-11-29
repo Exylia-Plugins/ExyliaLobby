@@ -25,17 +25,36 @@ label-server: Servidor
 label-place: Lugar
 label-size: Tamaño
 server-missing: '{error}No está en el catálogo'
-clicks-portal:
-- '{primary}{icon:click} Clic izquierdo {letters_black}· {letters}cambiar servidor'
-- '{primary}{icon:right_click} Clic derecho {letters_black}· {letters}ver su contorno'
-- '{error}{icon:right_click} Shift + clic derecho {letters_black}· {letters}eliminar'
-- '{letters_black}Eliminar pide confirmación.'
 add-portal-title: Portal
 add-portal-text:
-- ' {letters}Selecciona una zona; entrar'
-- ' {letters}en ella envía a los jugadores.'
-add-portal-click: Clic para empezar
-add-portal-next: Luego eliges su servidor.
+- ' {letters}Marca una zona en el mundo;'
+- ' {letters}luego eliges su servidor.'
+add-portal-click: Clic para crear
+portals-name: Portales
+portals-text:
+- Zonas que envían a los
+- jugadores a otro servidor.
+portals-count: Portales
+detail-title: '{primary}&lPORTAL {letters_black}» {highlight}%portal%'
+setting-kind: Ajuste del portal
+header-text:
+- Envía a quien entra en
+- su zona a un servidor.
+server-text:
+- El servidor del catálogo
+- al que envía.
+area-text:
+- La zona en la que entran.
+- Márcala de nuevo para moverla.
+area-click: Clic para marcar de nuevo
+outline-name: Contorno
+outline-text:
+- Dibuja la zona con partículas
+- para ver sus bordes.
+outline-click: Clic para mostrar
+delete-text:
+- Elimina el portal y
+- su zona.
 prompt-server: '{letters}¿A qué servidor envía a los jugadores?'
 no-servers: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Añade primero un servidor al catálogo (modules/selector/config.yml).'
 added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} añadido.'

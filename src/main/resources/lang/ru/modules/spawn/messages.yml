@@ -14,6 +14,32 @@ spawn-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Спа
 # Показывается на экране «Спавн»: спавн здесь задан или нет
 state-set: '{success}{icon:on} Задан'
 state-unset: '{warning}{icon:warning} Не задан'
+spawn-kind: Точка спавна
+set-name: Задать спавн
+set-text:
+- Подойдите к спавну этого
+- '{highlight}мира{letters}, повернитесь, как должны смотреть'
+- игроки, и {highlight}Shift+клик{letters}.
+set-click: Нажмите, чтобы задать здесь
+areas-name: Области лобби
+areas-text:
+- Миры и области, где действуют
+- правила лобби.
+areas-count: Области
+label-world: Мир
+area-detail-title: Область %area%
+world-text:
+- Целый мир, где действуют
+- правила лобби.
+box-text:
+- Область, где действуют правила
+- лобби, внутри её углов.
+delete-world-text:
+- Мир больше не считается лобби.
+- Игроки в нём освобождаются.
+delete-box-text:
+- Убирает эту область из
+- областей лобби.
 
 # Редактор зон лобби: виды и состояния на каждой карточке
 kind-world: Мир лобби

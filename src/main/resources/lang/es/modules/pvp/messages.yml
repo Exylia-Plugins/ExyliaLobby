@@ -45,23 +45,44 @@ list-kind: Zona PvP
 subtitle-zone: Zona PvP
 label-place: Lugar
 label-size: Tamaño
-clicks-zone:
-- '{primary}{icon:click} Clic izquierdo {letters_black}· {letters}ver su contorno'
-- '{error}{icon:right_click} Shift + clic derecho {letters_black}· {letters}eliminar'
-- '{letters_black}Eliminar pide confirmación.'
-add-zone-title: Zona
+label-state: Estado
+state-set: '{success}{icon:on} Fijado'
+state-unset: '{warning}{icon:warning} Sin fijar'
+add-zone-title: Nueva zona
 add-zone-text:
-- ' {letters}Selecciona una zona; el kit se'
-- ' {letters}pone al entrar en ella.'
-add-zone-click: Clic para empezar
-add-zone-next: Al salir se quita el kit.
-add-respawn-title: Reaparición
-add-respawn-text:
-- ' {letters}Donde reaparece un jugador'
-- ' {letters}eliminado: ve allí, mira hacia'
-- ' {letters}donde quieras y {highlight}Shift + clic{letters}.'
-add-respawn-click: Clic para empezar
-add-respawn-next: Reemplaza la reaparición PvP.
+- ' {letters}Crea una zona PvP: marca una zona'
+- ' {letters}y dentro se pone el kit.'
+add-zone-click: Clic para marcar la zona
+zones-name: Zonas
+zones-text:
+- ' {letters}Zonas donde se pone el kit'
+- ' {letters}al entrar los jugadores.'
+zones-count: Zonas
+respawn-name: Punto de reaparición
+respawn-text:
+- ' {letters}Donde vuelve un jugador caído:'
+- ' {letters}ve allí, mira hacia donde'
+- ' {letters}quieras y haz {highlight}Shift + clic{letters}.'
+respawn-click: Clic para fijarlo aquí
+board-name: Top de jugadores
+board-text:
+- ' {letters}El holograma del top de bajas.'
+- ' {letters}Pulsa el bloque donde irá.'
+board-click: Clic para colocarlo
+detail-title: Zona %zone%
+setting-kind: Ajuste PvP
+header-text:
+- ' {letters}Entrar pone el kit;'
+- ' {letters}salir lo quita.'
+outline-name: Contorno
+outline-text:
+- ' {letters}Muestra los bordes de la zona'
+- ' {letters}para ver dónde termina.'
+outline-click: Clic para mostrar
+delete-text:
+- ' {letters}Elimina esta zona. Quien esté'
+- ' {letters}dentro conserva su kit hasta'
+- ' {letters}que salga.'
 
 # Lo que los asistentes nombran en pantalla (texto plano, sin colores).
 wizard-zone: Zona PvP

@@ -2,55 +2,74 @@
 pad-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Plataforma de impulso {highlight}%pad%{letters} añadida.'
 pad-removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Plataforma de impulso {highlight}%pad%{letters} eliminada.'
 pad-changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Plataforma de impulso {highlight}%pad%{letters} actualizada.'
-same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Ya hay una plataforma en ese bloque.'
+same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Ese bloque ya pertenece a otra plataforma.'
 
 # Mensajes del editor de plataformas.
-prompt-power: '{letters}Velocidad horizontal de esta plataforma (0.1 a 8).'
+prompt-power: '{letters}Velocidad hacia delante de esta plataforma (0.1 a 8).'
 prompt-vertical: '{letters}Velocidad hacia arriba de esta plataforma (0.1 a 4).'
 confirm-remove: '¿Eliminar la plataforma de impulso {highlight}%pad%{letters}?'
+pads-name: Plataformas de impulso
+pads-text:
+- Bloques que lanzan a quien
+- los pisa.
+pads-count: Plataformas
 
 # Editor de plataformas: textos de las tarjetas.
-list-title: Movimiento
+list-title: Plataformas de impulso
 list-kind: Plataforma de impulso
-row-subtitle: Lanza a quien la pisa
-label-place: Bloque
+row-subtitle: Plataforma de impulso
 label-power: Potencia
 label-vertical: Altura
 label-direction: Dirección
-direction-look: '{info}Hacia donde miras'
-
-# La dirección de una plataforma fija. %yaw% es el ángulo en grados.
-direction-fixed: '{info}Fija a %yaw%°'
-clicks:
-- '{primary}{icon:click} Clic izquierdo {letters_black}· {letters}editar potencia'
-- '{primary}{icon:right_click} Clic derecho {letters_black}· {letters}editar altura'
-- '{primary}{icon:click} Shift + clic izquierdo {letters_black}· {letters}apuntarlo o liberarlo'
-- '{error}{icon:right_click} Shift + clic derecho {letters_black}· {letters}eliminar'
-- '{letters_black}Eliminar pide confirmación.'
-add-pad-title: Plataforma de impulso
-add-pad-text:
-- ' {letters}Pulsa el bloque que será una'
-- ' {letters}plataforma; lanza hacia donde'
-- ' {letters}mire el jugador.'
-add-pad-click: Clic para empezar
-add-pad-next: Luego edita su potencia aquí.
-add-aimed-title: Plataforma dirigida
-add-aimed-text:
-- ' {letters}Colócate en el bloque, mira hacia'
-- ' {letters}donde debe lanzar y haz'
-- ' {highlight}Shift + clic{letters}.'
-add-aimed-click: Clic para empezar
-add-aimed-next: Siempre lanza en esa dirección.
-back-name: Movimiento
-
-# Lo que los asistentes nombran en pantalla (texto plano, sin colores).
-wizard-pad: Plataforma de impulso
-wizard-aimed: Plataforma dirigida
-wizard-aim: Dirección de la plataforma
 
 # Una plataforma lanza desde cada bloque de su lista (Q en su tarjeta para editarla).
 label-blocks: Bloques
-click-blocks: '{primary}{icon:click} Q {letters_black}· {letters}añadir o quitar bloques'
+label-glide: Planeo
+label-state: Estado
+direction-look: '{info}Hacia donde miran'
+
+# La dirección de una plataforma fija. %yaw% es el ángulo en grados.
+direction-fixed: '{info}Fija a %yaw%°'
+add-pad-title: Plataforma de impulso
+add-pad-text:
+- Pulsa un bloque para
+- convertirlo en plataforma.
+add-pad-click: Clic para crear
+detail-title: '{primary}&lPLATAFORMA {letters_black}» {highlight}%pad%'
+setting-kind: Ajuste de la plataforma
+header-text:
+- Lanza a quien pisa
+- uno de sus bloques.
+power-text:
+- Con qué fuerza lanza
+- al jugador hacia delante.
+vertical-text:
+- A qué altura lanza
+- al jugador.
+direction-text:
+- Lanza hacia donde mira el
+- jugador, o siempre igual.
+direction-click-look: Clic para fijar una dirección
+direction-click-fixed: Clic para seguir la mirada
+aim-name: Apuntar
+aim-text:
+- Párate en la plataforma, mira hacia
+- donde lanza y haz {highlight}Shift + clic{letters}.
+aim-click: Clic para apuntar
+glide-text:
+- Los jugadores planean, como con
+- elytras, hasta que aterrizan.
+blocks-text:
+- Todos los bloques que lanzan
+- con estos ajustes.
+blocks-click: Clic para añadir o quitar
+delete-text:
+- Elimina la plataforma y
+- todos sus bloques.
+
+# Lo que los asistentes nombran en pantalla (texto plano, sin colores).
+wizard-pad: Plataforma de impulso
+wizard-aim: Dirección de la plataforma
 wizard-blocks: Bloques de la plataforma
-block-added: '[sound:BLOCK_NOTE_BLOCK_PLING|0.6|1.6]%prefix% {letters}Bloque añadido a {highlight}%pad%{letters} ({highlight}%count%{letters}). Pulsa otro o cancela para terminar.'
-block-removed: '[sound:BLOCK_NOTE_BLOCK_BASS|0.6|1.0]%prefix% {letters}Bloque quitado de {highlight}%pad%{letters} ({highlight}%count%{letters}). Pulsa otro o cancela para terminar.'
+block-added: '[sound:BLOCK_NOTE_BLOCK_PLING|0.6|1.6]%prefix% {success}+ {letters}Bloque añadido {letters_black}({info}%count%{letters_black})'
+block-removed: '[sound:BLOCK_NOTE_BLOCK_BASS|0.6|1.0]%prefix% {error}- {letters}Bloque quitado {letters_black}({info}%count%{letters_black})'

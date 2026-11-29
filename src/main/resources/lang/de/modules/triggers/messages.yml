@@ -4,6 +4,7 @@ changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Trigger 
 same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Auf diesem Block gibt es schon einen Trigger.'
 prompt-action: '{letters}Eine Aktionszeile, z. B. {highlight}console: say hola{letters} oder {highlight}[SERVER] games{letters}.'
 prompt-cooldown: '{letters}Zeit, bis derselbe Spieler ihn erneut auslösen kann.'
+prompt-permission: '{letters}Eine Berechtigung oder {highlight}none{letters} für alle.'
 confirm-remove: 'Trigger {highlight}%trigger%{letters} entfernen?'
 list-title: 'Trigger'
 list-kind: 'Trigger'
@@ -15,25 +16,66 @@ label-cooldown: 'Cooldown'
 label-permission: 'Berechtigung'
 no-actions: '{warning}{icon:warning} Noch keine'
 everyone: '{info}Alle'
-clicks:
-- '{primary}{icon:click} Linksklick {letters_black}· {letters}Aktion hinzufügen'
-- '{primary}{icon:right_click} Rechtsklick {letters_black}· {letters}Cooldown ändern'
-- '{primary}{icon:click} Shift + Linksklick {letters_black}· {letters}letzte Aktion entfernen'
-- '{error}{icon:right_click} Shift + Rechtsklick {letters_black}· {letters}entfernen'
-- '{letters_black}Entfernen muss bestätigt werden.'
 add-block-title: 'Block-Trigger'
 add-block-text:
 - ' {letters}Klicke auf einen Button, Hebel,'
 - ' {letters}eine Druckplatte oder einen Block;'
 - ' {letters}er führt bei Benutzung Aktionen aus.'
-add-block-click: 'Klicke zum Starten'
-add-block-next: 'Danach fügst du hier Aktionen hinzu.'
+add-block-click: Klicken zum Erstellen
 add-area-title: 'Bereichs-Trigger'
 add-area-text:
 - ' {letters}Wähle einen Bereich; er führt'
 - ' {letters}Aktionen aus, sobald ein'
 - ' {letters}Spieler ihn betritt.'
-add-area-click: 'Klicke zum Starten'
-add-area-next: 'Danach fügst du hier Aktionen hinzu.'
+add-area-click: Klicken zum Erstellen
+triggers-name: Trigger
+triggers-text:
+- Blöcke und Bereiche, die Aktionen
+- ausführen, wenn Spieler sie nutzen.
+triggers-count: Trigger
+detail-title: '{primary}&lTRIGGER {letters_black}» {highlight}%trigger%'
+setting-kind: Trigger-Einstellung
+header-block-text:
+- Führt seine Aktionen aus, wenn ein
+- Spieler ihn anklickt oder betritt.
+header-area-text:
+- Führt seine Aktionen aus, wenn ein
+- Spieler hineinläuft.
+actions-name: Aktionen
+actions-text:
+- Die Zeilen, die er ausführt, z. B.
+- '{highlight}console: say hi{letters}.'
+- Jeder Klick fügt eine hinzu.
+actions-area-text:
+- Interaktionszeilen beim Betreten.
+- Jeder Klick fügt eine hinzu.
+actions-click: Klicken, um eine Aktion hinzuzufügen
+leave-name: Aktionen beim Verlassen
+leave-text:
+- Interaktionszeilen, wenn ein
+- Spieler hinausläuft.
+undo-name: Letzte Aktion entfernen
+undo-leave-name: Letzte Aktion beim Verlassen entfernen
+undo-text:
+- Entfernt die neueste Zeile
+- der Liste.
+undo-last: Letzte
+undo-click: Klicken zum Entfernen
+cooldown-text:
+- Zeit, bevor derselbe Spieler
+- ihn erneut auslöst.
+permission-text:
+- Wer ihn auslösen darf. Leer
+- heißt jeder.
+place-block-text:
+- Der Block, den er überwacht.
+- Wähle einen anderen zum Verschieben.
+place-area-text:
+- Der Bereich, den er überwacht.
+- Wähle ihn erneut zum Verschieben.
+place-click: Klicken zum erneuten Auswählen
+delete-text:
+- Entfernt den Trigger und
+- seine Aktionen.
 wizard-block: 'Trigger-Block'
 wizard-area: 'Trigger-Bereich'

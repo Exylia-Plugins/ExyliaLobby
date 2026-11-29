@@ -4,6 +4,7 @@ changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Триг
 same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}На этом блоке уже есть триггер.'
 prompt-action: '{letters}Строка действия, например {highlight}console: say привет{letters} или {highlight}[SERVER] games{letters}.'
 prompt-cooldown: '{letters}Время до повторного срабатывания для того же игрока.'
+prompt-permission: '{letters}Право доступа или {highlight}none{letters} для всех.'
 confirm-remove: 'Удалить триггер {highlight}%trigger%{letters}?'
 list-title: 'Триггеры'
 list-kind: 'Триггер'
@@ -15,25 +16,66 @@ label-cooldown: 'Перезарядка'
 label-permission: 'Право'
 no-actions: '{warning}{icon:warning} Пока нет'
 everyone: '{info}Все'
-clicks:
-- '{primary}{icon:click} ЛКМ {letters_black}· {letters}добавить действие'
-- '{primary}{icon:right_click} ПКМ {letters_black}· {letters}изменить перезарядку'
-- '{primary}{icon:click} Shift + ЛКМ {letters_black}· {letters}убрать последнее действие'
-- '{error}{icon:right_click} Shift + ПКМ {letters_black}· {letters}удалить'
-- '{letters_black}Удаление требует подтверждения.'
 add-block-title: 'Триггер-блок'
 add-block-text:
 - ' {letters}Нажмите на кнопку, рычаг,'
 - ' {letters}плиту или любой блок;'
 - ' {letters}он запустит действия.'
-add-block-click: 'Нажмите, чтобы начать'
-add-block-next: 'Затем добавьте действия здесь.'
+add-block-click: Нажмите, чтобы создать
 add-area-title: 'Триггер-область'
 add-area-text:
 - ' {letters}Выделите область; она'
 - ' {letters}запустит действия, когда'
 - ' {letters}игрок войдёт.'
-add-area-click: 'Нажмите, чтобы начать'
-add-area-next: 'Затем добавьте действия здесь.'
+add-area-click: Нажмите, чтобы создать
+triggers-name: Триггеры
+triggers-text:
+- Блоки и области, выполняющие
+- действия, когда игроки их используют.
+triggers-count: Триггеры
+detail-title: '{primary}&lТРИГГЕР {letters_black}» {highlight}%trigger%'
+setting-kind: Настройка триггера
+header-block-text:
+- Выполняет действия, когда игрок
+- кликает по нему или наступает.
+header-area-text:
+- Выполняет действия, когда игрок
+- входит в него.
+actions-name: Действия
+actions-text:
+- Строки, которые он выполняет, например
+- '{highlight}console: say привет{letters}.'
+- Каждый клик добавляет одну.
+actions-area-text:
+- Строки взаимодействия при входе.
+- Каждый клик добавляет одну.
+actions-click: Нажмите, чтобы добавить действие
+leave-name: Действия при выходе
+leave-text:
+- Строки взаимодействия, когда
+- игрок выходит.
+undo-name: Убрать последнее действие
+undo-leave-name: Убрать последнее действие выхода
+undo-text:
+- Убирает самую новую строку
+- списка.
+undo-last: Последнее
+undo-click: Нажмите, чтобы убрать
+cooldown-text:
+- Время, прежде чем тот же игрок
+- сработает его снова.
+permission-text:
+- Кто может его вызвать. Пусто
+- значит все.
+place-block-text:
+- Блок, за которым он следит.
+- Выделите другой, чтобы сдвинуть.
+place-area-text:
+- Область, за которой он следит.
+- Выделите её заново, чтобы сдвинуть.
+place-click: Нажмите, чтобы выделить заново
+delete-text:
+- Удаляет триггер и
+- его действия.
 wizard-block: 'Блок триггера'
 wizard-area: 'Область триггера'

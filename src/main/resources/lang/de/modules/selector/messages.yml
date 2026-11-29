@@ -25,17 +25,36 @@ label-server: Server
 label-place: Ort
 label-size: Größe
 server-missing: '{error}Nicht im Katalog vorhanden'
-clicks-portal:
-- '{primary}{icon:click} Linksklick {letters_black}· {letters}Server ändern'
-- '{primary}{icon:right_click} Rechtsklick {letters_black}· {letters}Umriss anzeigen'
-- '{error}{icon:right_click} Shift + Rechtsklick {letters_black}· {letters}löschen'
-- '{letters_black}Löschen muss bestätigt werden.'
 add-portal-title: Portal
 add-portal-text:
-- ' {letters}Wähl einen Bereich aus; wer ihn'
-- ' {letters}betritt, wird weitergeschickt.'
-add-portal-click: Klicken zum Starten
-add-portal-next: Danach wählst du den Server.
+- ' {letters}Wähle eine Box in der Welt;'
+- ' {letters}danach wählst du ihren Server.'
+add-portal-click: Klicken zum Erstellen
+portals-name: Portale
+portals-text:
+- Boxen, die Spieler auf einen
+- anderen Server schicken.
+portals-count: Portale
+detail-title: '{primary}&lPORTAL {letters_black}» {highlight}%portal%'
+setting-kind: Portal-Einstellung
+header-text:
+- Schickt jeden, der in ihre Box
+- läuft, auf einen Server.
+server-text:
+- Der Server aus dem Katalog,
+- auf den es schickt.
+area-text:
+- Die Box, in die Spieler laufen.
+- Wähle sie erneut, um sie zu verschieben.
+area-click: Klicken zum erneuten Auswählen
+outline-name: Umriss
+outline-text:
+- Zeichnet die Box mit Partikeln,
+- damit du ihre Kanten siehst.
+outline-click: Klicken zum Anzeigen
+delete-text:
+- Entfernt das Portal und
+- seine Box.
 prompt-server: '{letters}Zu welchem Server werden die Spieler geschickt?'
 no-servers: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Füge zuerst einen Server zum Katalog hinzu (modules/selector/config.yml).'
 added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} hinzugefügt.'

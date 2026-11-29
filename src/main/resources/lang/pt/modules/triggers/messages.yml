@@ -4,6 +4,7 @@ changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Gatilho 
 same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Já existe um gatilho nesse bloco.'
 prompt-action: '{letters}Uma linha de ação, como {highlight}console: say oi{letters} ou {highlight}[SERVER] games{letters}.'
 prompt-cooldown: '{letters}Tempo até o mesmo jogador ativá-lo de novo.'
+prompt-permission: '{letters}Uma permissão, ou {highlight}none{letters} para todos.'
 confirm-remove: 'Remover o gatilho {highlight}%trigger%{letters}?'
 list-title: 'Gatilhos'
 list-kind: 'Gatilho'
@@ -15,25 +16,66 @@ label-cooldown: 'Espera'
 label-permission: 'Permissão'
 no-actions: '{warning}{icon:warning} Nenhuma ainda'
 everyone: '{info}Todos'
-clicks:
-- '{primary}{icon:click} Clique esquerdo {letters_black}· {letters}adicionar ação'
-- '{primary}{icon:right_click} Clique direito {letters_black}· {letters}editar espera'
-- '{primary}{icon:click} Shift + clique esquerdo {letters_black}· {letters}tirar a última ação'
-- '{error}{icon:right_click} Shift + clique direito {letters_black}· {letters}remover'
-- '{letters_black}Remover pede confirmação.'
 add-block-title: 'Gatilho de bloco'
 add-block-text:
 - ' {letters}Clique num botão, alavanca,'
 - ' {letters}placa ou bloco; executa'
 - ' {letters}suas ações ao ser usado.'
-add-block-click: 'Clique para começar'
-add-block-next: 'Depois adicione as ações aqui.'
+add-block-click: Clique para criar
 add-area-title: 'Gatilho de área'
 add-area-text:
 - ' {letters}Selecione uma área; executa'
 - ' {letters}suas ações quando um'
 - ' {letters}jogador entra.'
-add-area-click: 'Clique para começar'
-add-area-next: 'Depois adicione as ações aqui.'
+add-area-click: Clique para criar
+triggers-name: Gatilhos
+triggers-text:
+- Blocos e áreas que executam
+- ações quando os jogadores os usam.
+triggers-count: Gatilhos
+detail-title: '{primary}&lGATILHO {letters_black}» {highlight}%trigger%'
+setting-kind: Ajuste do gatilho
+header-block-text:
+- Executa as suas ações quando um
+- jogador clica ou pisa nele.
+header-area-text:
+- Executa as suas ações quando um
+- jogador entra nele.
+actions-name: Ações
+actions-text:
+- As linhas que executa, como
+- '{highlight}console: say oi{letters}.'
+- Cada clique adiciona uma.
+actions-area-text:
+- Linhas de interação executadas ao
+- entrar. Cada clique adiciona uma.
+actions-click: Clique para adicionar uma ação
+leave-name: Ações ao sair
+leave-text:
+- Linhas de interação executadas
+- quando um jogador sai.
+undo-name: Remover a última ação
+undo-leave-name: Remover a última ação ao sair
+undo-text:
+- Remove a linha mais recente
+- da lista.
+undo-last: Última
+undo-click: Clique para remover
+cooldown-text:
+- Tempo antes de o mesmo jogador
+- o acionar de novo.
+permission-text:
+- Quem pode acioná-lo. Vazio
+- significa todos.
+place-block-text:
+- O bloco que ele vigia.
+- Selecione outro para o mover.
+place-area-text:
+- A área que ele vigia.
+- Selecione-a de novo para a mover.
+place-click: Clique para selecionar de novo
+delete-text:
+- Remove o gatilho e
+- as suas ações.
 wizard-block: 'Bloco do gatilho'
 wizard-area: 'Área do gatilho'

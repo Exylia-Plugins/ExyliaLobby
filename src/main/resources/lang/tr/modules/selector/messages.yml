@@ -20,17 +20,36 @@ label-server: Sunucu
 label-place: Konum
 label-size: Boyut
 server-missing: '{error}Katalogda yok'
-clicks-portal:
-- '{primary}{icon:click} Sol tık {letters_black}· {letters}sunucuyu değiştir'
-- '{primary}{icon:right_click} Sağ tık {letters_black}· {letters}çerçevesini göster'
-- '{error}{icon:right_click} Shift + sağ tık {letters_black}· {letters}kaldır'
-- '{letters_black}Kaldırırken onay istenir.'
 add-portal-title: Portal
 add-portal-text:
-- ' {letters}Bir kutu seç; içine girmek'
-- ' {letters}oyuncuları gönderir.'
-add-portal-click: Başlamak için tıkla
-add-portal-next: Sunucusunu sonra seçersin.
+- ' {letters}Dünyada bir alan seç;'
+- ' {letters}sonra sunucusunu seçersin.'
+add-portal-click: Oluşturmak için tıkla
+portals-name: Portallar
+portals-text:
+- Oyuncuları başka bir sunucuya
+- gönderen alanlar.
+portals-count: Portallar
+detail-title: '{primary}&lPORTAL {letters_black}» {highlight}%portal%'
+setting-kind: Portal ayarı
+header-text:
+- Alanına girenleri bir
+- sunucuya gönderir.
+server-text:
+- Kataloğdaki, gönderdiği
+- sunucu.
+area-text:
+- Oyuncuların girdiği alan.
+- Taşımak için yeniden seç.
+area-click: Yeniden seçmek için tıkla
+outline-name: Çerçeve
+outline-text:
+- Alanı parçacıklarla çizer,
+- kenarlarını görürsün.
+outline-click: Göstermek için tıkla
+delete-text:
+- Portalı ve alanını
+- kaldırır.
 prompt-server: '{letters}Oyuncuları hangi sunucuya göndersin?'
 no-servers: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Önce kataloğa bir sunucu ekle (modules/selector/config.yml).'
 added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} eklendi.'

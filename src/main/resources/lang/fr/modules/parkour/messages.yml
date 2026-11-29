@@ -145,10 +145,12 @@ items:
 tools:
   # %board% est l’id du classement.
   top-title: '%prefix% {primary}&l%board% {letters_black}» {letters}Top'
+
   # %place%, %name% et %value% d’une ligne.
   top-line: '  {highlight}#%place% {letters_black}· {letters}%name% {letters_black}· {info}%value%'
   top-empty: '%prefix% {letters}Personne n’est encore dans ce classement.'
   unknown-board: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Aucun classement nommé {highlight}%board%{error}.'
+
   # Lignes du tableau hologramme : un titre, puis une ligne par place (jusqu’à 10).
   board-title: '{primary}&l%board%'
   board-line: '{highlight}#%place% {letters}%name% {letters_black}· {info}%value%'
@@ -156,8 +158,10 @@ tools:
   board-placed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Classement {highlight}%board%{letters} placé.'
   kill-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}{highlight}%block%{letters} renvoie maintenant au départ les coureurs de {highlight}%course%{letters}.'
   medals-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Médailles de {highlight}%course%{letters} définies.'
+
   # Demande confirmation avant de supprimer un parcours. %course% est l’id.
   confirm-delete: Supprimer %course% et ses réglages ? Les temps enregistrés restent dans la base de données.
+
   # Demande le nom de la zone.
   prompt-area: Nom de la zone
   area-saved: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Zone infinie {highlight}%area%{letters} enregistrée.'
@@ -166,8 +170,10 @@ tools:
 screens:
   'on': '{success}{icon:on} Activé'
   'off': '{error}{icon:off} Désactivé'
+
   # Une valeur qui n’existe pas encore : pas de meilleur temps, pas de rang.
   none: '{muted}Pas encore'
+
   # Sous-titres des cartes. Un parcours terminé est à toi, donc il prend le ton succès.
   subtitle-course: '{letters_black}Parcours'
   subtitle-course-done: '{success}Parcours · terminé'
@@ -175,6 +181,7 @@ screens:
   subtitle-sprint: '{letters_black}Mode sprint'
   subtitle-daily: '{letters_black}Mode quotidien'
   subtitle-top: '{letters_black}Classement · %board%'
+
   # Noms des cartes : %subject% est le parcours ou le mode ; le dégradé enveloppe les noms simples dans le ton de la carte.
   name-course: '{letters}Parcours {letters_black}▸ %subject%'
   name-mode: '{letters}Mode {letters_black}▸ %subject%'
@@ -183,14 +190,17 @@ screens:
   label-rank: Rang
   back-list: Parcours
   label-today: Rang du jour
+
   # Les libellés de section d’une carte.
   label-info: '%tone%✎ Information'
   label-status: '%tone%✦ Statut'
+
   # Ce qu’est un parcours ou un mode, en une ou deux lignes. <nl> sépare les lignes. %seconds% est la durée d’un sprint.
   about-course: ' {letters}Pars, passe chaque checkpoint,<nl> {letters}puis {highlight}termine {letters}au plus vite.'
   about-endless: ' {letters}Saute aussi loin que possible.<nl> {letters}Ton score, ce sont les {highlight}sauts{letters}.'
   about-sprint: ' {letters}Enchaîne le plus de sauts<nl> {letters}en {highlight}%seconds% secondes{letters}.'
   about-daily: ' {letters}Le même chemin pour tous aujourd’hui.<nl> {letters}Un classement, {highlight}remis à zéro chaque jour{letters}.'
+
   # Lignes de stats : %value% est la valeur.
   stat-difficulty: '  {letters_black}· {warning}{icon:star} {letters}Difficulté{letters_black}: {warning}%value%'
   stat-best: '  {letters_black}· {info}{icon:clock} {letters}Record{letters_black}: {info}%value%'
@@ -199,23 +209,28 @@ screens:
   stat-rank: '  {letters_black}· {highlight}{icon:star} {letters}%label%{letters_black}: {highlight}%value%'
   stat-finishes: '  {letters_black}· {success}{icon:book} {letters}Arrivées{letters_black}: {success}%value%'
   stat-checkpoints: '  {letters_black}· {info}{icon:info} {letters}Checkpoints{letters_black}: {info}%value%'
+
   # Les lignes de clic d’une carte de liste (un parcours, puis un mode).
   click-course: '%tone%{icon:click} Clic gauche {letters_black}· {letters}jouer<nl>%tone%{icon:right_click} Clic droit {letters_black}· {letters}détails<nl>{letters_black}Jouer t’envoie au départ.'
   click-mode: '%tone%{icon:click} Clic gauche {letters_black}· {letters}jouer<nl>%tone%{icon:right_click} Clic droit {letters_black}· {letters}classement<nl>{letters_black}Jouer t’envoie dans sa zone.'
+
   # Tes temps intermédiaires sur l’écran d’un parcours : une ligne par checkpoint, puis l’arrivée face à la médaille d’or.
   splits-none: ' {letters_black}Termine le parcours pour enregistrer des temps.'
   split-line: '  {letters_black}· {info}{icon:clock} {letters}Checkpoint %number%{letters_black}: {info}%time%'
   split-more: '  {letters_black}· {letters_black}et %more% de plus'
   split-finish: '  {letters_black}· {highlight}{icon:clock} {letters}Arrivée{letters_black}: {info}%time% %medal%'
   split-gold: '  {letters_black}· {highlight}{icon:gold} {letters}Or{letters_black}: {warning}%time% {letters_black}(%delta%{letters_black})'
+
   # Noms des périodes d’un classement.
   periods:
     all: Tout temps
     monthly: Mensuel
     weekly: Hebdo
     daily: Quotidien
+
   # Demande confirmation avant d’effacer tes temps. %course% est son nom.
   confirm-reset: Effacer tes temps sur %course% ? Tes places dans ses classements sont retirées.
+
   # Écrans staff.
   prompt-course: Nom du parcours
   prompt-difficulty: Difficulté (Facile, Moyen, Difficile...)
@@ -243,11 +258,13 @@ staff:
   kind-area: Zone
   title-themes: Thèmes
   kind-theme: Thème
+
   # Sous-titres de cartes des lignes.
   subtitle-course-ready: Parcours · prêt
   subtitle-course-setup: Parcours · à configurer
   subtitle-area: Zone infinie
   subtitle-theme: Thème infini
+
   # Libellés de stats des lignes.
   label-difficulty: Difficulté
   label-checkpoints: Checkpoints
@@ -255,6 +272,23 @@ staff:
   label-world: Monde
   label-start: Départ
   label-floor: Sol
+  label-heading: Orientation
+  headings:
+  - Est
+  - Sud
+  - Ouest
+  - Nord
+  hub-kind: Contenu du parkour
+  hub-courses-text:
+  - Les parcours que jouent les joueurs,
+  - avec checkpoints et médailles.
+  hub-areas-text:
+  - Les zones où sont tracées
+  - les courses infinies.
+  hub-themes-text:
+  - Les palettes de blocs avec lesquelles
+  - les chemins infinis sont tracés.
+
   # Lignes de clic des lignes, une par ligne.
   # Les boutons d’ajout de chaque liste (slots 45 et 46).
   create-course:
@@ -280,3 +314,31 @@ staff:
     text:
     - ' {letters}Active tous les thèmes.'
     click: Clique pour activer
+  title-area: '{primary}&lZONE {letters_black}» {highlight}%area%'
+  setting-kind-area: Réglage de la zone
+  area-header-text:
+  - La zone dans laquelle les courses
+  - infinies sont tracées.
+  area-box-name: Zone
+  area-box-text:
+  - Sélectionne-la de nouveau.
+  - Le départ reste inchangé.
+  area-box-click: Clique pour sélectionner
+  area-start-name: Départ
+  area-start-text:
+  - Place-toi au départ, face à la
+  - direction de course, et {highlight}Shift + clic{letters}.
+  area-start-click: Clique pour définir
+  area-delete-text:
+  - Supprime la zone. Les scores
+  - enregistrés sont conservés.
+  title-theme: '{primary}&lTHÈME {letters_black}» {highlight}%theme%'
+  setting-kind-theme: Réglage du thème
+  theme-header-text:
+  - Les chemins infinis l'utilisent
+  - tant qu'il est activé.
+  theme-blocks-name: Blocs
+  theme-blocks-text:
+  - Les blocs avec lesquels ce thème
+  - trace son chemin.
+  theme-blocks-click: Clique pour ouvrir

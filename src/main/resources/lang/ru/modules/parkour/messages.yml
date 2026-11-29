@@ -145,10 +145,12 @@ items:
 tools:
   # %board% — id топа.
   top-title: '%prefix% {primary}&l%board% {letters_black}» {letters}Топ'
+
   # %place%, %name% и %value% одной строки.
   top-line: '  {highlight}#%place% {letters_black}· {letters}%name% {letters_black}· {info}%value%'
   top-empty: '%prefix% {letters}В этом топе пока никого нет.'
   unknown-board: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Нет топа с названием {highlight}%board%{error}.'
+
   # Строки голограммы-топа: заголовок, затем по строке на место (до 10).
   board-title: '{primary}&l%board%'
   board-line: '{highlight}#%place% {letters}%name% {letters_black}· {info}%value%'
@@ -156,8 +158,10 @@ tools:
   board-placed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Топ {highlight}%board%{letters} поставлен.'
   kill-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Теперь {highlight}%block%{letters} возвращает бегунов трассы {highlight}%course%{letters}.'
   medals-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Медали трассы {highlight}%course%{letters} заданы.'
+
   # Вопрос перед удалением трассы. %course% — id.
   confirm-delete: Удалить %course% и её настройки? Сохранённое время останется в базе данных.
+
   # Запрос названия области.
   prompt-area: Название области
   area-saved: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Область бесконечного паркура {highlight}%area%{letters} сохранена.'
@@ -166,8 +170,10 @@ tools:
 screens:
   'on': '{success}{icon:on} Вкл'
   'off': '{error}{icon:off} Выкл'
+
   # Значения, которого ещё нет: лучшего времени, места.
   none: '{muted}Пока нет'
+
   # Подзаголовки карточек. Пройденная трасса — ваша, поэтому в цвете успеха.
   subtitle-course: '{letters_black}Трасса'
   subtitle-course-done: '{success}Трасса · пройдена'
@@ -175,6 +181,7 @@ screens:
   subtitle-sprint: '{letters_black}Режим спринта'
   subtitle-daily: '{letters_black}Ежедневный режим'
   subtitle-top: '{letters_black}Рейтинг · %board%'
+
   # Названия карточек: %subject% — трасса или режим; градиент оборачивает простые названия в цвет карточки.
   name-course: '{letters}Трасса {letters_black}▸ %subject%'
   name-mode: '{letters}Режим {letters_black}▸ %subject%'
@@ -183,14 +190,17 @@ screens:
   label-rank: Место
   back-list: Трассы
   label-today: Место за день
+
   # Заголовки разделов карточки.
   label-info: '%tone%✎ Информация'
   label-status: '%tone%✦ Статус'
+
   # Что такое трасса или режим, в одной-двух строках. <nl> делит строки. %seconds% — длина спринта.
   about-course: ' {letters}Стартуйте, пройдите все чекпоинты<nl> {letters}и {highlight}финишируйте {letters}как можно быстрее.'
   about-endless: ' {letters}Прыгайте как можно дальше.<nl> {letters}Счёт — это {highlight}прыжки{letters}.'
   about-sprint: ' {letters}Сделайте как можно больше<nl> {letters}прыжков за {highlight}%seconds% с{letters}.'
   about-daily: ' {letters}Сегодня у всех один и тот же путь.<nl> {letters}Один топ, {highlight}сброс каждый день{letters}.'
+
   # Строки статов: %value% — значение.
   stat-difficulty: '  {letters_black}· {warning}{icon:star} {letters}Сложность{letters_black}: {warning}%value%'
   stat-best: '  {letters_black}· {info}{icon:clock} {letters}Рекорд{letters_black}: {info}%value%'
@@ -199,23 +209,28 @@ screens:
   stat-rank: '  {letters_black}· {highlight}{icon:star} {letters}%label%{letters_black}: {highlight}%value%'
   stat-finishes: '  {letters_black}· {success}{icon:book} {letters}Финиши{letters_black}: {success}%value%'
   stat-checkpoints: '  {letters_black}· {info}{icon:info} {letters}Чекпоинты{letters_black}: {info}%value%'
+
   # Строки кликов карточки списка (трасса, затем режим).
   click-course: '%tone%{icon:click} ЛКМ {letters_black}· {letters}играть<nl>%tone%{icon:right_click} ПКМ {letters_black}· {letters}детали<nl>{letters_black}Игра отправит вас на старт.'
   click-mode: '%tone%{icon:click} ЛКМ {letters_black}· {letters}играть<nl>%tone%{icon:right_click} ПКМ {letters_black}· {letters}рейтинг<nl>{letters_black}Игра отправит вас в его область.'
+
   # Ваши сплиты на экране трассы: строка на чекпоинт, затем финиш против золотой медали.
   splits-none: ' {letters_black}Пройдите трассу, чтобы записать сплиты.'
   split-line: '  {letters_black}· {info}{icon:clock} {letters}Чекпоинт %number%{letters_black}: {info}%time%'
   split-more: '  {letters_black}· {letters_black}и ещё %more%'
   split-finish: '  {letters_black}· {highlight}{icon:clock} {letters}Финиш{letters_black}: {info}%time% %medal%'
   split-gold: '  {letters_black}· {highlight}{icon:gold} {letters}Золото{letters_black}: {warning}%time% {letters_black}(%delta%{letters_black})'
+
   # Названия периодов в рейтинге.
   periods:
     all: За всё время
     monthly: За месяц
     weekly: За неделю
     daily: За день
+
   # Вопрос перед сбросом вашего времени. %course% — её название.
   confirm-reset: Сбросить ваше время на %course%? Ваши места в её топах будут удалены.
+
   # Экраны персонала.
   prompt-course: Название трассы
   prompt-difficulty: Сложность (Easy, Medium, Hard...)
@@ -243,11 +258,13 @@ staff:
   kind-area: Область
   title-themes: Темы
   kind-theme: Тема
+
   # Подзаголовки карточек строк.
   subtitle-course-ready: Трасса · готова
   subtitle-course-setup: Трасса · нужна настройка
   subtitle-area: Бесконечная область
   subtitle-theme: Тема бесконечного режима
+
   # Подписи статов строк.
   label-difficulty: Сложность
   label-checkpoints: Чекпоинты
@@ -255,6 +272,23 @@ staff:
   label-world: Мир
   label-start: Старт
   label-floor: Пол
+  label-heading: Сторона
+  headings:
+  - Восток
+  - Юг
+  - Запад
+  - Север
+  hub-kind: Содержимое паркура
+  hub-courses-text:
+  - Трассы, которые проходят игроки,
+  - с чекпоинтами и медалями.
+  hub-areas-text:
+  - Области, внутри которых
+  - строятся бесконечные забеги.
+  hub-themes-text:
+  - Палитры блоков, из которых
+  - строятся бесконечные пути.
+
   # Строки кликов строк, по одной на строку.
   # Кнопки добавления каждого списка (слоты 45 и 46).
   create-course:
@@ -280,3 +314,31 @@ staff:
     text:
     - ' {letters}Включает каждую тему.'
     click: Нажмите, чтобы включить
+  title-area: '{primary}&lОБЛАСТЬ {letters_black}» {highlight}%area%'
+  setting-kind-area: Настройка области
+  area-header-text:
+  - Область, внутри которой строятся
+  - бесконечные забеги.
+  area-box-name: Область
+  area-box-text:
+  - Выделите её заново.
+  - Старт остаётся прежним.
+  area-box-click: Нажмите, чтобы выделить
+  area-start-name: Старт
+  area-start-text:
+  - Встаньте на старт лицом по ходу
+  - забега и {highlight}Shift+клик{letters}.
+  area-start-click: Нажмите, чтобы задать
+  area-delete-text:
+  - Удаляет область. Сохранённые
+  - результаты остаются.
+  title-theme: '{primary}&lТЕМА {letters_black}» {highlight}%theme%'
+  setting-kind-theme: Настройка темы
+  theme-header-text:
+  - Бесконечные пути используют её,
+  - пока она включена.
+  theme-blocks-name: Блоки
+  theme-blocks-text:
+  - Блоки, из которых эта тема
+  - строит свой путь.
+  theme-blocks-click: Нажмите, чтобы открыть

@@ -145,10 +145,12 @@ items:
 tools:
   # %board% ist die ID der Bestenliste.
   top-title: '%prefix% {primary}&l%board% {letters_black}» {letters}Top'
+
   # %place%, %name% und %value% einer Zeile.
   top-line: '  {highlight}#%place% {letters_black}· {letters}%name% {letters_black}· {info}%value%'
   top-empty: '%prefix% {letters}In dieser Bestenliste ist noch niemand.'
   unknown-board: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Es gibt keine Bestenliste namens {highlight}%board%{error}.'
+
   # Zeilen des Bestenlisten-Hologramms: ein Titel und eine Zeile pro Platz (bis zu 10).
   board-title: '{primary}&l%board%'
   board-line: '{highlight}#%place% {letters}%name% {letters_black}· {info}%value%'
@@ -156,8 +158,10 @@ tools:
   board-placed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Bestenliste {highlight}%board%{letters} platziert.'
   kill-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}{highlight}%block%{letters} setzt Läufer von {highlight}%course%{letters} jetzt zum Start zurück.'
   medals-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Medaillen von {highlight}%course%{letters} gesetzt.'
+
   # Frage vor dem Löschen einer Strecke. %course% ist die ID.
   confirm-delete: '%course% und seine Einstellungen löschen? Gespeicherte Zeiten bleiben in der Datenbank.'
+
   # Fragt nach dem Namen des Gebiets.
   prompt-area: Name des Gebiets
   area-saved: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Endlos-Gebiet {highlight}%area%{letters} gespeichert.'
@@ -166,8 +170,10 @@ tools:
 screens:
   'on': '{success}{icon:on} An'
   'off': '{error}{icon:off} Aus'
+
   # Ein Wert, den es noch nicht gibt: keine Bestzeit, kein Platz.
   none: '{muted}Noch nicht'
+
   # Untertitel der Karten. Ein abgeschlossener Kurs gehört dir, daher der Erfolgston.
   subtitle-course: '{letters_black}Kurs'
   subtitle-course-done: '{success}Kurs · abgeschlossen'
@@ -175,6 +181,7 @@ screens:
   subtitle-sprint: '{letters_black}Sprint-Modus'
   subtitle-daily: '{letters_black}Daily-Modus'
   subtitle-top: '{letters_black}Ranking · %board%'
+
   # Kartennamen: %subject% ist der Kurs oder Modus; der Verlauf umhüllt einfache Namen mit dem Ton der Karte.
   name-course: '{letters}Kurs {letters_black}▸ %subject%'
   name-mode: '{letters}Modus {letters_black}▸ %subject%'
@@ -183,14 +190,17 @@ screens:
   label-rank: Platz
   back-list: Kurse
   label-today: Dein Platz heute
+
   # Die Abschnittsbeschriftungen einer Karte.
   label-info: '%tone%✎ Infos'
   label-status: '%tone%✦ Status'
+
   # Was ein Kurs oder Modus ist, in ein bis zwei Zeilen. <nl> trennt Zeilen. %seconds% ist die Dauer eines Sprints.
   about-course: ' {letters}Starte, erreiche jeden Checkpoint<nl> {letters}und {highlight}komm so schnell wie möglich ins Ziel{letters}.'
   about-endless: ' {letters}Spring so weit du kannst.<nl> {letters}Dein Punktestand sind die {highlight}Sprünge{letters}.'
   about-sprint: ' {letters}Mach so viele Sprünge wie möglich<nl> {letters}in {highlight}%seconds% Sekunden{letters}.'
   about-daily: ' {letters}Heute derselbe Weg für alle.<nl> {letters}Ein Ranking, {highlight}täglich zurückgesetzt{letters}.'
+
   # Datenzeilen: %value% ist der Wert.
   stat-difficulty: '  {letters_black}· {warning}{icon:star} {letters}Schwierigkeit{letters_black}: {warning}%value%'
   stat-best: '  {letters_black}· {info}{icon:clock} {letters}Bestzeit{letters_black}: {info}%value%'
@@ -199,23 +209,28 @@ screens:
   stat-rank: '  {letters_black}· {highlight}{icon:star} {letters}%label%{letters_black}: {highlight}%value%'
   stat-finishes: '  {letters_black}· {success}{icon:book} {letters}Ziele{letters_black}: {success}%value%'
   stat-checkpoints: '  {letters_black}· {info}{icon:info} {letters}Checkpoints{letters_black}: {info}%value%'
+
   # Die Klickzeilen einer Listenkarte (erst ein Kurs, dann ein Modus).
   click-course: '%tone%{icon:click} Linksklick {letters_black}· {letters}spielen<nl>%tone%{icon:right_click} Rechtsklick {letters_black}· {letters}Details<nl>{letters_black}Spielen bringt dich zum Start.'
   click-mode: '%tone%{icon:click} Linksklick {letters_black}· {letters}spielen<nl>%tone%{icon:right_click} Rechtsklick {letters_black}· {letters}Ranking<nl>{letters_black}Spielen bringt dich in seinen Bereich.'
+
   # Deine Zwischenzeiten im Detailbildschirm eines Kurses: eine Zeile pro Checkpoint, dann das Ziel gegen die Goldmedaille.
   splits-none: ' {letters_black}Schließe den Kurs ab, um Zwischenzeiten zu speichern.'
   split-line: '  {letters_black}· {info}{icon:clock} {letters}Checkpoint %number%{letters_black}: {info}%time%'
   split-more: '  {letters_black}· {letters_black}und %more% weitere'
   split-finish: '  {letters_black}· {highlight}{icon:clock} {letters}Ziel{letters_black}: {info}%time% %medal%'
   split-gold: '  {letters_black}· {highlight}{icon:gold} {letters}Gold{letters_black}: {warning}%time% {letters_black}(%delta%{letters_black})'
+
   # Namen der Zeiträume eines Rankings.
   periods:
     all: Gesamt
     monthly: Monatlich
     weekly: Wöchentlich
     daily: Täglich
+
   # Frage vor dem Löschen deiner Zeiten. %course% ist sein Name.
   confirm-reset: 'Deine Zeiten in %course% löschen? Deine Plätze in den Rankings werden entfernt.'
+
   # Staff-Bildschirme.
   prompt-course: Name des Kurses
   prompt-difficulty: Schwierigkeit (Leicht, Mittel, Schwer...)
@@ -243,11 +258,13 @@ staff:
   kind-area: Bereich
   title-themes: Themes
   kind-theme: Theme
+
   # Untertitel der Zeilen.
   subtitle-course-ready: Kurs · bereit
   subtitle-course-setup: Kurs · Einrichtung fehlt
   subtitle-area: Endlos-Bereich
   subtitle-theme: Endlos-Theme
+
   # Datenbeschriftungen der Zeilen.
   label-difficulty: Schwierigkeit
   label-checkpoints: Checkpoints
@@ -255,6 +272,23 @@ staff:
   label-world: Welt
   label-start: Start
   label-floor: Boden
+  label-heading: Ausrichtung
+  headings:
+  - Osten
+  - Süden
+  - Westen
+  - Norden
+  hub-kind: Parcours-Inhalt
+  hub-courses-text:
+  - Parcours, die Spieler laufen,
+  - mit Checkpoints und Medaillen.
+  hub-areas-text:
+  - Die Boxen, in denen Endlos-
+  - Läufe gezeichnet werden.
+  hub-themes-text:
+  - Die Blockpaletten, mit denen
+  - Endlos-Pfade gezeichnet werden.
+
   # Klickzeilen der Zeilen, eine pro Zeile.
   # Die Hinzufügen-Buttons jeder Liste (Slots 45 und 46).
   create-course:
@@ -280,3 +314,31 @@ staff:
     text:
     - ' {letters}Aktiviert alle Themes.'
     click: Klick zum Aktivieren
+  title-area: '{primary}&lBEREICH {letters_black}» {highlight}%area%'
+  setting-kind-area: Bereichs-Einstellung
+  area-header-text:
+  - Die Box, in der Endlos-Läufe
+  - gezeichnet werden.
+  area-box-name: Box
+  area-box-text:
+  - Wähle die Box erneut aus.
+  - Der Start bleibt, wie er ist.
+  area-box-click: Klicken zum Auswählen
+  area-start-name: Start
+  area-start-text:
+  - Stell dich an den Start, mit Blick
+  - in Laufrichtung, dann {highlight}sneak-klicke{letters}.
+  area-start-click: Klicken zum Festlegen
+  area-delete-text:
+  - Entfernt den Bereich. Gespeicherte
+  - Punkte bleiben erhalten.
+  title-theme: '{primary}&lTHEMA {letters_black}» {highlight}%theme%'
+  setting-kind-theme: Themen-Einstellung
+  theme-header-text:
+  - Endlos-Pfade nutzen es,
+  - solange es an ist.
+  theme-blocks-name: Blöcke
+  theme-blocks-text:
+  - Die Blöcke, mit denen dieses
+  - Thema seinen Pfad zeichnet.
+  theme-blocks-click: Klicken zum Öffnen

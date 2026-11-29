@@ -31,7 +31,7 @@ pagination:
       - "  {letters_black}· {info}{icon:map} {letters}Welt{letters_black}: {info}%area_world%"
       - "  {letters_black}· {info}{icon:redstone} {letters}%area_state_label%{letters_black}: %area_state%"
       - ""
-      - "{primary}{icon:click} Click to open"
+      - "{primary}{icon:click} Klicken zum Öffnen"
     actions:
       - 'exylialobby:spawn_area_open %area_kind% %area_id%'
 

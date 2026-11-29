@@ -194,6 +194,22 @@ staff:
   label-world: Dünya
   label-start: Başlangıç
   label-floor: Zemin
+  label-heading: Yön
+  headings:
+  - Doğu
+  - Güney
+  - Batı
+  - Kuzey
+  hub-kind: Parkur içeriği
+  hub-courses-text:
+  - Oyuncuların koştuğu parkurlar,
+  - kontrol noktaları ve madalyalarla.
+  hub-areas-text:
+  - Sonsuz koşuların çizildiği
+  - alanlar.
+  hub-themes-text:
+  - Sonsuz yolların çizildiği
+  - blok paletleri.
   create-course:
     title: Oluştur
     text:
@@ -217,3 +233,31 @@ staff:
     text:
     - ' {letters}Tüm temaları açar.'
     click: Etkinleştirmek için tıkla
+  title-area: '{primary}&lALAN {letters_black}» {highlight}%area%'
+  setting-kind-area: Alan ayarı
+  area-header-text:
+  - Sonsuz koşuların içine
+  - çizildiği alan.
+  area-box-name: Alan
+  area-box-text:
+  - Alanı yeniden seç.
+  - Başlangıç olduğu gibi kalır.
+  area-box-click: Seçmek için tıkla
+  area-start-name: Başlangıç
+  area-start-text:
+  - Koşuların başladığı yerde, gidiş
+  - yönüne bak ve {highlight}Shift + tık{letters}.
+  area-start-click: Ayarlamak için tıkla
+  area-delete-text:
+  - Alanı kaldırır. Kayıtlı
+  - skorlar kalır.
+  title-theme: '{primary}&lTEMA {letters_black}» {highlight}%theme%'
+  setting-kind-theme: Tema ayarı
+  theme-header-text:
+  - Açıkken sonsuz yollar
+  - onu kullanır.
+  theme-blocks-name: Bloklar
+  theme-blocks-text:
+  - Bu temanın yolunu çizdiği
+  - bloklar.
+  theme-blocks-click: Açmak için tıkla

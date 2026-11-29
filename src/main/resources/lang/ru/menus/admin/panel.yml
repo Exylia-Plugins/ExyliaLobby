@@ -1,0 +1,188 @@
+menu-version: 1
+# НЕ РЕДАКТИРОВАТЬ — ПЕРЕСОЗДАЁТСЯ ПРИ КАЖДОМ ЗАПУСКЕ.
+#
+# Хаб и экран деталей, общие для всех модулей: заголовок, до семи карточек в
+# ряду 1, дополнительное действие, «Назад» и разрушительное действие. Текст каждой карточки
+# берётся из файла сообщений модуля.
+
+title: '%panel_title%'
+size: 27
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  s4:
+    slot: 4
+    condition: '%s4_shown% == true'
+    material: '%s4_icon%'
+    glow: '%s4_glow%'
+    name: '%s4_name%'
+    lore:
+      - '%s4_lore%'
+    actions:
+      - 'left: exylialobby:panel 4 left'
+      - 'right: exylialobby:panel 4 right'
+      - 'shift_left: exylialobby:panel 4 shift_left'
+      - 'shift_right: exylialobby:panel 4 shift_right'
+      - 'drop: exylialobby:panel 4 drop'
+
+  s10:
+    slot: 10
+    condition: '%s10_shown% == true'
+    material: '%s10_icon%'
+    glow: '%s10_glow%'
+    name: '%s10_name%'
+    lore:
+      - '%s10_lore%'
+    actions:
+      - 'left: exylialobby:panel 10 left'
+      - 'right: exylialobby:panel 10 right'
+      - 'shift_left: exylialobby:panel 10 shift_left'
+      - 'shift_right: exylialobby:panel 10 shift_right'
+      - 'drop: exylialobby:panel 10 drop'
+
+  s11:
+    slot: 11
+    condition: '%s11_shown% == true'
+    material: '%s11_icon%'
+    glow: '%s11_glow%'
+    name: '%s11_name%'
+    lore:
+      - '%s11_lore%'
+    actions:
+      - 'left: exylialobby:panel 11 left'
+      - 'right: exylialobby:panel 11 right'
+      - 'shift_left: exylialobby:panel 11 shift_left'
+      - 'shift_right: exylialobby:panel 11 shift_right'
+      - 'drop: exylialobby:panel 11 drop'
+
+  s12:
+    slot: 12
+    condition: '%s12_shown% == true'
+    material: '%s12_icon%'
+    glow: '%s12_glow%'
+    name: '%s12_name%'
+    lore:
+      - '%s12_lore%'
+    actions:
+      - 'left: exylialobby:panel 12 left'
+      - 'right: exylialobby:panel 12 right'
+      - 'shift_left: exylialobby:panel 12 shift_left'
+      - 'shift_right: exylialobby:panel 12 shift_right'
+      - 'drop: exylialobby:panel 12 drop'
+
+  s13:
+    slot: 13
+    condition: '%s13_shown% == true'
+    material: '%s13_icon%'
+    glow: '%s13_glow%'
+    name: '%s13_name%'
+    lore:
+      - '%s13_lore%'
+    actions:
+      - 'left: exylialobby:panel 13 left'
+      - 'right: exylialobby:panel 13 right'
+      - 'shift_left: exylialobby:panel 13 shift_left'
+      - 'shift_right: exylialobby:panel 13 shift_right'
+      - 'drop: exylialobby:panel 13 drop'
+
+  s14:
+    slot: 14
+    condition: '%s14_shown% == true'
+    material: '%s14_icon%'
+    glow: '%s14_glow%'
+    name: '%s14_name%'
+    lore:
+      - '%s14_lore%'
+    actions:
+      - 'left: exylialobby:panel 14 left'
+      - 'right: exylialobby:panel 14 right'
+      - 'shift_left: exylialobby:panel 14 shift_left'
+      - 'shift_right: exylialobby:panel 14 shift_right'
+      - 'drop: exylialobby:panel 14 drop'
+
+  s15:
+    slot: 15
+    condition: '%s15_shown% == true'
+    material: '%s15_icon%'
+    glow: '%s15_glow%'
+    name: '%s15_name%'
+    lore:
+      - '%s15_lore%'
+    actions:
+      - 'left: exylialobby:panel 15 left'
+      - 'right: exylialobby:panel 15 right'
+      - 'shift_left: exylialobby:panel 15 shift_left'
+      - 'shift_right: exylialobby:panel 15 shift_right'
+      - 'drop: exylialobby:panel 15 drop'
+
+  s16:
+    slot: 16
+    condition: '%s16_shown% == true'
+    material: '%s16_icon%'
+    glow: '%s16_glow%'
+    name: '%s16_name%'
+    lore:
+      - '%s16_lore%'
+    actions:
+      - 'left: exylialobby:panel 16 left'
+      - 'right: exylialobby:panel 16 right'
+      - 'shift_left: exylialobby:panel 16 shift_left'
+      - 'shift_right: exylialobby:panel 16 shift_right'
+      - 'drop: exylialobby:panel 16 drop'
+
+  s18:
+    slot: 18
+    condition: '%s18_shown% == true'
+    material: '%s18_icon%'
+    glow: '%s18_glow%'
+    name: '%s18_name%'
+    lore:
+      - '%s18_lore%'
+    actions:
+      - 'left: exylialobby:panel 18 left'
+      - 'right: exylialobby:panel 18 right'
+      - 'shift_left: exylialobby:panel 18 shift_left'
+      - 'shift_right: exylialobby:panel 18 shift_right'
+      - 'drop: exylialobby:panel 18 drop'
+
+  s22:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    condition: '%s22_shown% == true'
+    material: '%s22_icon%'
+    glow: '%s22_glow%'
+    name: '%s22_name%'
+    lore:
+      - '%s22_lore%'
+    actions:
+      - 'left: exylialobby:panel 22 left'
+      - 'right: exylialobby:panel 22 right'
+      - 'shift_left: exylialobby:panel 22 shift_left'
+      - 'shift_right: exylialobby:panel 22 shift_right'
+      - 'drop: exylialobby:panel 22 drop'
+
+  s26:
+    slot: 26
+    condition: '%s26_shown% == true'
+    material: '%s26_icon%'
+    glow: '%s26_glow%'
+    name: '%s26_name%'
+    lore:
+      - '%s26_lore%'
+    actions:
+      - 'left: exylialobby:panel 26 left'
+      - 'right: exylialobby:panel 26 right'
+      - 'shift_left: exylialobby:panel 26 shift_left'
+      - 'shift_right: exylialobby:panel 26 shift_right'
+      - 'drop: exylialobby:panel 26 drop'

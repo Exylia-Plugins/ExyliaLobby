@@ -7,6 +7,32 @@ warmup-bar: '{info}&lSPAWN {letters_black}» {letters}Kıpırdama {letters_black
 spawn-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}{highlight}%world%{letters} dünyasının doğuş noktası durduğun yere ayarlandı.'
 state-set: '{success}{icon:on} Ayarlı'
 state-unset: '{warning}{icon:warning} Ayarlı değil'
+spawn-kind: Doğma noktası
+set-name: Spawn ayarla
+set-text:
+- Spawn noktasına git,
+- '{highlight}bu dünyada{letters} oyuncuların bakacağı'
+- yöne dön ve {highlight}Shift + tık{letters}.
+set-click: Buraya ayarlamak için tıkla
+areas-name: Lobi alanları
+areas-text:
+- Lobi kurallarının geçerli olduğu
+- dünyalar ve alanlar.
+areas-count: Alanlar
+label-world: Dünya
+area-detail-title: Alan %area%
+world-text:
+- Lobi kurallarının geçerli
+- olduğu bir dünyanın tamamı.
+box-text:
+- Köşelerinin içinde lobi
+- kurallarının geçerli olduğu alan.
+delete-world-text:
+- Bu dünyayı artık lobi saymaz.
+- İçindeki oyuncular serbest kalır.
+delete-box-text:
+- Bu alanı lobi alanlarından
+- kaldırır.
 kind-world: Lobi dünyası
 kind-box: Lobi kutusu
 state-label-world: Durum

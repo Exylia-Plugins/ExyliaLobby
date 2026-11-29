@@ -34,23 +34,44 @@ list-kind: PvP bölgesi
 subtitle-zone: PvP bölgesi
 label-place: Konum
 label-size: Boyut
-clicks-zone:
-- '{primary}{icon:click} Sol tık {letters_black}· {letters}çerçevesini göster'
-- '{error}{icon:right_click} Shift + sağ tık {letters_black}· {letters}kaldır'
-- '{letters_black}Kaldırırken onay istenir.'
-add-zone-title: Bölge
+label-state: Durum
+state-set: '{success}{icon:on} Ayarlı'
+state-unset: '{warning}{icon:warning} Ayarsız'
+add-zone-title: Yeni bölge
 add-zone-text:
-- ' {letters}Bir kutu seç; oyuncular içine'
-- ' {letters}girince teçhizat kuşanılır.'
-add-zone-click: Başlamak için tıkla
-add-zone-next: Çıkınca teçhizat çıkar.
-add-respawn-title: Yeniden doğuş
-add-respawn-text:
+- ' {letters}PvP bölgesi oluşturur: bir alan seç,'
+- ' {letters}kit içeride takılır.'
+add-zone-click: Alanı seçmek için tıkla
+zones-name: Bölgeler
+zones-text:
+- ' {letters}Oyuncular girince kitin'
+- ' {letters}takıldığı alanlar.'
+zones-count: Bölgeler
+respawn-name: Yeniden doğma noktası
+respawn-text:
 - ' {letters}Öldürülen oyuncunun döndüğü yer:'
-- ' {letters}oraya git, bakacağı yöne dön'
-- ' {letters}ve {highlight}Shift + tık{letters} yap.'
-add-respawn-click: Başlamak için tıkla
-add-respawn-next: PvP yeniden doğuşunu değiştirir.
+- ' {letters}oraya git, bakacağın yöne dön'
+- ' {letters}ve {highlight}Shift + tık{letters}.'
+respawn-click: Buraya ayarlamak için tıkla
+board-name: Sıralama tablosu
+board-text:
+- ' {letters}Öldürme sıralamasının hologramı.'
+- ' {letters}Durduğu bloğa tıkla.'
+board-click: Yerleştirmek için tıkla
+detail-title: Bölge %zone%
+setting-kind: PvP ayarı
+header-text:
+- ' {letters}Girince kit takılır;'
+- ' {letters}çıkınca çıkarılır.'
+outline-name: Çerçeve
+outline-text:
+- ' {letters}Alanın kenarlarını gösterir,'
+- ' {letters}nerede bittiğini görürsün.'
+outline-click: Göstermek için tıkla
+delete-text:
+- ' {letters}Bu bölgeyi kaldırır. İçerideki'
+- ' {letters}oyuncular çıkana kadar'
+- ' {letters}kitlerini korur.'
 
 # Kurulum sihirbazlarının ekranda adlandırdığı şeyler (düz metin, renksiz).
 wizard-zone: PvP bölgesi

@@ -45,23 +45,44 @@ list-kind: PvP-зона
 subtitle-zone: PvP-зона
 label-place: Место
 label-size: Размер
-clicks-zone:
-- '{primary}{icon:click} ЛКМ {letters_black}· {letters}показать контур'
-- '{error}{icon:right_click} Shift+ПКМ {letters_black}· {letters}убрать'
-- '{letters_black}Удаление нужно подтвердить.'
-add-zone-title: Зона
+label-state: Состояние
+state-set: '{success}{icon:on} Задана'
+state-unset: '{warning}{icon:warning} Не задана'
+add-zone-title: Новая зона
 add-zone-text:
-- ' {letters}Выделите область; набор'
-- ' {letters}надевается при входе в неё.'
-add-zone-click: Нажмите, чтобы начать
-add-zone-next: При выходе набор снимается.
-add-respawn-title: Возрождение
-add-respawn-text:
-- ' {letters}Где возрождается убитый игрок:'
-- ' {letters}встаньте там, повернитесь'
-- ' {letters}куда нужно и {highlight}Shift+клик{letters}.'
-add-respawn-click: Нажмите, чтобы начать
-add-respawn-next: Заменяет точку возрождения PvP.
+- ' {letters}Создаёт PvP-зону: выделите область,'
+- ' {letters}и внутри неё выдаётся набор.'
+add-zone-click: Нажмите, чтобы выделить область
+zones-name: Зоны
+zones-text:
+- ' {letters}Области, где выдаётся набор,'
+- ' {letters}когда игроки входят.'
+zones-count: Зоны
+respawn-name: Точка возрождения
+respawn-text:
+- ' {letters}Где возрождается убитый игрок: идите'
+- ' {letters}туда, повернитесь как нужно'
+- ' {letters}и {highlight}Shift+клик{letters}.'
+respawn-click: Нажмите, чтобы задать здесь
+board-name: Таблица лидеров
+board-text:
+- ' {letters}Голограмма топа убийств.'
+- ' {letters}Кликните по блоку под ней.'
+board-click: Нажмите, чтобы разместить
+detail-title: Зона %zone%
+setting-kind: Настройка PvP
+header-text:
+- ' {letters}Вход выдаёт набор;'
+- ' {letters}выход забирает его.'
+outline-name: Контур
+outline-text:
+- ' {letters}Показывает границы области,'
+- ' {letters}чтобы видеть, где она кончается.'
+outline-click: Нажмите, чтобы показать
+delete-text:
+- ' {letters}Удаляет эту зону. Игроки внутри'
+- ' {letters}сохраняют набор, пока'
+- ' {letters}не выйдут.'
 
 # Что мастера настройки называют на экране (простой текст, без цветов).
 wizard-zone: Зона PvP

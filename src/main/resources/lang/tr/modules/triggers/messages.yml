@@ -4,6 +4,7 @@ changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Tetikley
 same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}O blokta zaten bir tetikleyici var.'
 prompt-action: '{letters}Bir eylem satırı, örneğin {highlight}console: say selam{letters} ya da {highlight}[SERVER] games{letters}.'
 prompt-cooldown: '{letters}Aynı oyuncunun tekrar tetiklemesi için geçen süre.'
+prompt-permission: '{letters}Bir izin düğümü ya da herkes için {highlight}none{letters}.'
 confirm-remove: '{highlight}%trigger%{letters} tetikleyicisi kaldırılsın mı?'
 list-title: 'Tetikleyiciler'
 list-kind: 'Tetikleyici'
@@ -15,25 +16,66 @@ label-cooldown: 'Bekleme'
 label-permission: 'İzin'
 no-actions: '{warning}{icon:warning} Henüz yok'
 everyone: '{info}Herkes'
-clicks:
-- '{primary}{icon:click} Sol tık {letters_black}· {letters}eylem ekle'
-- '{primary}{icon:right_click} Sağ tık {letters_black}· {letters}beklemeyi düzenle'
-- '{primary}{icon:click} Shift + sol tık {letters_black}· {letters}son eylemi sil'
-- '{error}{icon:right_click} Shift + sağ tık {letters_black}· {letters}kaldır'
-- '{letters_black}Kaldırmak onay ister.'
 add-block-title: 'Blok tetikleyici'
 add-block-text:
 - ' {letters}Bir düğmeye, kola, plakaya'
 - ' {letters}ya da bloğa tıkla; kullanınca'
 - ' {letters}eylemlerini çalıştırır.'
-add-block-click: 'Başlamak için tıkla'
-add-block-next: 'Sonra eylemlerini buradan ekle.'
+add-block-click: Oluşturmak için tıkla
 add-area-title: 'Alan tetikleyici'
 add-area-text:
 - ' {letters}Bir alan seç; bir oyuncu'
 - ' {letters}girince eylemlerini'
 - ' {letters}çalıştırır.'
-add-area-click: 'Başlamak için tıkla'
-add-area-next: 'Sonra eylemlerini buradan ekle.'
+add-area-click: Oluşturmak için tıkla
+triggers-name: Tetikleyiciler
+triggers-text:
+- Oyuncular kullandığında eylem
+- çalıştıran blok ve alanlar.
+triggers-count: Tetikleyiciler
+detail-title: '{primary}&lTETİKLEYİCİ {letters_black}» {highlight}%trigger%'
+setting-kind: Tetikleyici ayarı
+header-block-text:
+- Bir oyuncu tıkladığında ya da
+- bastığında eylemlerini çalıştırır.
+header-area-text:
+- Bir oyuncu içine girdiğinde
+- eylemlerini çalıştırır.
+actions-name: Eylemler
+actions-text:
+- Çalıştırdığı satırlar, örneğin
+- '{highlight}console: say selam{letters}.'
+- Her tık bir tane ekler.
+actions-area-text:
+- Girişte çalışan etkileşim satırları.
+- Her tık bir tane ekler.
+actions-click: Eylem eklemek için tıkla
+leave-name: Çıkış eylemleri
+leave-text:
+- Bir oyuncu çıkınca çalışan
+- etkileşim satırları.
+undo-name: Son eylemi kaldır
+undo-leave-name: Son çıkış eylemini kaldır
+undo-text:
+- Listenin en yeni satırını
+- kaldırır.
+undo-last: Son
+undo-click: Kaldırmak için tıkla
+cooldown-text:
+- Aynı oyuncunun onu yeniden
+- tetiklemesinden önceki süre.
+permission-text:
+- Kimin tetikleyebileceği. Boş
+- olursa herkes.
+place-block-text:
+- İzlediği blok.
+- Taşımak için başka bir tane seç.
+place-area-text:
+- İzlediği alan.
+- Taşımak için yeniden seç.
+place-click: Yeniden seçmek için tıkla
+delete-text:
+- Tetikleyiciyi ve
+- eylemlerini kaldırır.
 wizard-block: 'Tetikleyici bloğu'
 wizard-area: 'Tetikleyici alanı'

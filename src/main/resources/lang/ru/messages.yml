@@ -4,22 +4,29 @@ prefix: '{primary}&lЛОББИ {letters_black}•<reset>'
 # Команда или кнопка выключенного модуля. %module% — его название.
 module-off: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {letters}Модуль {highlight}%module%{letters} выключен.'
 modules:
-  # Состояние на карточке модуля
   'on': '{success}{icon:on} Вкл'
   'off': '{error}{icon:off} Выкл'
+
+  # Состояние на карточке модуля
   # Модуль ждёт другой, выключенный модуль. %required% — его название.
   blocked: '{warning}{icon:warning} Нужен %required%'
+
   # Отправляется после переключения модуля на экране «Модули»
   switched-on: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Модуль {highlight}%module%{letters} теперь {success}включён{letters}.'
   switched-off: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Модуль {highlight}%module%{letters} теперь {error}выключен{letters}.'
+
   # Отправляется, если модуль не запустился: %required% выключен или отсутствует
   blocked-by: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {letters}Модулю {highlight}%module%{letters} сначала нужен {warning}%required%{letters}.'
+
   # Модуль не запустился; причину покажет консоль
   failed: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Модуль {highlight}%module%{error} не запустился. Смотрите консоль.'
+
   # Выключение этого модуля выключит и другие. %modules% — их список.
   dependants: '{letters_black}Также выключит: %modules%'
+
   # /lobbyadmin module с состоянием, которое не on и не off
   usage: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {letters}Используйте {highlight}/lobbyadmin module {letters_black}id{highlight} on{letters} или {highlight}off{letters}.'
+
   # /lobbyadmin module с id, которого нет ни у одного модуля. %id% — введённое, %modules% — id.
   unknown: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Нет модуля с именем {highlight}%id%{error}. {letters}Id: {letters_black}%modules%'
 areas:
@@ -29,3 +36,34 @@ areas:
   no-selection: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Сначала выделите два угла.'
   world-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Мир {highlight}%world%{letters} теперь лобби.'
   world-removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Мир {highlight}%world%{letters} больше не лобби.'
+admin:
+  module-title: '{primary}&lЛОББИ {letters_black}» {highlight}%module%'
+  module-kind: Модуль лобби
+  information: Информация
+  status: Статус
+  state: Состояние
+  turn-on: Нажмите, чтобы включить
+  turn-off: Нажмите, чтобы выключить
+  off-text:
+  - Включите модуль, чтобы
+  - настроить его.
+  file-only:
+  - 'Настраивается в своём файле:'
+  - '{highlight}%file%'
+  open: Нажмите, чтобы открыть
+  configure: Нажмите, чтобы настроить
+  change: Нажмите, чтобы изменить
+  settings-name: Настройки
+  settings-kind: Настройки модуля
+  settings-text:
+  - Значения, которые вы меняете
+  - на работающем сервере.
+  back: Нажмите, чтобы вернуться
+  modules-name: Модули
+  delete-name: Удалить
+  delete-kind: Опасная зона
+  delete-click: Нажмите, чтобы удалить
+  confirm-note: Потребуется подтверждение.
+  teleport-name: Телепорт
+  teleport-kind: Проверка
+  teleport-click: Нажмите для телепорта

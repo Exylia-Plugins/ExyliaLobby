@@ -2,55 +2,74 @@
 pad-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Plateforme de lancement {highlight}%pad%{letters} ajoutée.'
 pad-removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Plateforme de lancement {highlight}%pad%{letters} supprimée.'
 pad-changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Plateforme de lancement {highlight}%pad%{letters} mise à jour.'
-same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Il y a déjà une plateforme sur ce bloc.'
+same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Ce bloc appartient déjà à une autre plateforme.'
 
 # Invites de l’éditeur de plateformes.
-prompt-power: '{letters}Vitesse horizontale de cette plateforme (0.1 à 8).'
+prompt-power: '{letters}Vitesse vers l''avant de cette plateforme (0.1 à 8).'
 prompt-vertical: '{letters}Vitesse verticale de cette plateforme (0.1 à 4).'
 confirm-remove: Supprimer la plateforme de lancement {highlight}%pad%{letters} ?
+pads-name: Plateformes de lancement
+pads-text:
+- Des blocs qui projettent celui
+- qui marche dessus.
+pads-count: Plateformes
 
 # Éditeur de plateformes : textes des cartes.
-list-title: Mouvement
+list-title: Plateformes de lancement
 list-kind: Plateforme de lancement
-row-subtitle: Projette celui qui marche dessus
-label-place: Bloc
+row-subtitle: Plateforme de lancement
 label-power: Puissance
 label-vertical: Hauteur
 label-direction: Direction
-direction-look: '{info}Là où tu regardes'
-
-# La direction d’une plateforme fixe. %yaw% est l’angle en degrés.
-direction-fixed: '{info}Fixe à %yaw%°'
-clicks:
-- '{primary}{icon:click} Clic gauche {letters_black}· {letters}modifier la puissance'
-- '{primary}{icon:right_click} Clic droit {letters_black}· {letters}modifier la hauteur'
-- '{primary}{icon:click} Shift + clic gauche {letters_black}· {letters}l’orienter ou le libérer'
-- '{error}{icon:right_click} Shift + clic droit {letters_black}· {letters}supprimer'
-- '{letters_black}La suppression demande confirmation.'
-add-pad-title: Plateforme de lancement
-add-pad-text:
-- ' {letters}Clique le bloc à transformer en'
-- ' {letters}plateforme ; elle lance les joueurs'
-- ' {letters}dans leur direction.'
-add-pad-click: Clique pour commencer
-add-pad-next: Modifie ensuite sa puissance ici.
-add-aimed-title: Plateforme orientée
-add-aimed-text:
-- ' {letters}Place-toi sur le bloc, regarde où'
-- ' {letters}il doit lancer et fais'
-- ' {highlight}Shift + clic{letters}.'
-add-aimed-click: Clique pour commencer
-add-aimed-next: Lance toujours dans ce sens.
-back-name: Mouvement
-
-# Ce que les assistants nomment à l’écran (texte brut, sans couleurs).
-wizard-pad: Plateforme de lancement
-wizard-aimed: Plateforme orientée
-wizard-aim: Direction de la plateforme
 
 # A pad throws from every block it lists (Q on its card edits them).
 label-blocks: Blocs
-click-blocks: '{primary}{icon:click} Q {letters_black}· {letters}ajouter ou retirer des blocs'
+label-glide: Plané
+label-state: État
+direction-look: '{info}Là où ils regardent'
+
+# La direction d’une plateforme fixe. %yaw% est l’angle en degrés.
+direction-fixed: '{info}Fixe à %yaw%°'
+add-pad-title: Plateforme de lancement
+add-pad-text:
+- Clique un bloc pour en faire
+- une plateforme.
+add-pad-click: Clique pour créer
+detail-title: '{primary}&lPLATEFORME {letters_black}» {highlight}%pad%'
+setting-kind: Réglage de la plateforme
+header-text:
+- Projette celui qui marche sur
+- l'un de ses blocs.
+power-text:
+- À quelle distance elle projette
+- le joueur vers l'avant.
+vertical-text:
+- À quelle hauteur elle projette
+- le joueur.
+direction-text:
+- Projette là où le joueur regarde,
+- ou toujours dans le même sens.
+direction-click-look: Clique pour fixer une direction
+direction-click-fixed: Clique pour suivre le regard
+aim-name: Viser
+aim-text:
+- Place-toi sur la plateforme, regarde où
+- elle projette et {highlight}Shift + clic{letters}.
+aim-click: Clique pour viser
+glide-text:
+- Les joueurs planent, comme avec une
+- élytre, jusqu'à l'atterrissage.
+blocks-text:
+- Chaque bloc qui projette avec
+- ces réglages.
+blocks-click: Clique pour ajouter ou retirer
+delete-text:
+- Supprime la plateforme et
+- tous ses blocs.
+
+# Ce que les assistants nomment à l’écran (texte brut, sans couleurs).
+wizard-pad: Plateforme de lancement
+wizard-aim: Direction de la plateforme
 wizard-blocks: Blocs de la plateforme
-block-added: '[sound:BLOCK_NOTE_BLOCK_PLING|0.6|1.6]%prefix% {letters}Bloc ajouté à {highlight}%pad%{letters} ({highlight}%count%{letters}). Clique sur un autre ou annule pour terminer.'
-block-removed: '[sound:BLOCK_NOTE_BLOCK_BASS|0.6|1.0]%prefix% {letters}Bloc retiré de {highlight}%pad%{letters} ({highlight}%count%{letters}). Clique sur un autre ou annule pour terminer.'
+block-added: '[sound:BLOCK_NOTE_BLOCK_PLING|0.6|1.6]%prefix% {success}+ {letters}Bloc ajouté {letters_black}({info}%count%{letters_black})'
+block-removed: '[sound:BLOCK_NOTE_BLOCK_BASS|0.6|1.0]%prefix% {error}- {letters}Bloc retiré {letters_black}({info}%count%{letters_black})'

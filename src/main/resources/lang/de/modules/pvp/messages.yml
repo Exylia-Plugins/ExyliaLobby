@@ -45,23 +45,44 @@ list-kind: PvP-Zone
 subtitle-zone: PvP-Zone
 label-place: Ort
 label-size: Größe
-clicks-zone:
-- '{primary}{icon:click} Linksklick {letters_black}· {letters}Umriss ansehen'
-- '{error}{icon:right_click} Shift + Rechtsklick {letters_black}· {letters}löschen'
-- '{letters_black}Löschen verlangt eine Bestätigung.'
-add-zone-title: Zone
+label-state: Zustand
+state-set: '{success}{icon:on} Gesetzt'
+state-unset: '{warning}{icon:warning} Nicht gesetzt'
+add-zone-title: Neue Zone
 add-zone-text:
-- ' {letters}Wähle eine Zone aus; das Kit wird'
-- ' {letters}beim Betreten angelegt.'
-add-zone-click: Klicke zum Starten
-add-zone-next: Beim Verlassen wird das Kit abgelegt.
-add-respawn-title: Respawn
-add-respawn-text:
-- ' {letters}Wo ein besiegter Spieler respawnt:'
-- ' {letters}geh dorthin, schau in die'
-- ' {letters}gewünschte Richtung und {highlight}Shift + Klick{letters}.'
-add-respawn-click: Klicke zum Starten
-add-respawn-next: Ersetzt den PvP-Respawn.
+- ' {letters}Erstellt eine PvP-Zone: Wähle eine Box,'
+- ' {letters}in der das Kit angelegt wird.'
+add-zone-click: Klicken, um die Box zu wählen
+zones-name: Zonen
+zones-text:
+- ' {letters}Boxen, in denen das Kit angelegt'
+- ' {letters}wird, wenn Spieler hineingehen.'
+zones-count: Zonen
+respawn-name: Respawn-Punkt
+respawn-text:
+- ' {letters}Wo ein getöteter Spieler wieder'
+- ' {letters}erscheint: Geh hin, schau los und'
+- ' {letters}{highlight}sneak-klicke{letters}.'
+respawn-click: Klicken, um ihn hier zu setzen
+board-name: Top-Tafel
+board-text:
+- ' {letters}Das Hologramm der Kill-Top-Liste.'
+- ' {letters}Klicke den Block, auf dem es steht.'
+board-click: Klicken zum Platzieren
+detail-title: Zone %zone%
+setting-kind: PvP-Einstellung
+header-text:
+- ' {letters}Hineingehen legt das Kit an;'
+- ' {letters}Hinausgehen legt es ab.'
+outline-name: Umriss
+outline-text:
+- ' {letters}Zeigt die Kanten der Box, damit'
+- ' {letters}du siehst, wo sie endet.'
+outline-click: Klicken zum Anzeigen
+delete-text:
+- ' {letters}Entfernt diese Zone. Spieler darin'
+- ' {letters}behalten ihr Kit, bis sie'
+- ' {letters}sie verlassen.'
 
 # Was die Assistenten auf dem Bildschirm nennen (Klartext, ohne Farben).
 wizard-zone: PvP-Zone

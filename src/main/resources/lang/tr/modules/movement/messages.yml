@@ -1,49 +1,68 @@
 pad-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}{highlight}%pad%{letters} fırlatma pedi eklendi.'
 pad-removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}{highlight}%pad%{letters} fırlatma pedi kaldırıldı.'
 pad-changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}{highlight}%pad%{letters} fırlatma pedi güncellendi.'
-same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Bu blokta zaten bir ped var.'
-prompt-power: '{letters}Bu pedin yatay hızı (0.1 - 8).'
+same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Bu blok zaten başka bir pede ait.'
+prompt-power: '{letters}Bu pedin ileri hızı (0.1 - 8).'
 prompt-vertical: '{letters}Bu pedin yukarı hızı (0.1 - 4).'
 confirm-remove: '{highlight}%pad%{letters} fırlatma pedi kaldırılsın mı?'
-list-title: Hareket
+pads-name: Fırlatma pedleri
+pads-text:
+- Üstüne basanı fırlatan
+- bloklar.
+pads-count: Pedler
+list-title: Fırlatma pedleri
 list-kind: Fırlatma pedi
-row-subtitle: Üstüne basanı fırlatır
-label-place: Blok
+row-subtitle: Fırlatma pedi
 label-power: Güç
-label-vertical: Yükseliş
+label-vertical: Yükseklik
 label-direction: Yön
-direction-look: '{info}Baktığın yön'
-direction-fixed: '{info}%yaw%° sabit'
-clicks:
-- '{primary}{icon:click} Sol tık {letters_black}· {letters}gücü düzenle'
-- '{primary}{icon:right_click} Sağ tık {letters_black}· {letters}yükselişi düzenle'
-- '{primary}{icon:click} Shift + sol tık {letters_black}· {letters}yönlendir veya serbest bırak'
-- '{error}{icon:right_click} Shift + sağ tık {letters_black}· {letters}kaldır'
-- '{letters_black}Kaldırırken onay istenir.'
-add-pad-title: Fırlatma pedi
-add-pad-text:
-- ' {letters}Ped olacak bloğa tıkla;'
-- ' {letters}oyuncuları baktıkları'
-- ' {letters}yöne fırlatır.'
-add-pad-click: Başlamak için tıkla
-add-pad-next: Gücünü sonra buradan düzenle.
-add-aimed-title: Yönlü ped
-add-aimed-text:
-- ' {letters}Bloğun üstünde dur, fırlatacağı'
-- ' {letters}yöne dön ve'
-- ' {highlight}Shift + tık{letters} yap.'
-add-aimed-click: Başlamak için tıkla
-add-aimed-next: Hep o yöne fırlatır.
-back-name: Hareket
-
-# Kurulum sihirbazlarının ekranda adlandırdığı şeyler (düz metin, renksiz).
-wizard-pad: Fırlatma pedi
-wizard-aimed: Yönlü ped
-wizard-aim: Ped yönü
 
 # A pad throws from every block it lists (Q on its card edits them).
 label-blocks: Bloklar
-click-blocks: '{primary}{icon:click} Q {letters_black}· {letters}blok ekle veya kaldır'
+label-glide: Süzülme
+label-state: Durum
+direction-look: '{info}Baktıkları yön'
+direction-fixed: '{info}%yaw%° sabit'
+add-pad-title: Fırlatma pedi
+add-pad-text:
+- Bir bloğa tıkla, yeni
+- bir ped olsun.
+add-pad-click: Oluşturmak için tıkla
+detail-title: '{primary}&lPED {letters_black}» {highlight}%pad%'
+setting-kind: Ped ayarı
+header-text:
+- Bloklarından birine basanı
+- fırlatır.
+power-text:
+- Oyuncuyu ileri ne kadar
+- uzağa fırlatır.
+vertical-text:
+- Oyuncuyu ne kadar
+- yükseğe fırlatır.
+direction-text:
+- Oyuncunun baktığı yöne ya da
+- hep aynı yöne fırlatır.
+direction-click-look: Yön sabitlemek için tıkla
+direction-click-fixed: Bakışı izlemek için tıkla
+aim-name: Hedef
+aim-text:
+- Pedin üstünde dur, fırlatacağı yöne
+- bak ve {highlight}Shift + tık{letters}.
+aim-click: Hedeflemek için tıkla
+glide-text:
+- Oyuncular elytra gibi yere
+- inene kadar süzülür.
+blocks-text:
+- Bu ayarlarla fırlatan
+- her blok.
+blocks-click: Eklemek veya çıkarmak için tıkla
+delete-text:
+- Pedi ve tüm
+- bloklarını kaldırır.
+
+# Kurulum sihirbazlarının ekranda adlandırdığı şeyler (düz metin, renksiz).
+wizard-pad: Fırlatma pedi
+wizard-aim: Ped yönü
 wizard-blocks: Platform blokları
-block-added: '[sound:BLOCK_NOTE_BLOCK_PLING|0.6|1.6]%prefix% {letters}Blok eklendi: {highlight}%pad%{letters} ({highlight}%count%{letters}). Başka birine tıkla ya da bitirmek için iptal et.'
-block-removed: '[sound:BLOCK_NOTE_BLOCK_BASS|0.6|1.0]%prefix% {letters}Blok kaldırıldı: {highlight}%pad%{letters} ({highlight}%count%{letters}). Başka birine tıkla ya da bitirmek için iptal et.'
+block-added: '[sound:BLOCK_NOTE_BLOCK_PLING|0.6|1.6]%prefix% {success}+ {letters}Blok eklendi {letters_black}({info}%count%{letters_black})'
+block-removed: '[sound:BLOCK_NOTE_BLOCK_BASS|0.6|1.0]%prefix% {error}- {letters}Blok çıkarıldı {letters_black}({info}%count%{letters_black})'

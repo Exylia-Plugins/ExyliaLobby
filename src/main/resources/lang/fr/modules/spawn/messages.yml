@@ -14,6 +14,32 @@ spawn-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Spawn 
 # Affiché sur l’écran Spawn : un spawn est défini ici, ou non
 state-set: '{success}{icon:on} Défini'
 state-unset: '{warning}{icon:warning} Non défini'
+spawn-kind: Point d'apparition
+set-name: Définir le spawn
+set-text:
+- Va au spawn de ce
+- '{highlight}monde{letters}, regarde dans le sens voulu pour'
+- les joueurs et {highlight}Shift + clic{letters}.
+set-click: Clique pour le définir ici
+areas-name: Zones du lobby
+areas-text:
+- Les mondes et zones où les
+- règles du lobby s'appliquent.
+areas-count: Zones
+label-world: Monde
+area-detail-title: Zone %area%
+world-text:
+- Un monde entier où les règles
+- du lobby s'appliquent.
+box-text:
+- Une zone où les règles du lobby
+- s'appliquent, entre ses coins.
+delete-world-text:
+- Ne traite plus ce monde comme un
+- lobby. Les joueurs dedans sont libérés.
+delete-box-text:
+- Retire cette zone des
+- zones du lobby.
 
 # Éditeur des zones du lobby : types et états affichés sur chaque carte
 kind-world: Monde du lobby

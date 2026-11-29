@@ -4,6 +4,7 @@ changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Activado
 same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Ya hay un activador en ese bloque.'
 prompt-action: '{letters}Una línea de acción, como {highlight}console: say hola{letters} o {highlight}[SERVER] games{letters}.'
 prompt-cooldown: '{letters}Tiempo antes de que el mismo jugador lo vuelva a activar.'
+prompt-permission: '{letters}Un permiso, o {highlight}none{letters} para todos.'
 confirm-remove: '¿Eliminar el activador {highlight}%trigger%{letters}?'
 list-title: 'Activadores'
 list-kind: 'Activador'
@@ -15,25 +16,66 @@ label-cooldown: 'Espera'
 label-permission: 'Permiso'
 no-actions: '{warning}{icon:warning} Ninguna aún'
 everyone: '{info}Todos'
-clicks:
-- '{primary}{icon:click} Clic izquierdo {letters_black}· {letters}añadir una acción'
-- '{primary}{icon:right_click} Clic derecho {letters_black}· {letters}editar espera'
-- '{primary}{icon:click} Shift + clic izquierdo {letters_black}· {letters}quitar la última acción'
-- '{error}{icon:right_click} Shift + clic derecho {letters_black}· {letters}eliminar'
-- '{letters_black}Eliminar pide confirmación.'
 add-block-title: 'Activador de bloque'
 add-block-text:
 - ' {letters}Haz clic en un botón, palanca,'
 - ' {letters}placa o cualquier bloque; ejecuta'
 - ' {letters}sus acciones al usarlo.'
-add-block-click: 'Clic para empezar'
-add-block-next: 'Después añade sus acciones aquí.'
+add-block-click: Clic para crear
 add-area-title: 'Activador de área'
 add-area-text:
 - ' {letters}Selecciona un área; ejecuta'
 - ' {letters}sus acciones cuando un'
 - ' {letters}jugador entra.'
-add-area-click: 'Clic para empezar'
-add-area-next: 'Después añade sus acciones aquí.'
+add-area-click: Clic para crear
+triggers-name: Activadores
+triggers-text:
+- Bloques y áreas que ejecutan
+- acciones cuando se usan.
+triggers-count: Activadores
+detail-title: '{primary}&lACTIVADOR {letters_black}» {highlight}%trigger%'
+setting-kind: Ajuste del activador
+header-block-text:
+- Ejecuta sus acciones cuando un
+- jugador lo pulsa o lo pisa.
+header-area-text:
+- Ejecuta sus acciones cuando un
+- jugador entra en él.
+actions-name: Acciones
+actions-text:
+- Las líneas que ejecuta, como
+- '{highlight}console: say hola{letters}.'
+- Cada clic añade una.
+actions-area-text:
+- Líneas de interacción que ejecuta
+- al entrar. Cada clic añade una.
+actions-click: Clic para añadir una acción
+leave-name: Acciones al salir
+leave-text:
+- Líneas de interacción que ejecuta
+- cuando un jugador sale.
+undo-name: Quitar la última acción
+undo-leave-name: Quitar la última acción al salir
+undo-text:
+- Quita la línea más reciente
+- de la lista.
+undo-last: Última
+undo-click: Clic para quitarla
+cooldown-text:
+- Tiempo antes de que el mismo
+- jugador lo active de nuevo.
+permission-text:
+- Quién puede activarlo. Vacío
+- significa todos.
+place-block-text:
+- El bloque que vigila.
+- Marca otro para moverlo.
+place-area-text:
+- El área que vigila.
+- Márcala de nuevo para moverla.
+place-click: Clic para marcar de nuevo
+delete-text:
+- Elimina el activador y
+- sus acciones.
 wizard-block: 'Bloque del activador'
 wizard-area: 'Área del activador'

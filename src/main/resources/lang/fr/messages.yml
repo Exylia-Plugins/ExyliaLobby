@@ -4,22 +4,29 @@ prefix: '{primary}&lLOBBY {letters_black}•<reset>'
 # Une commande ou un bouton d’un module désactivé. %module% est son nom.
 module-off: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {letters}Le module {highlight}%module%{letters} est désactivé.'
 modules:
-  # L’état affiché sur la carte d’un module
   'on': '{success}{icon:on} Activé'
   'off': '{error}{icon:off} Désactivé'
+
+  # L’état affiché sur la carte d’un module
   # Le module attend qu’un autre, désactivé, soit actif. %required% le nomme.
   blocked: '{warning}{icon:warning} Requiert %required%'
+
   # Envoyé après avoir basculé un module depuis l’écran Modules
   switched-on: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Le module {highlight}%module%{letters} est maintenant {success}activé{letters}.'
   switched-off: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Le module {highlight}%module%{letters} est maintenant {error}désactivé{letters}.'
+
   # Envoyé quand un module ne peut pas démarrer car %required% est désactivé ou absent
   blocked-by: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {letters}Le module {highlight}%module%{letters} requiert d’abord {warning}%required%{letters}.'
+
   # Le module n’a pas pu démarrer ; la console explique pourquoi
   failed: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Le module {highlight}%module%{error} n’a pas pu démarrer. Regarde la console.'
+
   # Désactiver celui-ci désactive aussi ceux-ci. %modules% les liste.
   dependants: '{letters_black}Désactive aussi : %modules%'
+
   # /lobbyadmin module avec un état qui n’est ni on ni off
   usage: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {letters}Utilise {highlight}/lobbyadmin module {letters_black}id{highlight} on{letters} ou {highlight}off{letters}.'
+
   # /lobbyadmin module avec un id qu’aucun module n’a. %id% est ce qui a été saisi, %modules% les ids.
   unknown: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Aucun module ne s’appelle {highlight}%id%{error}. {letters}Ids : {letters_black}%modules%'
 areas:
@@ -29,3 +36,34 @@ areas:
   no-selection: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Sélectionne d’abord deux coins.'
   world-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Le monde {highlight}%world%{letters} est maintenant un lobby.'
   world-removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Le monde {highlight}%world%{letters} n’est plus un lobby.'
+admin:
+  module-title: '{primary}&lLOBBY {letters_black}» {highlight}%module%'
+  module-kind: Module du lobby
+  information: Information
+  status: Statut
+  state: État
+  turn-on: Clique pour activer
+  turn-off: Clique pour désactiver
+  off-text:
+  - Active le module pour
+  - le configurer.
+  file-only:
+  - 'Se configure dans son fichier :'
+  - '{highlight}%file%'
+  open: Clique pour ouvrir
+  configure: Clique pour configurer
+  change: Clique pour modifier
+  settings-name: Paramètres
+  settings-kind: Paramètres du module
+  settings-text:
+  - Les valeurs que tu ajustes
+  - serveur allumé.
+  back: Clique pour revenir
+  modules-name: Modules
+  delete-name: Supprimer
+  delete-kind: Zone de danger
+  delete-click: Clique pour supprimer
+  confirm-note: Une confirmation te sera demandée.
+  teleport-name: Téléportation
+  teleport-kind: Test
+  teleport-click: Clique pour te téléporter

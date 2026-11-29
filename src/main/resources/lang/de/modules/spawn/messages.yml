@@ -14,6 +14,32 @@ spawn-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Spawn 
 # Wird im Spawn-Menü angezeigt: Hier gibt es einen Spawn oder nicht
 state-set: '{success}{icon:on} Gesetzt'
 state-unset: '{warning}{icon:warning} Nicht gesetzt'
+spawn-kind: Spawnpunkt
+set-name: Spawn setzen
+set-text:
+- Geh zum Spawn dieser
+- '{highlight}Welt{letters}, schau in die Richtung, in die'
+- Spieler schauen sollen, und {highlight}sneak-klicke{letters}.
+set-click: Klicken, um ihn hier zu setzen
+areas-name: Lobby-Bereiche
+areas-text:
+- Die Welten und Boxen, in denen
+- die Lobby-Regeln gelten.
+areas-count: Bereiche
+label-world: Welt
+area-detail-title: Bereich %area%
+world-text:
+- Eine ganze Welt, in der die
+- Lobby-Regeln gelten.
+box-text:
+- Eine Box, in der die Lobby-Regeln
+- gelten, innerhalb ihrer Ecken.
+delete-world-text:
+- Behandelt diese Welt nicht mehr als
+- Lobby. Spieler darin werden freigelassen.
+delete-box-text:
+- Entfernt diese Box aus den
+- Lobby-Bereichen.
 
 # Lobby-Bereichseditor: Typen und Status jeder Karte
 kind-world: Lobby-Welt

@@ -45,23 +45,44 @@ list-kind: Zone PvP
 subtitle-zone: Zone PvP
 label-place: Position
 label-size: Taille
-clicks-zone:
-- '{primary}{icon:click} Clic gauche {letters_black}· {letters}voir son contour'
-- '{error}{icon:right_click} Shift + clic droit {letters_black}· {letters}supprimer'
-- '{letters_black}La suppression demande confirmation.'
-add-zone-title: Zone
+label-state: État
+state-set: '{success}{icon:on} Défini'
+state-unset: '{warning}{icon:warning} Non défini'
+add-zone-title: Nouvelle zone
 add-zone-text:
-- ' {letters}Sélectionne une zone ; le kit'
-- ' {letters}s’équipe quand on y entre.'
-add-zone-click: Clique pour commencer
-add-zone-next: En sortir retire le kit.
-add-respawn-title: Réapparition
-add-respawn-text:
-- ' {letters}Où revient un joueur tué :'
-- ' {letters}va là-bas, tourne-toi du bon'
-- ' {letters}côté et fais {highlight}Shift + clic{letters}.'
-add-respawn-click: Clique pour commencer
-add-respawn-next: Remplace la réapparition PvP.
+- ' {letters}Crée une zone PvP : sélectionne une zone'
+- ' {letters}où le kit est équipé à l''entrée.'
+add-zone-click: Clique pour sélectionner la zone
+zones-name: Zones
+zones-text:
+- ' {letters}Zones où le kit est équipé'
+- ' {letters}quand les joueurs y entrent.'
+zones-count: Zones
+respawn-name: Point de réapparition
+respawn-text:
+- ' {letters}Où revient un joueur tué : va là-bas,'
+- ' {letters}regarde dans le bon sens'
+- ' {letters}et {highlight}Shift + clic{letters}.'
+respawn-click: Clique pour le définir ici
+board-name: Classement
+board-text:
+- ' {letters}L''hologramme du top des kills.'
+- ' {letters}Clique le bloc où il se trouve.'
+board-click: Clique pour le placer
+detail-title: Zone %zone%
+setting-kind: Réglage PvP
+header-text:
+- ' {letters}Entrer équipe le kit ;'
+- ' {letters}sortir le retire.'
+outline-name: Contour
+outline-text:
+- ' {letters}Affiche les bords de la zone pour'
+- ' {letters}voir où elle s''arrête.'
+outline-click: Clique pour afficher
+delete-text:
+- ' {letters}Supprime cette zone. Les joueurs'
+- ' {letters}dedans gardent leur kit jusqu''à'
+- ' {letters}leur sortie.'
 
 # Ce que les assistants nomment à l’écran (texte brut, sans couleurs).
 wizard-zone: Zone PvP

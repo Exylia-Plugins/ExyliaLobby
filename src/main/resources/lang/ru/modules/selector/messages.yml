@@ -25,17 +25,36 @@ label-server: Сервер
 label-place: Место
 label-size: Размер
 server-missing: '{error}Нет в каталоге'
-clicks-portal:
-- '{primary}{icon:click} ЛКМ {letters_black}· {letters}сменить сервер'
-- '{primary}{icon:right_click} ПКМ {letters_black}· {letters}показать контур'
-- '{error}{icon:right_click} Shift+ПКМ {letters_black}· {letters}убрать'
-- '{letters_black}Удаление нужно подтвердить.'
 add-portal-title: Портал
 add-portal-text:
-- ' {letters}Выделите область; вход в неё'
-- ' {letters}отправляет игроков на сервер.'
-add-portal-click: Нажмите, чтобы начать
-add-portal-next: Сервер выберете после.
+- ' {letters}Выделите область в мире;'
+- ' {letters}затем вы выберете её сервер.'
+add-portal-click: Нажмите, чтобы создать
+portals-name: Порталы
+portals-text:
+- Области, отправляющие игроков
+- на другой сервер.
+portals-count: Порталы
+detail-title: '{primary}&lПОРТАЛ {letters_black}» {highlight}%portal%'
+setting-kind: Настройка портала
+header-text:
+- Отправляет вошедшего в его
+- область на сервер.
+server-text:
+- Сервер из каталога,
+- на который он отправляет.
+area-text:
+- Область, в которую входят игроки.
+- Выделите её заново, чтобы сдвинуть.
+area-click: Нажмите, чтобы выделить заново
+outline-name: Контур
+outline-text:
+- Рисует область частицами,
+- чтобы видеть её границы.
+outline-click: Нажмите, чтобы показать
+delete-text:
+- Удаляет портал и
+- его область.
 prompt-server: '{letters}На какой сервер он отправляет игроков?'
 no-servers: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Сначала добавьте сервер в каталог (modules/selector/config.yml).'
 added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} добавлено.'
