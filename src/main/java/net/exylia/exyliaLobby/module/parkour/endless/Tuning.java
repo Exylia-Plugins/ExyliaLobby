@@ -3,6 +3,7 @@ package net.exylia.exyliaLobby.module.parkour.endless;
 import java.util.EnumMap;
 import java.util.Map;
 import java.util.NavigableMap;
+import java.util.Set;
 import java.util.TreeMap;
 
 /**
@@ -16,10 +17,18 @@ import java.util.TreeMap;
  * @param bonusFrom   the score bonus segments start at
  * @param bonusPoints what each jump of a bonus segment is worth
  * @param turnChance  the chance a segment turns although there is room ahead
+ * @param climb       0 keeps the path around the middle of the box; up to 1 makes it lean upwards that much
+ * @param crumble     every plain jump block falls away a moment after it is landed on
+ * @param featured    segments drawn whatever the score and the curve say (the daily twist)
  */
 public record Tuning(Map<SegmentType, Integer> weights, Map<SegmentType, Integer> unlocks,
                      NavigableMap<Integer, Integer> curve, int restEvery, double bonusChance, int bonusFrom,
-                     int bonusPoints, double turnChance) {
+                     int bonusPoints, double turnChance, double climb, boolean crumble, Set<SegmentType> featured) {
+
+    public Tuning(Map<SegmentType, Integer> weights, Map<SegmentType, Integer> unlocks, NavigableMap<Integer, Integer> curve,
+                  int restEvery, double bonusChance, int bonusFrom, int bonusPoints, double turnChance) {
+        this(weights, unlocks, curve, restEvery, bonusChance, bonusFrom, bonusPoints, turnChance, 0, false, Set.of());
+    }
 
     /** Jumps kept in the generator's memory: everything a player can still see must be in here. */
     static final int MEMORY = 32;

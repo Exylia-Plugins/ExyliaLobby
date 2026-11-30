@@ -72,9 +72,14 @@ public final class PathGenerator {
      */
     public List<Jump> next(int score) {
         if (tuning.restEvery() > 0 && sinceRest >= tuning.restEvery()) {
-            List<Jump> rest = place(List.of(new Move(0, 2 + random.nextInt(2), 0, 0, Role.REST, Jump.Shape.REST, 3, false)),
-                    false, 0);
-            if (rest != null) return rest;
+            int forward = 2 + random.nextInt(2);
+            for (int attempt = 0; attempt < 4; attempt++) {
+                for (int up : new int[]{0, -1}) {
+                    List<Jump> rest = place(List.of(new Move(0, forward, 0, up, Role.REST, Jump.Shape.REST, 3, false)),
+                            false, attempt);
+                    if (rest != null) return rest;
+                }
+            }
         }
         boolean bonus = score >= tuning.bonusFrom() && random.nextDouble() < tuning.bonusChance();
         int max = tuning.maxDifficulty(score);
@@ -82,7 +87,8 @@ public final class PathGenerator {
             SegmentType type = pick(score, max, bonus && attempt < ATTEMPTS / 2);
             boolean isBonus = bonus && attempt < ATTEMPTS / 2 && type.difficulty() > max;
             int level = Math.min(5, isBonus ? max + 1 : max);
-            List<Move> moves = type.build(new SegmentType.Draw(random, level, heightBias()));
+            double lean = tuning.climb() > 0 ? Math.min(1.0, tuning.climb()) : heightBias();
+            List<Move> moves = type.build(new SegmentType.Draw(random, level, lean));
             List<Jump> placed = place(moves, isBonus, attempt);
             if (placed != null) return placed;
         }
@@ -120,7 +126,7 @@ public final class PathGenerator {
             int weight = tuning.weight(type);
             if (weight == 0) continue;
             boolean fits = bonus ? type.difficulty() == Math.min(5, max + 1) && max < 5
-                    : type.difficulty() <= max && score >= tuning.unlock(type);
+                    : type.difficulty() <= max && score >= tuning.unlock(type) || tuning.featured().contains(type);
             if (!fits) continue;
             pool.add(type);
             total += weight;
@@ -207,6 +213,7 @@ public final class PathGenerator {
         }
         boolean ceiling = previous.ceilingOverExit();
         Role surface = bonus && move.surface() == Role.FLOOR ? Role.BONUS : move.surface();
+        if (tuning.crumble() && (surface == Role.FLOOR || surface == Role.BONUS)) surface = Role.CRUMBLE;
         List<Jump.Piece> pieces = new ArrayList<>();
         List<Cell> standable = new ArrayList<>();
         Set<Cell> needed = new LinkedHashSet<>();

@@ -15,6 +15,8 @@ public record Board(String name, Period period) {
     public static final String ENDLESS = "endless";
     public static final String SPRINT = "sprint";
     public static final String DAILY = "daily";
+    public static final String CLIMB = "climb";
+    public static final String HARDCORE = "hardcore";
 
     /** How long a board lasts. */
     public enum Period {
@@ -44,7 +46,8 @@ public record Board(String name, Period period) {
     }
 
     public static boolean isMode(String name) {
-        return ENDLESS.equals(name) || SPRINT.equals(name) || DAILY.equals(name);
+        return ENDLESS.equals(name) || SPRINT.equals(name) || DAILY.equals(name) || CLIMB.equals(name)
+                || HARDCORE.equals(name);
     }
 
     public boolean isMode() {

@@ -71,6 +71,8 @@ final class EndlessRun extends Run {
     int score;
     /** Crumbling jumps landed on, by index, and the tick each one vanishes at. */
     private final Map<Integer, Long> crumbling = new HashMap<>();
+    /** Time the sprint's rest platforms gave back, in milliseconds. */
+    private long gained;
 
     EndlessRun(ParkourRuns runs, Player player, EndlessMode mode, World world, Location origin, Location start,
                PathGenerator generator, List<ParkourThemes.Theme> themes, int themeOffset, long best) {
@@ -95,11 +97,13 @@ final class EndlessRun extends Run {
     }
 
     private long sprintMillis() {
-        return runs.settings().modes().sprintSeconds() * 1000L;
+        return runs.settings().modes().sprintSeconds() * 1000L + gained;
     }
 
     Values values() {
-        return Values.of("mode", mode.name(runs.messages())).put("mode_id", mode.id()).put("score", score)
+        ParkourMessages text = runs.messages();
+        return EndlessMode.details(text, runs.settings().modes(), runs.dailyTwist())
+                .put("mode", mode.name(text)).put("mode_id", mode.id()).put("score", score)
                 .put("time", Times.format(millis())).put("left", Times.format(Math.max(0, sprintMillis() - millis())));
     }
 
@@ -111,6 +115,8 @@ final class EndlessRun extends Run {
         fill(window.last());
         draw(path);
         runs.sound(player, runs.settings().sounds().start());
+        ParkourMessages.ModeTexts text = runs.messages().modes();
+        runs.title(player, text.startTitle(), mode.tagline(text), values());
     }
 
     @Override
@@ -124,7 +130,7 @@ final class EndlessRun extends Run {
         if (ticks % 2 != 0) return;
         ParkourMessages text = runs.messages();
         runs.bar(this, mode == EndlessMode.SPRINT ? text.sprintBossBar() : text.endlessBossBar(), values(),
-                mode == EndlessMode.SPRINT ? 1f - (float) millis() / sprintMillis() : 1f);
+                mode == EndlessMode.SPRINT ? Math.max(0f, Math.min(1f, 1f - (float) millis() / sprintMillis())) : 1f);
     }
 
     @Override
@@ -173,8 +179,11 @@ final class EndlessRun extends Run {
     private void land(Jump jump) {
         int before = score;
         int themeBefore = theme(current);
+        int gates = 0;
         for (Jump passed : path) {
-            if (passed.index() > current && passed.index() <= jump.index()) score += passed.points();
+            if (passed.index() <= current || passed.index() > jump.index()) continue;
+            score += passed.points();
+            if (passed.shape() == Jump.Shape.REST) gates++;
         }
         current = jump.index();
         advance();
@@ -191,12 +200,21 @@ final class EndlessRun extends Run {
                 if (rewards != null) runs.milestone(this, at, rewards);
             }
         }
+        int bonus = runs.settings().modes().sprintBonusSeconds();
+        boolean gate = mode == EndlessMode.SPRINT && gates > 0 && bonus > 0;
+        if (gate) {
+            gained += gates * bonus * 1000L;
+            if (!milestone) {
+                runs.title(player, text.modes().sprintGate(), "", values().put("bonus", gates * bonus));
+                runs.sound(player, "BLOCK_NOTE_BLOCK_PLING|0.7|1.4");
+            }
+        }
         if (milestone) {
             runs.sound(player, runs.settings().sounds().milestone());
         } else if (score > before) {
             runs.sound(player, runs.settings().sounds().point());
         }
-        if (!milestone && theme(current) != themeBefore) {
+        if (!milestone && !gate && theme(current) != themeBefore) {
             runs.title(player, text.themeTitle(), "", values().put("theme", themes.get(theme(current)).name()));
         }
     }

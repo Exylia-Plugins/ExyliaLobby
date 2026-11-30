@@ -197,9 +197,9 @@ screens:
 
   # Что такое трасса или режим, в одной-двух строках. <nl> делит строки. %seconds% — длина спринта.
   about-course: ' {letters}Стартуйте, пройдите все чекпоинты<nl> {letters}и {highlight}финишируйте {letters}как можно быстрее.'
-  about-endless: ' {letters}Прыгайте как можно дальше.<nl> {letters}Счёт — это {highlight}прыжки{letters}.'
-  about-sprint: ' {letters}Сделайте как можно больше<nl> {letters}прыжков за {highlight}%seconds% с{letters}.'
-  about-daily: ' {letters}Сегодня у всех один и тот же путь.<nl> {letters}Один топ, {highlight}сброс каждый день{letters}.'
+  about-endless: ' {letters}Начинается легко и становится {highlight}сложнее<nl> {letters}с каждым прыжком вперёд.'
+  about-sprint: ' {letters}Быстрый ровный путь. {highlight}%seconds%с{letters},<nl> {letters}каждый отдых даёт {success}+%bonus%с{letters}.'
+  about-daily: ' {letters}Сегодня: {highlight}%twist%{letters}. Один и тот же<nl> {letters}путь для всех, один топ.'
 
   # Строки статов: %value% — значение.
   stat-difficulty: '  {letters_black}· {warning}{icon:star} {letters}Сложность{letters_black}: {warning}%value%'
@@ -342,3 +342,33 @@ staff:
   - Блоки, из которых эта тема
   - строит свой путь.
   theme-blocks-click: Нажмите, чтобы открыть
+
+modes:
+  climb-name: 'Подъём'
+  hardcore-name: 'Хардкор'
+  subtitle-climb: '{letters_black}Режим подъёма'
+  subtitle-hardcore: '{letters_black}Режим хардкор'
+  about-climb: ' {letters}Путь ведёт только {highlight}вверх{letters}:<nl> {letters}ступени, лестницы и столбы.'
+  about-hardcore: ' {letters}Каждый блок {highlight}рушится<nl> {letters}под ногами. Сложно с начала,<nl> {letters}без отдыха.'
+  start-title: '{primary}&l%mode%'
+  tagline-endless: '{letters}Чем дальше, тем сложнее'
+  tagline-sprint: '{highlight}%seconds%с {letters_black}· {letters}отдых даёт {success}+%bonus%с'
+  tagline-daily: '{letters}Сегодня: {highlight}%twist% {letters_black}· %level%'
+  tagline-climb: '{letters}Только вверх, как можно выше'
+  tagline-hardcore: '{error}Каждый блок крошится'
+  sprint-gate: '{success}&l+%bonus%с'
+  level-rising: '{info}От лёгкого до экстремального'
+  level-easy: '{success}Лёгкий'
+  level-normal: '{info}Обычный'
+  level-hard: '{warning}Сложный'
+  level-extreme: '{error}Экстремальный'
+  twists:
+    ice: 'Лёд'
+    slime: 'Прыжки от слизи'
+    posts: 'Столбики'
+    climb: 'Лестницы'
+    crumble: 'Крошащиеся блоки'
+    neo: 'Нео-прыжки'
+    head-hitter: 'Удары головой'
+    pillars: 'Колонны'
+    momentum: 'Длинные прыжки'

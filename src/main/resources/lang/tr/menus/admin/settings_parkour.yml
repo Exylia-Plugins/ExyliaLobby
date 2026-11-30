@@ -39,15 +39,15 @@ items:
       - 'exylialobby:module_toggle parkour'
 
   modes-endless:
-    slot: 11
+    slot: 10
     material: GOLD_BLOCK
     name: "{letters}Parkur {letters_black}▸ <gradient:{primary}:{secondary_light}>Sonsuz mod</gradient>"
     lore:
       - "{letters_black}Parkur ayarı"
       - ""
       - "{primary}✎ Bilgi"
-      - " {letters}Skor, düşmeden önce yaptığın"
-      - " {letters}zıplama sayısıdır."
+      - " {letters}Kolay başlar, ne kadar uzağa"
+      - " {letters}zıplarsan o kadar zorlaşır."
       - ""
       - "{primary}✦ Durum"
       - "  {letters_black}· {info}{icon:redstone} {letters}Açık{letters_black}: %parkour_modes_endless%"
@@ -58,15 +58,15 @@ items:
       - "exylialobby:setting parkour modes.endless"
 
   modes-sprint:
-    slot: 12
+    slot: 11
     material: CLOCK
     name: "{letters}Parkur {letters_black}▸ <gradient:{primary}:{secondary_light}>Sprint modu</gradient>"
     lore:
       - "{letters_black}Parkur ayarı"
       - ""
       - "{primary}✎ Bilgi"
-      - " {letters}Süre dolmadan önce yapabildiğin"
-      - " {letters}kadar zıpla."
+      - " {letters}Saate karşı hızlı, düz bir yol;"
+      - " {letters}molalar zaman geri verir."
       - ""
       - "{primary}✦ Durum"
       - "  {letters_black}· {info}{icon:redstone} {letters}Açık{letters_black}: %parkour_modes_sprint%"
@@ -77,15 +77,15 @@ items:
       - "exylialobby:setting parkour modes.sprint"
 
   modes-daily:
-    slot: 14
+    slot: 12
     material: SUNFLOWER
     name: "{letters}Parkur {letters_black}▸ <gradient:{primary}:{secondary_light}>Günlük mod</gradient>"
     lore:
       - "{letters_black}Parkur ayarı"
       - ""
       - "{primary}✎ Bilgi"
-      - " {letters}Bugün herkes için aynı yol,"
-      - " {letters}kendi sıralamasıyla."
+      - " {letters}Herkes için aynı yol,"
+      - " {letters}günde yaklaşık bir yeni zıplama."
       - ""
       - "{primary}✦ Durum"
       - "  {letters_black}· {info}{icon:redstone} {letters}Açık{letters_black}: %parkour_modes_daily%"
@@ -94,6 +94,44 @@ items:
       - "%parkour_modes_daily_click%"
     actions:
       - "exylialobby:setting parkour modes.daily"
+
+  modes-climb:
+    slot: 13
+    material: LADDER
+    name: "{letters}Parkur {letters_black}▸ <gradient:{primary}:{secondary_light}>Tırmanış modu</gradient>"
+    lore:
+      - "{letters_black}Parkur ayarı"
+      - ""
+      - "{primary}✎ Bilgi"
+      - " {letters}Yalnızca yukarı çıkan bir yol,"
+      - " {letters}alanın kutusunun üstünde."
+      - ""
+      - "{primary}✦ Durum"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Açık{letters_black}: %parkour_modes_climb%"
+      - "  {letters_black}· {info}{icon:book} {letters}Varsayılan{letters_black}: %parkour_modes_climb_default%"
+      - ""
+      - "%parkour_modes_climb_click%"
+    actions:
+      - "exylialobby:setting parkour modes.climb"
+
+  modes-hardcore:
+    slot: 14
+    material: MAGMA_BLOCK
+    name: "{letters}Parkur {letters_black}▸ <gradient:{primary}:{secondary_light}>Hardcore modu</gradient>"
+    lore:
+      - "{letters_black}Parkur ayarı"
+      - ""
+      - "{primary}✎ Bilgi"
+      - " {letters}Her blok çöker, baştan zor,"
+      - " {letters}mola yok."
+      - ""
+      - "{primary}✦ Durum"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Açık{letters_black}: %parkour_modes_hardcore%"
+      - "  {letters_black}· {info}{icon:book} {letters}Varsayılan{letters_black}: %parkour_modes_hardcore_default%"
+      - ""
+      - "%parkour_modes_hardcore_click%"
+    actions:
+      - "exylialobby:setting parkour modes.hardcore"
 
   modes-sprint-seconds:
     slot: 15
@@ -112,6 +150,25 @@ items:
       - "%parkour_modes_sprint_seconds_click%"
     actions:
       - "exylialobby:setting parkour modes.sprint-seconds"
+
+  modes-sprint-bonus-seconds:
+    slot: 16
+    material: SUGAR
+    name: "{letters}Parkur {letters_black}▸ <gradient:{primary}:{secondary_light}>Sprint bonusu</gradient>"
+    lore:
+      - "{letters_black}Parkur ayarı"
+      - ""
+      - "{primary}✎ Bilgi"
+      - " {letters}Sprintteki her mola platformunun"
+      - " {letters}geri verdiği süre."
+      - ""
+      - "{primary}✦ Durum"
+      - "  {letters_black}· {info}{icon:clock} {letters}Bonus{letters_black}: %parkour_modes_sprint_bonus_seconds%"
+      - "  {letters_black}· {info}{icon:book} {letters}Varsayılan{letters_black}: %parkour_modes_sprint_bonus_seconds_default%"
+      - ""
+      - "%parkour_modes_sprint_bonus_seconds_click%"
+    actions:
+      - "exylialobby:setting parkour modes.sprint-bonus-seconds"
 
   endless-milestone-period:
     slot: 20

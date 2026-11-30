@@ -197,9 +197,9 @@ screens:
 
   # Ce qu’est un parcours ou un mode, en une ou deux lignes. <nl> sépare les lignes. %seconds% est la durée d’un sprint.
   about-course: ' {letters}Pars, passe chaque checkpoint,<nl> {letters}puis {highlight}termine {letters}au plus vite.'
-  about-endless: ' {letters}Saute aussi loin que possible.<nl> {letters}Ton score, ce sont les {highlight}sauts{letters}.'
-  about-sprint: ' {letters}Enchaîne le plus de sauts<nl> {letters}en {highlight}%seconds% secondes{letters}.'
-  about-daily: ' {letters}Le même chemin pour tous aujourd’hui.<nl> {letters}Un classement, {highlight}remis à zéro chaque jour{letters}.'
+  about-endless: ' {letters}Commence facile et devient {highlight}plus dur<nl> {letters}plus tu vas loin.'
+  about-sprint: ' {letters}Un chemin rapide et plat. {highlight}%seconds%s{letters},<nl> {letters}chaque pause donne {success}+%bonus%s{letters}.'
+  about-daily: ' {letters}Aujourd’hui : {highlight}%twist%{letters}. Le même<nl> {letters}chemin pour tous, un classement.'
 
   # Lignes de stats : %value% est la valeur.
   stat-difficulty: '  {letters_black}· {warning}{icon:star} {letters}Difficulté{letters_black}: {warning}%value%'
@@ -342,3 +342,33 @@ staff:
   - Les blocs avec lesquels ce thème
   - trace son chemin.
   theme-blocks-click: Clique pour ouvrir
+
+modes:
+  climb-name: 'Ascension'
+  hardcore-name: 'Hardcore'
+  subtitle-climb: '{letters_black}Mode ascension'
+  subtitle-hardcore: '{letters_black}Mode hardcore'
+  about-climb: ' {letters}Le chemin ne va que {highlight}vers le haut{letters} :<nl> {letters}marches, échelles et piliers.'
+  about-hardcore: ' {letters}Chaque bloc {highlight}s''effondre<nl> {letters}sous tes pieds. Dur dès le<nl> {letters}début, sans pause.'
+  start-title: '{primary}&l%mode%'
+  tagline-endless: '{letters}Plus dur à mesure que tu avances'
+  tagline-sprint: '{highlight}%seconds%s {letters_black}· {letters}les pauses donnent {success}+%bonus%s'
+  tagline-daily: '{letters}Aujourd’hui : {highlight}%twist% {letters_black}· %level%'
+  tagline-climb: '{letters}Seulement vers le haut, le plus haut possible'
+  tagline-hardcore: '{error}Chaque bloc s’effondre'
+  sprint-gate: '{success}&l+%bonus%s'
+  level-rising: '{info}De facile à extrême'
+  level-easy: '{success}Facile'
+  level-normal: '{info}Normal'
+  level-hard: '{warning}Difficile'
+  level-extreme: '{error}Extrême'
+  twists:
+    ice: 'Glace'
+    slime: 'Rebonds de slime'
+    posts: 'Poteaux'
+    climb: 'Échelles'
+    crumble: 'Blocs qui s’effondrent'
+    neo: 'Sauts neo'
+    head-hitter: 'Coups de tête'
+    pillars: 'Piliers'
+    momentum: 'Sauts longs'

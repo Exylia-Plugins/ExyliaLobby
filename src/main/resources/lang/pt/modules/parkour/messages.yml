@@ -197,9 +197,9 @@ screens:
 
   # O que um percurso ou modo é, em uma ou duas linhas. <nl> divide linhas. %seconds% é a duração de um sprint.
   about-course: ' {letters}Largue, passe por todos os checkpoints<nl> {letters}e {highlight}termine {letters}o mais rápido possível.'
-  about-endless: ' {letters}Pule o mais longe que puder.<nl> {letters}Seus pontos são os {highlight}pulos{letters}.'
-  about-sprint: ' {letters}Dê o máximo de pulos<nl> {letters}em {highlight}%seconds% segundos{letters}.'
-  about-daily: ' {letters}O mesmo caminho para todos hoje.<nl> {letters}Um ranking, {highlight}resetado todo dia{letters}.'
+  about-endless: ' {letters}Começa fácil e fica {highlight}mais difícil<nl> {letters}quanto mais longe você pular.'
+  about-sprint: ' {letters}Um caminho rápido e plano. {highlight}%seconds%s{letters},<nl> {letters}cada descanso dá {success}+%bonus%s{letters}.'
+  about-daily: ' {letters}Hoje: {highlight}%twist%{letters}. O mesmo<nl> {letters}caminho para todos, um ranking.'
 
   # Linhas de stats: %value% é o valor.
   stat-difficulty: '  {letters_black}· {warning}{icon:star} {letters}Dificuldade{letters_black}: {warning}%value%'
@@ -342,3 +342,33 @@ staff:
   - Os blocos com que este tema
   - desenha o seu caminho.
   theme-blocks-click: Clique para abrir
+
+modes:
+  climb-name: 'Subida'
+  hardcore-name: 'Extremo'
+  subtitle-climb: '{letters_black}Modo subida'
+  subtitle-hardcore: '{letters_black}Modo extremo'
+  about-climb: ' {letters}O caminho só vai {highlight}para cima{letters}:<nl> {letters}degraus, escadas e pilares.'
+  about-hardcore: ' {letters}Cada bloco {highlight}desmorona<nl> {letters}sob você. Difícil desde o<nl> {letters}início, sem descansos.'
+  start-title: '{primary}&l%mode%'
+  tagline-endless: '{letters}Fica mais difícil conforme avança'
+  tagline-sprint: '{highlight}%seconds%s {letters_black}· {letters}descansos dão {success}+%bonus%s'
+  tagline-daily: '{letters}Hoje: {highlight}%twist% {letters_black}· %level%'
+  tagline-climb: '{letters}Só para cima, o mais alto possível'
+  tagline-hardcore: '{error}Cada bloco desmorona'
+  sprint-gate: '{success}&l+%bonus%s'
+  level-rising: '{info}De fácil a extremo'
+  level-easy: '{success}Fácil'
+  level-normal: '{info}Normal'
+  level-hard: '{warning}Difícil'
+  level-extreme: '{error}Extremo'
+  twists:
+    ice: 'Gelo'
+    slime: 'Quicadas de slime'
+    posts: 'Postes'
+    climb: 'Escadas'
+    crumble: 'Blocos que desmoronam'
+    neo: 'Pulos neo'
+    head-hitter: 'Cabeçadas'
+    pillars: 'Pilares'
+    momentum: 'Pulos longos'

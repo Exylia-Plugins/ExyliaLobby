@@ -1,5 +1,6 @@
 package net.exylia.exyliaLobby.module.parkour;
 
+import net.exylia.exyliaLobby.module.parkour.endless.Profiles;
 import net.exylia.exyliaLobby.module.shared.AdminScreens;
 import net.exylia.exyliaLobby.Permissions;
 import net.exylia.exyliaLobby.area.AreaCause;
@@ -150,6 +151,12 @@ public final class ParkourModule extends LobbyModule implements Busy {
         ParkourRuns current = runs; // null once the module stopped: its runs were closed then
         if (current != null) current.stop(player, cause == AreaCause.DISABLE ? RunEnd.DISABLED : RunEnd.LOBBY);
         data.forget(player.getUniqueId());
+    }
+
+    /** What today's daily path is about; any day's while the module is stopped, since nothing can be run then. */
+    Profiles.Twist dailyTwist() {
+        ParkourRuns current = runs;
+        return current == null ? Profiles.Twist.of(0) : current.dailyTwist();
     }
 
     // ======================== screens ========================

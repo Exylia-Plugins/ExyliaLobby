@@ -39,15 +39,15 @@ items:
       - 'exylialobby:module_toggle parkour'
 
   modes-endless:
-    slot: 11
+    slot: 10
     material: GOLD_BLOCK
     name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Mode infini</gradient>"
     lore:
       - "{letters_black}Réglage de Parkour"
       - ""
       - "{primary}✎ Informations"
-      - " {letters}Le score est le nombre de sauts"
-      - " {letters}avant de tomber."
+      - " {letters}Commence facile et devient plus dur"
+      - " {letters}plus tu vas loin."
       - ""
       - "{primary}✦ Statut"
       - "  {letters_black}· {info}{icon:redstone} {letters}Activé{letters_black}: %parkour_modes_endless%"
@@ -58,15 +58,15 @@ items:
       - "exylialobby:setting parkour modes.endless"
 
   modes-sprint:
-    slot: 12
+    slot: 11
     material: CLOCK
     name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Mode sprint</gradient>"
     lore:
       - "{letters_black}Réglage de Parkour"
       - ""
       - "{primary}✎ Informations"
-      - " {letters}Autant de sauts que possible avant"
-      - " {letters}la fin du chrono."
+      - " {letters}Un chemin rapide et plat contre"
+      - " {letters}la montre ; les pauses rendent du temps."
       - ""
       - "{primary}✦ Statut"
       - "  {letters_black}· {info}{icon:redstone} {letters}Activé{letters_black}: %parkour_modes_sprint%"
@@ -77,15 +77,15 @@ items:
       - "exylialobby:setting parkour modes.sprint"
 
   modes-daily:
-    slot: 14
+    slot: 12
     material: SUNFLOWER
     name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Mode quotidien</gradient>"
     lore:
       - "{letters_black}Réglage de Parkour"
       - ""
       - "{primary}✎ Informations"
-      - " {letters}Même parcours pour tous aujourd'hui,"
-      - " {letters}avec son propre classement."
+      - " {letters}Le même chemin pour tous,"
+      - " {letters}environ un nouveau saut par jour."
       - ""
       - "{primary}✦ Statut"
       - "  {letters_black}· {info}{icon:redstone} {letters}Activé{letters_black}: %parkour_modes_daily%"
@@ -94,6 +94,44 @@ items:
       - "%parkour_modes_daily_click%"
     actions:
       - "exylialobby:setting parkour modes.daily"
+
+  modes-climb:
+    slot: 13
+    material: LADDER
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Mode ascension</gradient>"
+    lore:
+      - "{letters_black}Réglage de Parkour"
+      - ""
+      - "{primary}✎ Informations"
+      - " {letters}Un chemin qui ne fait que monter,"
+      - " {letters}au-dessus de la boîte de la zone."
+      - ""
+      - "{primary}✦ Statut"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Activé{letters_black}: %parkour_modes_climb%"
+      - "  {letters_black}· {info}{icon:book} {letters}Par défaut{letters_black}: %parkour_modes_climb_default%"
+      - ""
+      - "%parkour_modes_climb_click%"
+    actions:
+      - "exylialobby:setting parkour modes.climb"
+
+  modes-hardcore:
+    slot: 14
+    material: MAGMA_BLOCK
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Mode hardcore</gradient>"
+    lore:
+      - "{letters_black}Réglage de Parkour"
+      - ""
+      - "{primary}✎ Informations"
+      - " {letters}Chaque bloc s’effondre, dur dès"
+      - " {letters}le début, sans pause."
+      - ""
+      - "{primary}✦ Statut"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Activé{letters_black}: %parkour_modes_hardcore%"
+      - "  {letters_black}· {info}{icon:book} {letters}Par défaut{letters_black}: %parkour_modes_hardcore_default%"
+      - ""
+      - "%parkour_modes_hardcore_click%"
+    actions:
+      - "exylialobby:setting parkour modes.hardcore"
 
   modes-sprint-seconds:
     slot: 15
@@ -112,6 +150,25 @@ items:
       - "%parkour_modes_sprint_seconds_click%"
     actions:
       - "exylialobby:setting parkour modes.sprint-seconds"
+
+  modes-sprint-bonus-seconds:
+    slot: 16
+    material: SUGAR
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Bonus du sprint</gradient>"
+    lore:
+      - "{letters_black}Réglage de Parkour"
+      - ""
+      - "{primary}✎ Informations"
+      - " {letters}Temps que rend chaque plateforme"
+      - " {letters}de pause d’un sprint."
+      - ""
+      - "{primary}✦ Statut"
+      - "  {letters_black}· {info}{icon:clock} {letters}Bonus{letters_black}: %parkour_modes_sprint_bonus_seconds%"
+      - "  {letters_black}· {info}{icon:book} {letters}Par défaut{letters_black}: %parkour_modes_sprint_bonus_seconds_default%"
+      - ""
+      - "%parkour_modes_sprint_bonus_seconds_click%"
+    actions:
+      - "exylialobby:setting parkour modes.sprint-bonus-seconds"
 
   endless-milestone-period:
     slot: 20

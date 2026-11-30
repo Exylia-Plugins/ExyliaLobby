@@ -46,6 +46,7 @@ import org.jetbrains.annotations.Nullable;
 import net.exylia.exyliaLobby.module.parkour.endless.Bounds;
 import net.exylia.exyliaLobby.module.parkour.endless.Cell;
 import net.exylia.exyliaLobby.module.parkour.endless.PathGenerator;
+import net.exylia.exyliaLobby.module.parkour.endless.Profiles;
 
 import java.io.File;
 import java.io.IOException;
@@ -193,16 +194,19 @@ final class ParkourRuns implements Listener {
             send(player, text.noArea(), Values.of());
             return;
         }
-        long seed = mode == EndlessMode.DAILY
-                ? dailySecret ^ ("daily|" + clock.get().key(PeriodClock.Period.DAILY)).hashCode() * 0x9E3779B97F4A7C15L
-                : ThreadLocalRandom.current().nextLong();
+        long seed = mode == EndlessMode.DAILY ? dailySeed() : ThreadLocalRandom.current().nextLong();
         List<ParkourThemes.Theme> palette = themes.get().themes().values().stream().filter(ParkourThemes.Theme::enabled).toList();
         if (palette.isEmpty()) palette = List.of(new ParkourThemes.Theme());
         List<ParkourThemes.Theme> chosen = palette;
         int offset = (int) Math.floorMod(seed, (long) palette.size());
         Location at = new Location(world, start.x() + 0.5, start.y() + 1, start.z() + 0.5, Math.floorMod(area.heading(), 4) * 90f - 90f, 0);
-        PathGenerator generator = new PathGenerator(seed, new Bounds(min.x(), min.y(), min.z(), max.x(), max.y(), max.z()).fitting(start),
-                start, area.heading(), rules.endless().tuning().tuning());
+        Bounds box = new Bounds(min.x(), min.y(), min.z(), max.x(), max.y(), max.z()).fitting(start);
+        // the climb has to go somewhere: it keeps the box's sides and rises to near the top of the world
+        if (mode == EndlessMode.CLIMB) {
+            box = new Bounds(box.minX(), box.minY(), box.minZ(), box.maxX(), Math.max(box.maxY(), world.getMaxHeight() - 3), box.maxZ());
+        }
+        PathGenerator generator = new PathGenerator(seed, box, start, area.heading(),
+                mode.tuning(rules.endless().tuning().tuning(), dailyTwist()));
         onPlayer(player, () -> {
             Run old = runs.get(player.getUniqueId());
             Location home = origin != null ? origin : old instanceof EndlessRun endless ? endless.origin : player.getLocation();
@@ -214,6 +218,16 @@ final class ParkourRuns implements Listener {
                 });
             });
         });
+    }
+
+    /** Today's daily path seed: the same on every lobby sharing the secret, unknown before the day. */
+    private long dailySeed() {
+        return dailySecret ^ ("daily|" + clock.get().key(PeriodClock.Period.DAILY)).hashCode() * 0x9E3779B97F4A7C15L;
+    }
+
+    /** What today's daily path is about. */
+    Profiles.Twist dailyTwist() {
+        return Profiles.Twist.of(dailySeed());
     }
 
     /**

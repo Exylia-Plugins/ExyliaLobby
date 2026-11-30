@@ -53,10 +53,11 @@ grid { gap: 6px; stagger: 2t; flex-grow: 1; }
 .link { padding: 3px 9px; font-size: 7px; background: var(--letters-black)14; }
 .link:hover { background: var(--error)50; }
 
-/* Parkour: few, big cards, like the server selector. One line laid out along a row, so it grows down to the foot. */
+/* Parkour: five tall cards in one row, so every mode is in sight at once. The name sits under the icon. */
 .modes { flex-direction: row; }
-.mode-card { padding: 7px; gap: 4px; }
-.mode-card .card-icon { width: 20px; height: 20px; }
-.mode-card .card-name { font-size: 10px; }
-.mode-card .desc { font-size: 7px; }
-.mode-card .fact small { font-size: 7px; }
+.mode-card { padding: 6px; gap: 4px; }
+.mode-card .head { flex-direction: column; align-items: start; gap: 3px; }
+.mode-card .card-icon { width: 18px; height: 18px; }
+.mode-card .card-name { font-size: 8px; }
+.mode-card .desc { font-size: 6px; }
+.mode-card .fact small { font-size: 6px; }

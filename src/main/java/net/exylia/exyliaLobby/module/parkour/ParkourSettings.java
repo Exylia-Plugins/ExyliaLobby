@@ -47,7 +47,7 @@ public record ParkourSettings(
         @Comment("Short sounds played to the runner only, as NAME|volume|pitch. Blank plays nothing.")
         Sounds sounds,
 
-        @Comment("Leaderboard holograms by board (a course id, endless, sprint, daily, optionally -weekly/-monthly), placed by /lobbyadmin parkour board.")
+        @Comment("Leaderboard holograms by board (a course id, endless, sprint, daily, climb, hardcore, optionally -weekly/-monthly), placed by /lobbyadmin parkour board.")
         Map<String, BoardSpot> boards) {
 
     public ParkourSettings() {
@@ -65,13 +65,20 @@ public record ParkourSettings(
             boolean endless,
             @Comment("Sprint: as many jumps as you can before the clock runs out.")
             boolean sprint,
-            @Comment("Daily: the same path for every player today, with its own board.")
+            @Comment("Daily: the same path for every player today, about one kind of jump, with its own board.")
             boolean daily,
+            @Comment("Climb: a path that only goes up. It climbs above the area's box, so keep the sky over it clear.")
+            boolean climb,
+            @Comment("Hardcore: every block crumbles, hard from the first jump, no rest platforms.")
+            boolean hardcore,
             @Comment("How long a sprint lasts.")
             @Menu.Unit("s") @Menu.Range(min = 5, max = 600, step = 5)
-            int sprintSeconds) {
+            int sprintSeconds,
+            @Comment("Time each rest platform of a sprint gives back.")
+            @Menu.Unit("s") @Menu.Range(min = 0, max = 60, step = 1)
+            int sprintBonusSeconds) {
         public Modes() {
-            this(true, true, true, 60);
+            this(true, true, true, true, true, 60, 8);
         }
     }
 

@@ -235,6 +235,8 @@ final class ParkourData {
         boards.addAll(Standings.boardsOf(Board.ENDLESS));
         boards.addAll(Standings.boardsOf(Board.SPRINT));
         boards.addAll(Standings.boardsOf(Board.DAILY));
+        boards.addAll(Standings.boardsOf(Board.CLIMB));
+        boards.addAll(Standings.boardsOf(Board.HARDCORE));
         PeriodClock now = clock.get();
         Set<String> live = new java.util.HashSet<>();
         for (Board board : boards) live.add(board.key(now));

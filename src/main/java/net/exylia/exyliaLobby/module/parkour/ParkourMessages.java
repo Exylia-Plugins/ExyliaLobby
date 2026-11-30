@@ -3,6 +3,7 @@ package net.exylia.exyliaLobby.module.parkour;
 import net.exylia.lib.config.Comment;
 
 import java.util.List;
+import java.util.Map;
 
 /** {@code lang/<language>/modules/parkour/messages.yml}. */
 public record ParkourMessages(
@@ -87,7 +88,9 @@ public record ParkourMessages(
         @Comment("Menu cards: stat lines, subtitles, prompts and states. %tone% and %light% are the card's palette colours.")
         Screens screens,
         @Comment("The staff screens of /lobbyadmin: course, area and theme lists.")
-        Staff staff) {
+        Staff staff,
+        @Comment("What sets the endless modes apart: names, start titles, difficulties and the daily twist.")
+        ModeTexts modes) {
 
     public ParkourMessages() {
         this("%prefix% {letters}Courses: %courses%{letters}. Play one with {highlight}/%command% <course>{letters}, or {highlight}/%command% endless{letters}.",
@@ -157,7 +160,8 @@ public record ParkourMessages(
                 new RunItems(),
                 new Tools(),
                 new Screens(),
-                new Staff());
+                new Staff(),
+                new ModeTexts());
     }
 
     /** One add button of a staff list: card name, description lines and click line. */
@@ -425,9 +429,9 @@ public record ParkourMessages(
                     "Rank", "Courses", "Today's rank",
                     "%tone%✎ Information", "%tone%✦ Status",
                     " {letters}Start, reach every checkpoint,<nl> {letters}then {highlight}finish {letters}as fast as you can.",
-                    " {letters}Jump as far as you can.<nl> {letters}Your score is the {highlight}jumps{letters}.",
-                    " {letters}Make as many jumps as you can<nl> {letters}in {highlight}%seconds% seconds{letters}.",
-                    " {letters}The same path for everyone today.<nl> {letters}One board, {highlight}reset daily{letters}.",
+                    " {letters}Starts easy and gets {highlight}harder<nl> {letters}the further you jump.",
+                    " {letters}A fast, flat path. {highlight}%seconds%s{letters},<nl> {letters}every rest gives {success}+%bonus%s{letters}.",
+                    " {letters}Today: {highlight}%twist%{letters}. The same<nl> {letters}path for everyone, one board.",
                     "  {letters_black}· {warning}{icon:star} {letters}Difficulty{letters_black}: {warning}%value%",
                     "  {letters_black}· {info}{icon:clock} {letters}Best{letters_black}: {info}%value%",
                     "  {letters_black}· {info}{icon:star} {letters}Best{letters_black}: {info}%value%",
@@ -453,6 +457,66 @@ public record ParkourMessages(
                     "[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Course {highlight}%course%{letters}: %state%{letters}.",
                     "{error}Needs a start and a finish", "{success}Ready to run", "{success}Placed", "{error}Not placed",
                     "{muted}No more courses", "{muted}No more areas");
+        }
+    }
+
+    public record ModeTexts(
+            String climbName,
+            String hardcoreName,
+            @Comment("Card subtitles and what each mode is (<nl> splits lines).")
+            String subtitleClimb,
+            String subtitleHardcore,
+            String aboutClimb,
+            String aboutHardcore,
+            @Comment("Shown when a run starts: the mode's name, then its line. %seconds%, %bonus%, %twist% and %level% work.")
+            String startTitle,
+            String taglineEndless,
+            String taglineSprint,
+            String taglineDaily,
+            String taglineClimb,
+            String taglineHardcore,
+            @Comment("A sprint's rest platform added time. %bonus% is the seconds.")
+            String sprintGate,
+            @Comment("How hard a mode is.")
+            String levelRising,
+            String levelEasy,
+            String levelNormal,
+            String levelHard,
+            String levelExtreme,
+            @Comment("The kind of jump a daily path is about, by segment.")
+            Map<String, String> twists) {
+
+        public ModeTexts() {
+            this("Climb", "Hardcore", "{letters_black}Climb mode", "{letters_black}Hardcore mode",
+                    " {letters}The path only goes {highlight}up{letters}:<nl> {letters}steps, ladders and pillars.",
+                    " {letters}Every block {highlight}crumbles<nl> {letters}under you. Hard from the<nl> {letters}start, with no rests.",
+                    "{primary}&l%mode%",
+                    "{letters}It gets harder as you go",
+                    "{highlight}%seconds%s {letters_black}· {letters}rests give {success}+%bonus%s",
+                    "{letters}Today: {highlight}%twist% {letters_black}· %level%",
+                    "{letters}Only up, as high as you can",
+                    "{error}Every block crumbles",
+                    "{success}&l+%bonus%s",
+                    "{info}Easy to extreme",
+                    "{success}Easy",
+                    "{info}Normal",
+                    "{warning}Hard",
+                    "{error}Extreme",
+                    twistDefaults());
+        }
+
+        private static Map<String, String> twistDefaults() {
+            Map<String, String> twists = new java.util.LinkedHashMap<>();
+            twists.put("ice", "Ice");
+            twists.put("slime", "Slime bounces");
+            twists.put("posts", "Posts");
+            twists.put("climb", "Ladders");
+            twists.put("crumble", "Crumbling blocks");
+            twists.put("neo", "Neo jumps");
+            twists.put("head-hitter", "Head hitters");
+            twists.put("pillars", "Pillars");
+            twists.put("momentum", "Long jumps");
+            return twists;
         }
     }
 

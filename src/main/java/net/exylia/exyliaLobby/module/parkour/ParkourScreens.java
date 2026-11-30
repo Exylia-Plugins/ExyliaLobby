@@ -1,5 +1,6 @@
 package net.exylia.exyliaLobby.module.parkour;
 
+import net.exylia.exyliaLobby.module.parkour.endless.Profiles;
 import net.exylia.lib.action.ActionResult;
 import net.exylia.lib.action.PluginActions;
 import net.exylia.lib.config.Languages;
@@ -163,6 +164,9 @@ final class ParkourScreens {
                     .with("row_runs", String.valueOf(module.data().completions(id, name))).build());
         }
         ParkourSettings.Modes modes = module.rules().modes();
+        ParkourMessages.ModeTexts m = text.modes();
+        Profiles.Twist twist = module.dailyTwist();
+        Values details = EndlessMode.details(text, modes, twist);
         for (EndlessMode mode : EndlessMode.values()) {
             if (!mode.enabled(modes)) continue;
             Board board = new Board(mode.id(), Board.Period.ALL);
@@ -170,37 +174,35 @@ final class ParkourScreens {
             boolean done = best.isPresent();
             Values tone = tone(done ? SUCCESS : INFO, done ? SUCCESS_LIGHT : INFO_LIGHT);
             String[] colours = done ? new String[]{SUCCESS, SUCCESS_LIGHT} : new String[]{INFO, INFO_LIGHT};
+            String difficulty = details.apply(mode.difficulty(m, twist));
             List<String> stats = new ArrayList<>();
+            stats.add(stat(t.statDifficulty(), difficulty));
             stats.add(stat(t.statScore(), best.map(record -> String.valueOf(record.value())).orElse(t.none())));
             if (mode == EndlessMode.DAILY) {
                 int rank = module.data().rank(id, board);
                 stats.add(Values.of("label", t.labelToday()).put("value", rank == 0 ? t.none() : "#" + rank).apply(t.statRank()));
             }
             stats.add(stat(t.statFinishes(), String.valueOf(module.data().completions(id, mode.id()))));
-            rows.add(row(mode.id(), modeIcon(mode), t.nameMode(), subject(t, mode.name(text), colours), switch (mode) {
+            rows.add(row(mode.id(), mode.icon(), t.nameMode(), subject(t, mode.name(text), colours), switch (mode) {
                 case ENDLESS -> t.subtitleEndless();
                 case SPRINT -> t.subtitleSprint();
                 case DAILY -> t.subtitleDaily();
-            }, Values.of("seconds", modes.sprintSeconds()).apply(switch (mode) {
+                case CLIMB -> m.subtitleClimb();
+                case HARDCORE -> m.subtitleHardcore();
+            }, details.apply(switch (mode) {
                 case ENDLESS -> t.aboutEndless();
                 case SPRINT -> t.aboutSprint();
                 case DAILY -> t.aboutDaily();
+                case CLIMB -> m.aboutClimb();
+                case HARDCORE -> m.aboutHardcore();
             }), stats, tone.apply(t.clickMode()), done, tone)
                     .with("row_kind", "mode").withFormatted("row_title", mode.name(text))
-                    .with("row_detail", mode == EndlessMode.SPRINT ? modes.sprintSeconds() + "s" : "")
+                    .withFormatted("row_detail", difficulty)
                     .with("row_best", best.map(record -> String.valueOf(record.value())).orElse(""))
                     .withFormatted("row_medal", "")
                     .with("row_runs", String.valueOf(module.data().completions(id, mode.id()))).build());
         }
         return rows;
-    }
-
-    private static String modeIcon(EndlessMode mode) {
-        return switch (mode) {
-            case ENDLESS -> "SLIME_BLOCK";
-            case SPRINT -> "SUGAR";
-            case DAILY -> "CLOCK";
-        };
     }
 
     /** The chest's card for a row, plus {@code row_state}; the caller adds the raw values a screen draws on its own. */
@@ -215,6 +217,7 @@ final class ParkourScreens {
                 .withFormatted("row_subtitle", subtitle)
                 .withFormatted("row_label_info", tone.apply(t.labelInfo()))
                 .withFormatted("row_about", about)
+                .withFormatted("row_desc", about.replace("<nl>", " ").replaceAll(" {2,}", " ").trim())
                 .withFormatted("row_label_status", tone.apply(t.labelStatus()))
                 .withFormatted("row_stats", String.join("<nl>", stats))
                 .withFormatted("row_clicks", clicks)

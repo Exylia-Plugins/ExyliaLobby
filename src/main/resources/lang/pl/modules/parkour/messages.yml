@@ -196,9 +196,9 @@ screens:
 
   # Czym jest trasa lub tryb, w jednej lub dwóch liniach. <nl> oddziela linie. %seconds% to czas trwania sprintu.
   about-course: ' {letters}Wystartuj, dotrzyj do każdego checkpointu<nl> {letters}i {highlight}dobiegnij do mety jak najszybciej{letters}.'
-  about-endless: ' {letters}Skacz tak daleko, jak potrafisz.<nl> {letters}Twój wynik to liczba {highlight}skoków{letters}.'
-  about-sprint: ' {letters}Wykonaj jak najwięcej skoków<nl> {letters}w {highlight}%seconds% sekund{letters}.'
-  about-daily: ' {letters}Dziś ta sama droga dla wszystkich.<nl> {letters}Jeden ranking, {highlight}resetowany codziennie{letters}.'
+  about-endless: ' {letters}Zaczyna się łatwo i robi się {highlight}trudniej<nl> {letters}im dalej skaczesz.'
+  about-sprint: ' {letters}Szybka, płaska ścieżka. {highlight}%seconds%s{letters},<nl> {letters}każdy odpoczynek daje {success}+%bonus%s{letters}.'
+  about-daily: ' {letters}Dziś: {highlight}%twist%{letters}. Ta sama<nl> {letters}ścieżka dla wszystkich, jeden ranking.'
 
   # Linie danych: %value% to wartość.
   stat-difficulty: '  {letters_black}· {warning}{icon:star} {letters}Trudność{letters_black}: {warning}%value%'
@@ -341,3 +341,33 @@ staff:
   - Bloki, którymi ten motyw
   - rysuje swoją ścieżkę.
   theme-blocks-click: Kliknij, aby otworzyć
+
+modes:
+  climb-name: 'Wspinaczka'
+  hardcore-name: 'Hardcore'
+  subtitle-climb: '{letters_black}Tryb wspinaczki'
+  subtitle-hardcore: '{letters_black}Tryb hardcore'
+  about-climb: ' {letters}Ścieżka prowadzi tylko {highlight}w górę{letters}:<nl> {letters}stopnie, drabiny i filary.'
+  about-hardcore: ' {letters}Każdy blok {highlight}się kruszy<nl> {letters}pod tobą. Trudno od startu,<nl> {letters}bez przerw.'
+  start-title: '{primary}&l%mode%'
+  tagline-endless: '{letters}Im dalej, tym trudniej'
+  tagline-sprint: '{highlight}%seconds%s {letters_black}· {letters}odpoczynki dają {success}+%bonus%s'
+  tagline-daily: '{letters}Dziś: {highlight}%twist% {letters_black}· %level%'
+  tagline-climb: '{letters}Tylko w górę, jak najwyżej'
+  tagline-hardcore: '{error}Każdy blok się kruszy'
+  sprint-gate: '{success}&l+%bonus%s'
+  level-rising: '{info}Od łatwego do ekstremalnego'
+  level-easy: '{success}Łatwy'
+  level-normal: '{info}Normalny'
+  level-hard: '{warning}Trudny'
+  level-extreme: '{error}Ekstremalny'
+  twists:
+    ice: 'Lód'
+    slime: 'Odbicia od slime'
+    posts: 'Słupki'
+    climb: 'Drabiny'
+    crumble: 'Kruszące się bloki'
+    neo: 'Skoki neo'
+    head-hitter: 'Uderzenia głową'
+    pillars: 'Filary'
+    momentum: 'Długie skoki'
