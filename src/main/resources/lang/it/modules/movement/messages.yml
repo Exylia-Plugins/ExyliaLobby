@@ -1,0 +1,75 @@
+# Editor delle piattaforme: righe di chat. %pad% è l'ID della piattaforma.
+pad-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Piattaforma di spinta {highlight}%pad%{letters} aggiunta.'
+pad-removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Piattaforma di spinta {highlight}%pad%{letters} rimossa.'
+pad-changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Piattaforma di spinta {highlight}%pad%{letters} aggiornata.'
+same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Questo blocco appartiene già a un''altra piattaforma.'
+
+# Messaggi dell'editor delle piattaforme.
+prompt-power: '{letters}Velocità in avanti di questa piattaforma (da 0.1 a 8).'
+prompt-vertical: '{letters}Velocità verso l''alto di questa piattaforma (da 0.1 a 4).'
+confirm-remove: 'Rimuovere la piattaforma di spinta {highlight}%pad%{letters}?'
+pads-name: Piattaforme di spinta
+pads-text:
+- Blocchi che lanciano chiunque
+- ci salga sopra.
+pads-count: Piattaforme
+
+# Editor delle piattaforme: testi delle schede.
+list-title: Piattaforme di spinta
+list-kind: Piattaforma di spinta
+row-subtitle: Piattaforma di spinta
+label-power: Potenza
+label-vertical: Altezza
+label-direction: Direzione
+
+# Una piattaforma lancia da ogni blocco della sua lista (Q sulla sua scheda per modificarla).
+label-blocks: Blocchi
+label-glide: Planata
+label-state: Stato
+direction-look: '{info}Dove guardano'
+
+# La direzione di una piattaforma fissa. %yaw% è l'angolo in gradi.
+direction-fixed: '{info}Fissa a %yaw%°'
+add-pad-title: Piattaforma di spinta
+add-pad-text:
+- Clicca un blocco per
+- farne una piattaforma.
+add-pad-click: Clicca per creare
+detail-title: '{primary}&lPIATTAFORMA {letters_black}» {highlight}%pad%'
+setting-kind: Impostazione piattaforma
+header-text:
+- Lancia chi calpesta
+- uno dei suoi blocchi.
+power-text:
+- Con quanta forza lancia
+- il giocatore in avanti.
+vertical-text:
+- A che altezza lancia
+- il giocatore.
+direction-text:
+- Lancia dove guarda il
+- giocatore, o sempre uguale.
+direction-click-look: Clicca per seguire lo sguardo
+direction-click-fixed: Clicca per fissare una direzione
+aim-name: Mira
+aim-text:
+- Mettiti sulla piattaforma, guarda
+- verso il lancio e {highlight}Shift + clic{letters}.
+aim-click: Clicca per mirare
+glide-text:
+- I giocatori planano come con
+- le elitre, finché non atterrano.
+blocks-text:
+- Tutti i blocchi che lanciano
+- con queste impostazioni.
+blocks-click: Clicca per aggiungere o rimuovere
+delete-text:
+- Rimuove la piattaforma e
+- tutti i suoi blocchi.
+
+# Ciò che gli assistenti nominano sullo schermo (testo semplice, senza colori).
+wizard-pad: Piattaforma di spinta
+wizard-aim: Direzione della piattaforma
+wizard-blocks: Blocchi della piattaforma
+block-added: '[sound:BLOCK_NOTE_BLOCK_PLING|0.6|1.6]%prefix% {success}+ {letters}Blocco aggiunto {letters_black}({info}%count%{letters_black})'
+block-removed: '[sound:BLOCK_NOTE_BLOCK_BASS|0.6|1.0]%prefix% {error}- {letters}Blocco rimosso {letters_black}({info}%count%{letters_black})'

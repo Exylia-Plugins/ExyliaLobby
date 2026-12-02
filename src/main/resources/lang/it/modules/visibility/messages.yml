@@ -1,0 +1,25 @@
+# Il giocatore ha cambiato cosa vede. %state% è la nuova modalità, con colore.
+changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Ora vedi: %state%{letters}.'
+
+# Premuto di nuovo troppo presto. %time% è il tempo rimanente.
+cooling: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Aspetta {highlight}%time%{warning} prima di cambiare di nuovo.'
+
+# La modalità come parola con colore, per il pulsante della hotbar e la chat: %lobby_visibility_state%.
+state-everyone: '{success}Tutti'
+state-friends: '{info}Amici e Staff'
+state-nobody: '{error}Nessuno'
+
+# La voce di /settings: categoria, nome, descrizione e le tre opzioni (testo semplice).
+category: Lobby
+category-text:
+- 'Come vedi la lobby.'
+name: Visibilità giocatori
+description:
+- 'Chi vedi mentre sei nella'
+- 'lobby. Lo Staff è sempre visibile.'
+label-everyone: Tutti
+label-friends: Amici e Staff
+label-nobody: Nessuno
+
+# Mostrata nella voce di /settings quando qui non si possono nascondere i giocatori.
+unavailable: 'Richiede PacketEvents su questo server.'

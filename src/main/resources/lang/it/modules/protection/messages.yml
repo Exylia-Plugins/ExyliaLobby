@@ -1,0 +1,9 @@
+# /lobbyadmin build attivato o disattivato
+build-on: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Modalità costruzione {success}attiva{letters}. La protezione della lobby ti ignora.'
+build-off: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Modalità costruzione {error}disattiva{letters}. La protezione della lobby torna a valere per te.'
+
+# Boss bar finché la modalità costruzione è attiva
+build-bar: '{warning}&lMODALITÀ COSTRUZIONE {letters_black}• {letters}La protezione è disattivata per te'
+
+# /lobbyadmin build usato fuori dalla lobby
+not-in-lobby: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Devi essere nella lobby per usare la modalità costruzione.'

@@ -1,0 +1,81 @@
+added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Trigger {highlight}%trigger%{letters} aggiunto. Ora assegnagli un''azione.'
+removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Trigger {highlight}%trigger%{letters} rimosso.'
+changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Trigger {highlight}%trigger%{letters} aggiornato.'
+same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Su questo blocco c''è già un trigger.'
+prompt-action: '{letters}Una riga di azione, ad es. {highlight}console: say hola{letters} o {highlight}[SERVER] games{letters}.'
+prompt-cooldown: '{letters}Tempo prima che lo stesso giocatore possa riattivarlo.'
+prompt-permission: '{letters}Un permesso, oppure {highlight}none{letters} per tutti.'
+confirm-remove: 'Rimuovere il trigger {highlight}%trigger%{letters}?'
+list-title: 'Trigger'
+list-kind: 'Trigger'
+block-subtitle: 'Si attiva all''uso o al calpestio'
+area-subtitle: 'Si attiva in entrata e in uscita'
+label-place: 'Posizione'
+label-actions: 'Azioni'
+label-cooldown: 'Cooldown'
+label-permission: 'Permesso'
+no-actions: '{warning}{icon:warning} Ancora nessuna'
+everyone: '{info}Tutti'
+add-block-title: 'Trigger a blocco'
+add-block-text:
+- ' {letters}Clicca su un pulsante, una leva,'
+- ' {letters}una piastra o un blocco; esegue'
+- ' {letters}le sue azioni quando viene usato.'
+add-block-click: Clicca per creare
+add-area-title: 'Trigger ad area'
+add-area-text:
+- ' {letters}Seleziona un''area; esegue'
+- ' {letters}le sue azioni quando un'
+- ' {letters}giocatore vi entra.'
+add-area-click: Clicca per creare
+triggers-name: Trigger
+triggers-text:
+- Blocchi e aree che eseguono azioni
+- quando i giocatori li usano.
+triggers-count: Trigger
+detail-title: '{primary}&lTRIGGER {letters_black}» {highlight}%trigger%'
+setting-kind: Impostazione del trigger
+header-block-text:
+- Esegue le sue azioni quando un
+- giocatore lo clicca o lo calpesta.
+header-area-text:
+- Esegue le sue azioni quando un
+- giocatore vi entra.
+actions-name: Azioni
+actions-text:
+- Le righe che esegue, ad es.
+- '{highlight}console: say hi{letters}.'
+- Ogni clic ne aggiunge una.
+actions-area-text:
+- Righe di interazione all''entrata.
+- Ogni clic ne aggiunge una.
+actions-click: Clicca per aggiungere un'azione
+leave-name: Azioni in uscita
+leave-text:
+- Righe di interazione quando un
+- giocatore esce.
+undo-name: Rimuovi l'ultima azione
+undo-leave-name: Rimuovi l'ultima azione in uscita
+undo-text:
+- Rimuove la riga più recente
+- dell'elenco.
+undo-last: Ultima
+undo-click: Clicca per rimuovere
+cooldown-text:
+- Tempo prima che lo stesso giocatore
+- lo riattivi.
+permission-text:
+- Chi può attivarlo. Vuoto
+- significa tutti.
+place-block-text:
+- Il blocco che controlla.
+- Selezionane un altro per spostarlo.
+place-area-text:
+- L'area che controlla.
+- Selezionala di nuovo per spostarla.
+place-click: Clicca per riselezionare
+delete-text:
+- Rimuove il trigger e
+- le sue azioni.
+wizard-block: 'Blocco del trigger'
+wizard-area: 'Area del trigger'

@@ -1,0 +1,7 @@
+# Testi predefiniti in italiano. Solo le chiavi con testo; il resto delle impostazioni viene dal registro.
+
+groups:
+- permission: exylialobby.join.vip
+  priority: 10
+  join: '{highlight}&l★ {letters}VIP {highlight}%player%{letters} è entrato nella lobby'
+  leave: ''

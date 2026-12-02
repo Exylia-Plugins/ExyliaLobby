@@ -1,0 +1,201 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Le impostazioni dei gadget che un admin regola. Tutto il resto è in
+# modules/gadgets/config.yml.
+
+title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Gadget"
+size: 36
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: FISHING_ROD
+    name: "<gradient:{primary}:{secondary_light}>Gadget</gradient>"
+    lore:
+      - "{letters_black}Impostazioni gadget"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}I giochi che i giocatori"
+      - " {letters}equipaggiano. Cooldown in secondi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Modulo{letters_black}: %gadgets_state%"
+      - ""
+      - "%gadgets_toggle%"
+    actions:
+      - 'exylialobby:module_toggle gadgets'
+
+  view-radius:
+    slot: 11
+    material: SPYGLASS
+    name: "{letters}Gadget {letters_black}▸ <gradient:{primary}:{secondary_light}>Raggio visivo</gradient>"
+    lore:
+      - "{letters_black}Impostazione gadget"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}I giocatori entro questi blocchi"
+      - " {letters}vedono vernice e trampolini."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Blocchi{letters_black}: %gadgets_view_radius%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %gadgets_view_radius_default%"
+      - ""
+      - "%gadgets_view_radius_click%"
+    actions:
+      - "exylialobby:setting gadgets view-radius"
+
+  gadgets-grapple-cooldown:
+    slot: 12
+    material: FISHING_ROD
+    name: "{letters}Gadget {letters_black}▸ <gradient:{primary}:{secondary_light}>Cooldown rampino</gradient>"
+    lore:
+      - "{letters_black}Impostazione gadget"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Secondi tra due usi."
+      - " {letters}Decimali ammessi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Attesa{letters_black}: %gadgets_gadgets_grapple_cooldown%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %gadgets_gadgets_grapple_cooldown_default%"
+      - ""
+      - "%gadgets_gadgets_grapple_cooldown_click%"
+    actions:
+      - "exylialobby:setting gadgets gadgets.grapple.cooldown"
+
+  gadgets-ender-cooldown:
+    slot: 14
+    material: ENDER_PEARL
+    name: "{letters}Gadget {letters_black}▸ <gradient:{primary}:{secondary_light}>Cooldown cavalcata ender</gradient>"
+    lore:
+      - "{letters_black}Impostazione gadget"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Secondi tra due usi."
+      - " {letters}Decimali ammessi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Attesa{letters_black}: %gadgets_gadgets_ender_cooldown%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %gadgets_gadgets_ender_cooldown_default%"
+      - ""
+      - "%gadgets_gadgets_ender_cooldown_click%"
+    actions:
+      - "exylialobby:setting gadgets gadgets.ender.cooldown"
+
+  gadgets-paint-cooldown:
+    slot: 15
+    material: BRUSH
+    name: "{letters}Gadget {letters_black}▸ <gradient:{primary}:{secondary_light}>Cooldown vernice</gradient>"
+    lore:
+      - "{letters_black}Impostazione gadget"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Secondi tra due usi."
+      - " {letters}Decimali ammessi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Attesa{letters_black}: %gadgets_gadgets_paint_cooldown%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %gadgets_gadgets_paint_cooldown_default%"
+      - ""
+      - "%gadgets_gadgets_paint_cooldown_click%"
+    actions:
+      - "exylialobby:setting gadgets gadgets.paint.cooldown"
+
+  gadgets-knockback-cooldown:
+    slot: 20
+    material: STICK
+    name: "{letters}Gadget {letters_black}▸ <gradient:{primary}:{secondary_light}>Cooldown contraccolpo</gradient>"
+    lore:
+      - "{letters_black}Impostazione gadget"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Secondi tra due usi."
+      - " {letters}Decimali ammessi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Attesa{letters_black}: %gadgets_gadgets_knockback_cooldown%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %gadgets_gadgets_knockback_cooldown_default%"
+      - ""
+      - "%gadgets_gadgets_knockback_cooldown_click%"
+    actions:
+      - "exylialobby:setting gadgets gadgets.knockback.cooldown"
+
+  gadgets-leap-cooldown:
+    slot: 21
+    material: FEATHER
+    name: "{letters}Gadget {letters_black}▸ <gradient:{primary}:{secondary_light}>Cooldown balzo</gradient>"
+    lore:
+      - "{letters_black}Impostazione gadget"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Secondi tra due usi."
+      - " {letters}Decimali ammessi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Attesa{letters_black}: %gadgets_gadgets_leap_cooldown%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %gadgets_gadgets_leap_cooldown_default%"
+      - ""
+      - "%gadgets_gadgets_leap_cooldown_click%"
+    actions:
+      - "exylialobby:setting gadgets gadgets.leap.cooldown"
+
+  gadgets-snowball-cooldown:
+    slot: 23
+    material: SNOWBALL
+    name: "{letters}Gadget {letters_black}▸ <gradient:{primary}:{secondary_light}>Cooldown palla di neve</gradient>"
+    lore:
+      - "{letters_black}Impostazione gadget"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Secondi tra due usi."
+      - " {letters}Decimali ammessi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Attesa{letters_black}: %gadgets_gadgets_snowball_cooldown%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %gadgets_gadgets_snowball_cooldown_default%"
+      - ""
+      - "%gadgets_gadgets_snowball_cooldown_click%"
+    actions:
+      - "exylialobby:setting gadgets gadgets.snowball.cooldown"
+
+  gadgets-trampoline-cooldown:
+    slot: 24
+    material: SLIME_BALL
+    name: "{letters}Gadget {letters_black}▸ <gradient:{primary}:{secondary_light}>Cooldown trampolino</gradient>"
+    lore:
+      - "{letters_black}Impostazione gadget"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Secondi tra due usi."
+      - " {letters}Decimali ammessi."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Attesa{letters_black}: %gadgets_gadgets_trampoline_cooldown%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %gadgets_gadgets_trampoline_cooldown_default%"
+      - ""
+      - "%gadgets_gadgets_trampoline_cooldown_click%"
+    actions:
+      - "exylialobby:setting gadgets gadgets.trampoline.cooldown"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>%back_name%</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - 'exylialobby:settings_back gadgets'

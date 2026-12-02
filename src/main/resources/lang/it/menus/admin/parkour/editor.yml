@@ -1,0 +1,207 @@
+menu-version: 5
+# NON MODIFICARE — RIGENERATO A OGNI AVVIO.
+#
+# Un percorso parkour: dove inizia, i passaggi, dove finisce e come viene giudicato.
+
+title: '{primary}&lPARKOUR {letters_black}» {highlight}%course_id%'
+size: 36
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: FEATHER
+    name: "{letters}Percorso {letters_black}▸ <gradient:{primary}:{secondary_light}>%course_name%</gradient>"
+    lore:
+      - "{letters_black}Percorso"
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:check} {letters}Stato{letters_black}: %course_state%"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %enabled%"
+
+  start:
+    slot: 11
+    material: LIME_BED
+    name: "{letters}Percorso {letters_black}▸ <gradient:{success}:{success_light}>Partenza</gradient>"
+    lore:
+      - "{letters_black}Impostazione del percorso"
+      - ""
+      - "{success}✎ Informazioni"
+      - " {letters}Dove inizia una corsa: mettiti"
+      - " {letters}lì e fai {highlight}clic da accovacciato{letters}."
+      - ""
+      - "{success}✦ Stato"
+      - "  {letters_black}· {info}{icon:compass} {letters}Partenza{letters_black}: %start_state%"
+      - ""
+      - "{success}{icon:click} Clicca per iniziare"
+    actions:
+      - 'exylialobby:parkour_edit start %course_id%'
+
+  checkpoint:
+    slot: 12
+    material: LIGHT_WEIGHTED_PRESSURE_PLATE
+    name: "{letters}Percorso {letters_black}▸ <gradient:{success}:{success_light}>Aggiungi checkpoint</gradient>"
+    lore:
+      - "{letters_black}Impostazione del percorso"
+      - ""
+      - "{success}✎ Informazioni"
+      - " {letters}Mettiti sopra e fai {highlight}clic da accovacciato{letters}."
+      - " {letters}I corridori li raggiungono in ordine."
+      - ""
+      - "{success}✦ Stato"
+      - "  {letters_black}· {info}{icon:check} {letters}Checkpoint{letters_black}: {info}%checkpoints%"
+      - ""
+      - "{success}{icon:click} Clicca per iniziare"
+    actions:
+      - 'exylialobby:parkour_edit checkpoint %course_id%'
+
+  finish:
+    slot: 14
+    material: WHITE_BANNER
+    name: "{letters}Percorso {letters_black}▸ <gradient:{success}:{success_light}>Arrivo</gradient>"
+    lore:
+      - "{letters_black}Impostazione del percorso"
+      - ""
+      - "{success}✎ Informazioni"
+      - " {letters}Dove finisce una corsa: mettiti"
+      - " {letters}lì e fai {highlight}clic da accovacciato{letters}."
+      - ""
+      - "{success}✦ Stato"
+      - "  {letters_black}· {info}{icon:star} {letters}Arrivo{letters_black}: %finish_state%"
+      - ""
+      - "{success}{icon:click} Clicca per iniziare"
+    actions:
+      - 'exylialobby:parkour_edit finish %course_id%'
+
+  kill:
+    slot: 15
+    material: MAGMA_BLOCK
+    name: "{letters}Percorso {letters_black}▸ <gradient:{primary}:{secondary_light}>Blocchi letali</gradient>"
+    lore:
+      - "{letters_black}Impostazione del percorso"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Clicca i blocchi: ogni tipo rimanda"
+      - " {letters}i corridori indietro. {highlight}Clic da accovacciato{letters} termina."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:barrier} {letters}Blocchi{letters_black}: {info}%kills%"
+      - ""
+      - "{primary}{icon:click} Clicca per iniziare"
+    actions:
+      - 'exylialobby:parkour_edit kill %course_id%'
+
+  medals:
+    slot: 20
+    material: GOLD_INGOT
+    name: "{letters}Percorso {letters_black}▸ <gradient:{primary}:{secondary_light}>Medaglie</gradient>"
+    lore:
+      - "{letters_black}Impostazione del percorso"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Tempi obiettivo in secondi per"
+      - " {letters}oro, argento e bronzo."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:gold} {letters}Obiettivi{letters_black}: {info}%medals%"
+      - ""
+      - "{primary}{icon:click} Clicca per modificare"
+    actions:
+      - 'exylialobby:parkour_edit medals %course_id%'
+
+  difficulty:
+    slot: 21
+    material: NETHER_STAR
+    name: "{letters}Percorso {letters_black}▸ <gradient:{primary}:{secondary_light}>Difficoltà</gradient>"
+    lore:
+      - "{letters_black}Impostazione del percorso"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}L'etichetta mostrata sulla scheda."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:crit} {letters}Difficoltà{letters_black}: {info}%difficulty%"
+      - ""
+      - "{primary}{icon:click} Clicca per modificare"
+    actions:
+      - 'exylialobby:parkour_edit difficulty %course_id%'
+
+  rewards:
+    slot: 23
+    material: CHEST
+    name: "{letters}Percorso {letters_black}▸ <gradient:{primary}:{secondary_light}>Ricompense</gradient>"
+    lore:
+      - "{letters_black}Impostazione del percorso"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Ricompense per il primo arrivo e"
+      - " {letters}le ripetizioni, tempo minimo e limiti."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:book} {letters}Si modifica nel file dei percorsi"
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+    actions:
+      - 'exylialobby:parkour_edit rewards %course_id%'
+
+  enabled:
+    slot: 24
+    material: LEVER
+    name: "{letters}Percorso {letters_black}▸ <gradient:{primary}:{secondary_light}>Attivo</gradient>"
+    lore:
+      - "{letters_black}Impostazione del percorso"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Se è disattivo, nessuno può avviarlo."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %enabled%"
+      - ""
+      - "{primary}{icon:click} Clicca per attivare o disattivare"
+    actions:
+      - 'exylialobby:parkour_edit enabled %course_id%'
+
+  board:
+    slot: 27
+    material: OAK_SIGN
+    name: "{letters}Percorso {letters_black}▸ <gradient:{info}:{info_light}>Tabellone</gradient>"
+    lore:
+      - "{letters_black}Ologramma"
+      - ""
+      - "{info}✎ Informazioni"
+      - " {letters}Un ologramma con la classifica"
+      - " {letters}di questo percorso sopra un blocco."
+      - ""
+      - "{info}{icon:click} Clicca per iniziare"
+    actions:
+      - 'exylialobby:parkour_edit board %course_id%'
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>Percorsi</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - 'exylialobby:parkour_edit back %course_id%'
+
+  delete:
+    slot: 35
+    material: TNT
+    name: "{letters}Percorso {letters_black}▸ <gradient:{error}:{error_light}>Elimina</gradient>"
+    lore:
+      - "{letters_black}Zona pericolosa"
+      - ""
+      - "{error}✎ Informazioni"
+      - " {letters}Rimuove il percorso e le sue"
+      - " {letters}impostazioni. I tempi restano."
+      - ""
+      - "{error}{icon:click} Clicca per eliminare"
+      - "{letters_black}Ti verrà chiesta conferma."
+    actions:
+      - 'exylialobby:parkour_edit delete %course_id%'

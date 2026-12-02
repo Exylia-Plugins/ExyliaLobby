@@ -1,0 +1,125 @@
+# NON MODIFICARE — RIGENERATO A OGNI AVVIO.
+#
+# Le impostazioni di movimento che un admin regola. Tutto il resto è in
+# modules/movement/config.yml.
+
+title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Movimento"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: RABBIT_FOOT
+    name: "<gradient:{primary}:{secondary_light}>Movimento</gradient>"
+    lore:
+      - "{letters_black}Impostazioni di movimento"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Doppio salto: quanto lontano"
+      - " {letters}lancia e quanto spesso."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Modulo{letters_black}: %movement_state%"
+      - ""
+      - "%movement_toggle%"
+    actions:
+      - 'exylialobby:module_toggle movement'
+
+  double-jump-enabled:
+    slot: 11
+    material: FEATHER
+    name: "{letters}Movimento {letters_black}▸ <gradient:{primary}:{secondary_light}>Doppio salto</gradient>"
+    lore:
+      - "{letters_black}Impostazione di movimento"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Premi di nuovo salta in aria"
+      - " {letters}per saltare una seconda volta."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %movement_double_jump_enabled%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %movement_double_jump_enabled_default%"
+      - ""
+      - "%movement_double_jump_enabled_click%"
+    actions:
+      - "exylialobby:setting movement double-jump.enabled"
+
+  double-jump-forward:
+    slot: 12
+    material: ARROW
+    name: "{letters}Movimento {letters_black}▸ <gradient:{primary}:{secondary_light}>Spinta in avanti</gradient>"
+    lore:
+      - "{letters_black}Impostazione di movimento"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Spinta orizzontale, nella"
+      - " {letters}direzione in cui guarda il giocatore."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Spinta{letters_black}: %movement_double_jump_forward%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %movement_double_jump_forward_default%"
+      - ""
+      - "%movement_double_jump_forward_click%"
+    actions:
+      - "exylialobby:setting movement double-jump.forward"
+
+  double-jump-vertical:
+    slot: 14
+    material: SLIME_BALL
+    name: "{letters}Movimento {letters_black}▸ <gradient:{primary}:{secondary_light}>Spinta verso l'alto</gradient>"
+    lore:
+      - "{letters_black}Impostazione di movimento"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Quanto in alto il secondo salto"
+      - " {letters}lancia il giocatore."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Spinta{letters_black}: %movement_double_jump_vertical%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %movement_double_jump_vertical_default%"
+      - ""
+      - "%movement_double_jump_vertical_click%"
+    actions:
+      - "exylialobby:setting movement double-jump.vertical"
+
+  double-jump-cooldown:
+    slot: 15
+    material: CLOCK
+    name: "{letters}Movimento {letters_black}▸ <gradient:{primary}:{secondary_light}>Cooldown</gradient>"
+    lore:
+      - "{letters_black}Impostazione di movimento"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Tempo prima che lo stesso giocatore"
+      - " {letters}possa saltare di nuovo."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Attesa{letters_black}: %movement_double_jump_cooldown%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %movement_double_jump_cooldown_default%"
+      - ""
+      - "%movement_double_jump_cooldown_click%"
+    actions:
+      - "exylialobby:setting movement double-jump.cooldown"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>%back_name%</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - 'exylialobby:settings_back movement'

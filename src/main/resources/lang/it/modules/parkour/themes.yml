@@ -1,0 +1,15 @@
+# Testi predefiniti in italiano. Solo le chiavi con testo; le altre impostazioni arrivano dal registro.
+
+themes:
+  stone-ruins:
+    name: Rovine di pietra
+  end:
+    name: <gradient:{secondary}:{secondary_light}>L'End</gradient>
+  frozen-peaks:
+    name: <gradient:{info}:{info_light}>Vette ghiacciate</gradient>
+  ocean:
+    name: <gradient:{info}:{success_light}>Oceano</gradient>
+  sky-gardens:
+    name: <gradient:{success}:{success_light}>Giardini del cielo</gradient>
+  deep-dark:
+    name: <gradient:{primary}:{secondary_light}>Oscurità profonda</gradient>

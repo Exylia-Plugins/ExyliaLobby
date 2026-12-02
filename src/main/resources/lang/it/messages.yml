@@ -1,0 +1,69 @@
+# Wird als %prefix% vor die Chatzeilen dieses Plugins gesetzt
+prefix: '{primary}&lLOBBY {letters_black}•<reset>'
+
+# Un comando o un pulsante di un modulo disattivo. %module% è il suo nome.
+module-off: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {letters}Il modulo {highlight}%module%{letters} è disattivo.'
+modules:
+  'on': '{success}{icon:on} Attivo'
+  'off': '{error}{icon:off} Disattivo'
+
+  # Lo stato mostrato sulla carta di un modulo
+  # Il modulo attende un altro modulo disattivo. %required% lo indica.
+  blocked: '{warning}{icon:warning} Richiede %required%'
+
+  # Inviato dopo aver cambiato un modulo dalla schermata Moduli
+  switched-on: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Il modulo {highlight}%module%{letters} ora è {success}attivo{letters}.'
+  switched-off: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Il modulo {highlight}%module%{letters} ora è {error}disattivo{letters}.'
+
+  # Inviato quando un modulo non può avviarsi perché %required% è disattivo o mancante
+  blocked-by: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {letters}Il modulo {highlight}%module%{letters} richiede prima {warning}%required%{letters}.'
+
+  # Il modulo non è riuscito ad avviarsi; la console ne indica il motivo
+  failed: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Il modulo {highlight}%module%{error} non si è avviato. Controlla la console.'
+
+  # Disattivando questo, vengono disattivati anche questi. %modules% li elenca.
+  dependants: '{letters_black}Disattiva anche: %modules%'
+
+  # /lobbyadmin module con uno stato che non è né on né off
+  usage: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {letters}Usa {highlight}/lobbyadmin module {letters_black}id{highlight} on{letters} o {highlight}off{letters}.'
+
+  # /lobbyadmin module con un id che nessun modulo possiede. %id% è quanto scritto, %modules% gli id.
+  unknown: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Nessun modulo si chiama {highlight}%id%{error}. {letters}Id: {letters_black}%modules%'
+areas:
+  # Mostrato quando un admin salva un'area della lobby dalla sua selezione
+  box-saved: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Area della lobby {highlight}%area%{letters} salvata.'
+  box-removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Area della lobby {highlight}%area%{letters} rimossa.'
+  no-selection: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Seleziona prima due angoli.'
+  world-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Il mondo {highlight}%world%{letters} ora è una lobby.'
+  world-removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Il mondo {highlight}%world%{letters} non è più una lobby.'
+admin:
+  module-title: '{primary}&lLOBBY {letters_black}» {highlight}%module%'
+  module-kind: Modulo della lobby
+  information: Informazioni
+  status: Stato
+  state: Stato
+  turn-on: Clicca per attivare
+  turn-off: Clicca per disattivare
+  off-text:
+  - Attiva il modulo per
+  - configurarlo.
+  file-only:
+  - 'Si configura nel suo file:'
+  - '{highlight}%file%'
+  open: Clicca per aprire
+  configure: Clicca per configurare
+  change: Clicca per cambiare
+  settings-name: Impostazioni
+  settings-kind: Impostazioni del modulo
+  settings-text:
+  - I valori che regoli a
+  - server in esecuzione.
+  back: Clicca per tornare indietro
+  modules-name: Moduli
+  delete-name: Elimina
+  delete-kind: Zona pericolosa
+  delete-click: Clicca per eliminare
+  confirm-note: Ti verrà chiesta conferma.
+  teleport-name: Teletrasporto
+  teleport-kind: Test
+  teleport-click: Clicca per teletrasportarti

@@ -1,0 +1,373 @@
+# /parkour senza altri argomenti. %courses% elenca i percorsi, %command% è il comando.
+usage: '%prefix% {letters}Percorsi: %courses%{letters}. Gioca con {highlight}/%command% <course>{letters} o {highlight}/%command% endless{letters}.'
+unknown-course: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Non esiste un percorso chiamato {highlight}%course%{error}.'
+course-closed: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}{highlight}%course%{error} è chiuso al momento.'
+mode-off: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Questa modalità è disattivata.'
+
+# Una modalità infinita senza area configurata
+no-area: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Il parkour infinito non ha ancora un''area. Chiedi aiuto a un admin.'
+not-running: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Non sei in nessun parkour.'
+
+# Hai terminato una corsa con /parkour leave o con l'item per uscire
+left: '%prefix% {letters}Hai lasciato il parkour.'
+
+# /parkour <percorso o modalità> lontano dalla lobby o mentre un'altra attività (uno scontro) ti trattiene
+not-in-lobby: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Il parkour si può avviare solo nella lobby.'
+busy: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Termina ciò che stai facendo prima di avviare un parkour.'
+
+# Corse di un percorso. %course% è il nome, %time% il tempo finora, %checkpoint%/%total% i progressi.
+start-title: '{primary}&l%course%'
+start-subtitle: '{letters}Via!'
+checkpoint-title: '{info}%checkpoint%{letters_black}/{info}%total%'
+
+# %delta% è una delle righe di differenza qui sotto: verde se sei davanti al tuo record, rosso se sei dietro.
+checkpoint-subtitle: '{letters}%time% %delta%'
+delta-ahead: '{success}%delta%'
+delta-behind: '{error}%delta%'
+boss-bar: '{primary}%course% {letters_black}» {info}%time%'
+
+# Il traguardo è stato raggiunto senza tutti i checkpoint
+missed-checkpoint: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Hai saltato un checkpoint. Raggiungili tutti prima del traguardo.'
+time-up: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Il tempo è scaduto su {highlight}%course%{error}.'
+
+# Un traguardo sotto il tempo minimo del percorso
+too-fast: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Quel traguardo è stato più veloce di quanto consenta questo percorso, quindi non conta.'
+
+# Righe di chat dopo un traguardo. %medal% è una riga di medaglia qui sotto o vuota, %rank% la posizione in classifica.
+finished:
+- ''
+- '  {primary}&l%course% {letters_black}» {success}Completato'
+- '  {letters_black}· {letters}Tempo{letters_black}: {info}%time% %record%'
+- '  {letters_black}· {letters}Migliore{letters_black}: {highlight}%best% {letters_black}(#%rank%) %medal%'
+- ''
+new-record: '{success}Nuovo record!'
+no-record: ''
+medal-gold: '{highlight}Medaglia d''oro'
+medal-silver: '{letters}Medaglia d''argento'
+medal-bronze: '{warning}Medaglia di bronzo'
+
+# Ancora nessuna posizione in una classifica
+unranked: —
+
+# Il database non si è potuto leggere o scrivere, quindi un traguardo o un risultato non è stato salvato
+not-saved: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Al momento non è stato possibile salvare il tuo risultato. Riprova tra poco.'
+
+# Modalità infinite. %mode% è un nome di modalità qui sotto, %score% i salti, %left% il tempo rimasto di uno sprint.
+endless-name: Infinito
+sprint-name: Sprint
+daily-name: Giornaliero
+endless-boss-bar: '{primary}%mode% {letters_black}» {info}%score% {letters}salti {letters_black}· {info}%time%'
+sprint-boss-bar: '{primary}%mode% {letters_black}» {info}%score% {letters}salti {letters_black}· {warning}%left%'
+
+# Mostrato quando il percorso cambia tema. %theme% è il nome del tema.
+theme-title: '%theme%'
+milestone-title: '{highlight}&l%score%'
+milestone-subtitle: '{letters}salti di fila'
+
+# Righe di chat quando finisce una corsa infinita. %retry% è il pulsante per riprovare qui sotto.
+endless-ended:
+- ''
+- '  {primary}&l%mode% {letters_black}» {letters}Corsa terminata'
+- '  {letters_black}· {letters}Punti{letters_black}: {info}%score% {letters_black}in {info}%time% %record%'
+- '  {letters_black}· {letters}Migliore{letters_black}: {highlight}%best% {letters_black}(#%rank%)'
+- '  %retry%'
+- ''
+retry: <click:run_command:'/%command% %mode_id%'><hover:show_text:'{letters}Inizia una nuova partita'>{success}&l[↻ RIPROVA]</hover></click>
+
+# Una corsa terminata per qualcosa di non consentito. %reason% è uno dei motivi qui sotto.
+cheated: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Corsa terminata: %reason%.'
+reasons:
+  flight: volo
+  elytra: planata
+  riptide: tridente con propulsione
+  pearl: perla di Ender
+  vehicle: cavalcare o guidare
+  game-mode: modalità di gioco cambiata
+  teleport: teletrasporto
+  unconfirmed: impossibile confermare un salto
+
+# I tuoi tempi di un percorso sono stati cancellati
+time-reset: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}I tuoi tempi su {highlight}%course%{letters} sono stati azzerati.'
+
+# Comandi staff sotto /lobbyadmin parkour. %course% è l'id.
+course-created: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Percorso {highlight}%course%{letters} creato.'
+course-exists: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Esiste già un percorso chiamato {highlight}%course%{error}.'
+start-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Partenza di {highlight}%course%{letters} impostata.'
+checkpoint-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Checkpoint {highlight}%checkpoint%{letters} di {highlight}%course%{letters} aggiunto.'
+finish-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Traguardo di {highlight}%course%{letters} impostato.'
+course-deleted: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Percorso {highlight}%course%{letters} eliminato.'
+wrong-world: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}{highlight}%course%{error} si trova nel mondo {highlight}%world%{error}. Imposta i luoghi lì.'
+
+# L'etichetta sopra il raggio del prossimo checkpoint. %checkpoint%/%total% il checkpoint, %distance% distanza in metri.
+beacon-label: '{letters}Checkpoint {info}%checkpoint%{letters_black}/{info}%total% {letters_black}· {info}%distance% m'
+
+# Le procedure guidate: cosa mostrano sullo schermo e cosa chiedono.
+wizard:
+  course: '{primary}&lNUOVO PERCORSO {muted}%course%'
+  stand: '{warning}➥ {highlight}%step%{letters}: mettiti lì e fai {highlight}Shift + clic{letters}.'
+  more: Aggiungere il checkpoint %checkpoint%? Rispondi no per impostare il traguardo.
+  start: Partenza del percorso
+  checkpoint: Checkpoint
+  finish: Traguardo del percorso
+  kill: Blocco mortale
+  board: Classifica
+  area: Area infinita
+  area-start: Partenza infinita
+
+# Gli item che porta un corridore: tornare all'ultimo checkpoint, ricominciare, uscire.
+items:
+  checkpoint:
+    icon: LIGHT_WEIGHTED_PRESSURE_PLATE
+    name: '{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Checkpoint</gradient>'
+    lore:
+    - '{letters_black}Item di corsa'
+    - ''
+    - '{primary}{icon:click} Clicca per tornare'
+    - '{letters_black}All''ultimo checkpoint raggiunto.'
+  restart:
+    icon: CLOCK
+    name: '{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Riavvia</gradient>'
+    lore:
+    - '{letters_black}Item di corsa'
+    - ''
+    - '{primary}{icon:click} Clicca per riavviare'
+    - '{letters_black}Una nuova corsa dalla partenza.'
+  leave:
+    icon: BARRIER
+    name: '{letters}Parkour {letters_black}▸ <gradient:{error}:{error_light}>Esci</gradient>'
+    lore:
+    - '{letters_black}Item di corsa'
+    - ''
+    - '{error}{icon:click} Clicca per uscire'
+    - '{letters_black}Termina la corsa senza salvare.'
+
+# Classifiche in chat e strumenti staff.
+tools:
+  # %board% è l'id della classifica.
+  top-title: '%prefix% {primary}&l%board% {letters_black}» {letters}Top'
+
+  # %place%, %name% e %value% di una riga.
+  top-line: '  {highlight}#%place% {letters_black}· {letters}%name% {letters_black}· {info}%value%'
+  top-empty: '%prefix% {letters}In questa classifica non c''è ancora nessuno.'
+  unknown-board: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Non esiste una classifica chiamata {highlight}%board%{error}.'
+
+  # Righe dell'ologramma della classifica: un titolo e una riga per posizione (fino a 10).
+  board-title: '{primary}&l%board%'
+  board-line: '{highlight}#%place% {letters}%name% {letters_black}· {info}%value%'
+  board-empty: '{letters_black}Ancora nessuno'
+  board-placed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Classifica {highlight}%board%{letters} posizionata.'
+  kill-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}{highlight}%block%{letters} ora riporta alla partenza i corridori di {highlight}%course%{letters}.'
+  medals-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Medaglie di {highlight}%course%{letters} impostate.'
+
+  # Domanda prima di eliminare un percorso. %course% è l'id.
+  confirm-delete: 'Eliminare %course% e le sue impostazioni? I tempi salvati restano nel database.'
+
+  # Chiede il nome dell'area.
+  prompt-area: Nome dell'area
+  area-saved: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Area infinita {highlight}%area%{letters} salvata.'
+# Karten des Menüs: Datenzeilen, Untertitel, Nachrichten und Status. %tone% und %light% sind die Farben der Karte.
+screens:
+  'on': '{success}{icon:on} Attivo'
+  'off': '{error}{icon:off} Disattivo'
+
+  # Ein Wert, den es noch nicht gibt: keine Bestzeit, kein Platz.
+  none: '{muted}Non ancora'
+
+  # Untertitel der Karten. Ein abgeschlossener Kurs gehört dir, daher der Erfolgston.
+  subtitle-course: '{letters_black}Percorso'
+  subtitle-course-done: '{success}Percorso · completato'
+  subtitle-endless: '{letters_black}Modalità infinita'
+  subtitle-sprint: '{letters_black}Modalità sprint'
+  subtitle-daily: '{letters_black}Modalità giornaliera'
+  subtitle-top: '{letters_black}Classifica · %board%'
+
+  # Kartennamen: %subject% ist der Kurs oder Modus; der Verlauf umhüllt einfache Namen mit dem Ton der Karte.
+  name-course: '{letters}Percorso {letters_black}▸ %subject%'
+  name-mode: '{letters}Modalità {letters_black}▸ %subject%'
+  name-row: '{letters}#%place% {letters_black}▸ %subject%'
+  gradient: <gradient:%tone%:%light%>%subject%</gradient>
+  label-rank: Posizione
+  back-list: Percorsi
+  label-today: La tua posizione oggi
+
+  # Die Abschnittsbeschriftungen einer Karte.
+  label-info: '%tone%✎ Informazioni'
+  label-status: '%tone%✦ Stato'
+
+  # Was ein Kurs oder Modus ist, in ein bis zwei Zeilen. <nl> trennt Zeilen. %seconds% ist die Dauer eines Sprints.
+  about-course: ' {letters}Parti, raggiungi ogni checkpoint<nl> {letters}e {highlight}arriva al traguardo {letters}più in fretta che puoi.'
+  about-endless: ' {letters}Inizia facile e diventa {highlight}difficile<nl> {letters}più salti lontano.'
+  about-sprint: ' {letters}Un percorso rapido e piatto. {highlight}%seconds%s{letters},<nl> {letters}ogni sosta dà {success}+%bonus%s{letters}.'
+  about-daily: ' {letters}Oggi: {highlight}%twist%{letters}. Stesso<nl> {letters}percorso per tutti, una classifica.'
+
+  # Datenzeilen: %value% ist der Wert.
+  stat-difficulty: '  {letters_black}· {warning}{icon:star} {letters}Difficoltà{letters_black}: {warning}%value%'
+  stat-best: '  {letters_black}· {info}{icon:clock} {letters}Record{letters_black}: {info}%value%'
+  stat-score: '  {letters_black}· {info}{icon:star} {letters}Record{letters_black}: {info}%value%'
+  stat-medal: '  {letters_black}· {highlight}{icon:gold} {letters}Medaglia{letters_black}: %value%'
+  stat-rank: '  {letters_black}· {highlight}{icon:star} {letters}%label%{letters_black}: {highlight}%value%'
+  stat-finishes: '  {letters_black}· {success}{icon:book} {letters}Traguardi{letters_black}: {success}%value%'
+  stat-checkpoints: '  {letters_black}· {info}{icon:info} {letters}Checkpoint{letters_black}: {info}%value%'
+
+  # Die Klickzeilen einer Listenkarte (erst ein Kurs, dann ein Modus).
+  click-course: '%tone%{icon:click} Clic sinistro {letters_black}· {letters}gioca<nl>%tone%{icon:right_click} Clic destro {letters_black}· {letters}dettagli<nl>{letters_black}Giocare ti porta alla partenza.'
+  click-mode: '%tone%{icon:click} Clic sinistro {letters_black}· {letters}gioca<nl>%tone%{icon:right_click} Clic destro {letters_black}· {letters}classifica<nl>{letters_black}Giocare ti porta nella sua area.'
+
+  # Deine Zwischenzeiten im Detailbildschirm eines Kurses: eine Zeile pro Checkpoint, dann das Ziel gegen die Goldmedaille.
+  splits-none: ' {letters_black}Completa il percorso per salvare i parziali.'
+  split-line: '  {letters_black}· {info}{icon:clock} {letters}Checkpoint %number%{letters_black}: {info}%time%'
+  split-more: '  {letters_black}· {letters_black}e altri %more%'
+  split-finish: '  {letters_black}· {highlight}{icon:clock} {letters}Traguardo{letters_black}: {info}%time% %medal%'
+  split-gold: '  {letters_black}· {highlight}{icon:gold} {letters}Oro{letters_black}: {warning}%time% {letters_black}(%delta%{letters_black})'
+
+  # Namen der Zeiträume eines Rankings.
+  periods:
+    all: Totale
+    monthly: Mensile
+    weekly: Settimanale
+    daily: Giornaliera
+
+  # Frage vor dem Löschen deiner Zeiten. %course% ist sein Name.
+  confirm-reset: 'Eliminare i tuoi tempi in %course%? Le tue posizioni nelle classifiche verranno rimosse.'
+
+  # Staff-Bildschirme.
+  prompt-course: Nome del percorso
+  prompt-difficulty: Difficoltà (Facile, Media, Difficile...)
+  prompt-gold: Tempo della medaglia d'oro in secondi (0 per nessuna)
+  prompt-silver: Tempo della medaglia d'argento in secondi (0 per nessuna)
+  prompt-bronze: Tempo della medaglia di bronzo in secondi (0 per nessuna)
+  prompt-area: Nome dell'area
+  confirm-delete-area: 'Eliminare l''area infinita %area%?'
+  area-deleted: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Area infinita {highlight}%area%{letters} eliminata.'
+  theme-toggled: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Tema {highlight}%theme%{letters}: %state%{letters}.'
+  difficulty-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Difficoltà di {highlight}%course%{letters} impostata su {highlight}%difficulty%{letters}.'
+  enabled-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Percorso {highlight}%course%{letters}: %state%{letters}.'
+  not-ready: '{error}Servono partenza e traguardo'
+  ready: '{success}Pronto per giocare'
+  placed: '{success}Impostato'
+  not-placed: '{error}Non impostato'
+  no-courses: '{muted}Nessun altro percorso'
+  no-areas: '{muted}Nessun''altra area'
+
+# Die Staff-Bildschirme von /lobbyadmin: Listen von Kursen, Bereichen und Themes.
+staff:
+  title-courses: Percorsi
+  kind-course: Percorso
+  title-areas: Aree infinite
+  kind-area: Area
+  title-themes: Temi
+  kind-theme: Tema
+
+  # Untertitel der Zeilen.
+  subtitle-course-ready: Percorso · pronto
+  subtitle-course-setup: Percorso · da configurare
+  subtitle-area: Area infinita
+  subtitle-theme: Tema infinito
+
+  # Datenbeschriftungen der Zeilen.
+  label-difficulty: Difficoltà
+  label-checkpoints: Checkpoint
+  label-state: Stato
+  label-world: Mondo
+  label-start: Partenza
+  label-floor: Suolo
+  label-heading: Orientamento
+  headings:
+  - Est
+  - Sud
+  - Ovest
+  - Nord
+  hub-kind: Contenuti parkour
+  hub-courses-text:
+  - Percorsi giocati dai giocatori,
+  - con checkpoint e medaglie.
+  hub-areas-text:
+  - Le zone in cui vengono
+  - disegnate le corse infinite.
+  hub-themes-text:
+  - Le palette di blocchi con cui
+  - si disegnano i percorsi infiniti.
+
+  # Klickzeilen der Zeilen, eine pro Zeile.
+  # Die Hinzufügen-Buttons jeder Liste (Slots 45 und 46).
+  create-course:
+    title: Crea
+    text:
+    - ' {letters}Dagli un nome e imposta'
+    - ' {letters}partenza, checkpoint e traguardo.'
+    click: Clicca per iniziare
+  add-area:
+    title: Aggiungi
+    text:
+    - ' {letters}Dagli un nome, seleziona la sua'
+    - ' {letters}zona e mettiti alla partenza.'
+    click: Clicca per iniziare
+  edit-themes:
+    title: Modifica blocchi
+    text:
+    - ' {letters}I blocchi con cui ogni'
+    - ' {letters}tema disegna il suo percorso.'
+    click: Clicca per aprire
+  enable-themes:
+    title: Attiva tutti
+    text:
+    - ' {letters}Attiva tutti i temi.'
+    click: Clicca per attivare
+  title-area: '{primary}&lAREA {letters_black}» {highlight}%area%'
+  setting-kind-area: Impostazione area
+  area-header-text:
+  - La zona in cui vengono disegnate
+  - le corse infinite.
+  area-box-name: Zona
+  area-box-text:
+  - Selezionala di nuovo.
+  - La partenza non cambia.
+  area-box-click: Clicca per selezionare
+  area-start-name: Partenza
+  area-start-text:
+  - Mettiti alla partenza, rivolto verso
+  - la direzione di marcia, e fai {highlight}Shift + clic{letters}.
+  area-start-click: Clicca per impostare
+  area-delete-text:
+  - Rimuove l'area. I punteggi
+  - salvati vengono mantenuti.
+  title-theme: '{primary}&lTEMA {letters_black}» {highlight}%theme%'
+  setting-kind-theme: Impostazione tema
+  theme-header-text:
+  - I percorsi infiniti lo usano
+  - finché è attivo.
+  theme-blocks-name: Blocchi
+  theme-blocks-text:
+  - I blocchi con cui questo tema
+  - disegna il suo percorso.
+  theme-blocks-click: Clicca per aprire
+
+modes:
+  climb-name: 'Scalata'
+  hardcore-name: 'Hardcore'
+  subtitle-climb: '{letters_black}Modalità scalata'
+  subtitle-hardcore: '{letters_black}Modalità hardcore'
+  about-climb: ' {letters}Il percorso va solo {highlight}verso l''alto{letters}:<nl> {letters}gradini, scale e pilastri.'
+  about-hardcore: ' {letters}Ogni blocco si {highlight}sgretola<nl> {letters}sotto i tuoi piedi. Difficile fin<nl> {letters}dall''inizio, senza soste.'
+  start-title: '{primary}&l%mode%'
+  tagline-endless: '{letters}Diventa più difficile avanzando'
+  tagline-sprint: '{highlight}%seconds%s {letters_black}· {letters}le soste danno {success}+%bonus%s'
+  tagline-daily: '{letters}Oggi: {highlight}%twist% {letters_black}· %level%'
+  tagline-climb: '{letters}Solo verso l''alto, il più in alto possibile'
+  tagline-hardcore: '{error}Ogni blocco si sgretola'
+  sprint-gate: '{success}&l+%bonus%s'
+  level-rising: '{info}Da facile a estremo'
+  level-easy: '{success}Facile'
+  level-normal: '{info}Normale'
+  level-hard: '{warning}Difficile'
+  level-extreme: '{error}Estremo'
+  twists:
+    ice: 'Ghiaccio'
+    slime: 'Rimbalzi di slime'
+    posts: 'Pali'
+    climb: 'Scale'
+    crumble: 'Blocchi che si sgretolano'
+    neo: 'Salti neo'
+    head-hitter: 'Testate'
+    pillars: 'Pilastri'
+    momentum: 'Salti lunghi'

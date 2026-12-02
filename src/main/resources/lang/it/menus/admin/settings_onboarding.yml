@@ -1,0 +1,106 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Le impostazioni di onboarding che un admin regola. Tutto il resto è in
+# modules/onboarding/config.yml.
+
+title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Onboarding"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: FILLED_MAP
+    name: "<gradient:{primary}:{secondary_light}>Onboarding</gradient>"
+    lore:
+      - "{letters_black}Impostazioni onboarding"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Come i giocatori al primo accesso"
+      - " {letters}passano a ExyliaJourney."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Modulo{letters_black}: %onboarding_state%"
+      - ""
+      - "%onboarding_toggle%"
+    actions:
+      - 'exylialobby:module_toggle onboarding'
+
+  journey:
+    slot: 12
+    material: WRITTEN_BOOK
+    name: "{letters}Onboarding {letters_black}▸ <gradient:{primary}:{secondary_light}>Journey</gradient>"
+    lore:
+      - "{letters_black}Impostazione onboarding"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}L'id del journey di ExyliaJourney"
+      - " {letters}che accoglie i giocatori."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:book} {letters}Journey{letters_black}: %onboarding_journey%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %onboarding_journey_default%"
+      - ""
+      - "%onboarding_journey_click%"
+    actions:
+      - "exylialobby:setting onboarding journey"
+
+  first-join-only:
+    slot: 13
+    material: LIME_BED
+    name: "{letters}Onboarding {letters_black}▸ <gradient:{primary}:{secondary_light}>Solo primo accesso</gradient>"
+    lore:
+      - "{letters_black}Impostazione onboarding"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Solo chi entra per la prima"
+      - " {letters}volta. Disattivo vale per tutti."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %onboarding_first_join_only%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %onboarding_first_join_only_default%"
+      - ""
+      - "%onboarding_first_join_only_click%"
+    actions:
+      - "exylialobby:setting onboarding first-join-only"
+
+  delay:
+    slot: 14
+    material: CLOCK
+    name: "{letters}Onboarding {letters_black}▸ <gradient:{primary}:{secondary_light}>Ritardo</gradient>"
+    lore:
+      - "{letters_black}Impostazione onboarding"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Tempo dopo l'accesso prima"
+      - " {letters}che il journey parta."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Ritardo{letters_black}: %onboarding_delay%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %onboarding_delay_default%"
+      - ""
+      - "%onboarding_delay_click%"
+    actions:
+      - "exylialobby:setting onboarding delay"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>%back_name%</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - 'exylialobby:settings_back onboarding'

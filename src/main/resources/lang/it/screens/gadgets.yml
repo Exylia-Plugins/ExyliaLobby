@@ -1,0 +1,20 @@
+# Parole della schermata dei gadget (screens/gadgets.html), una per t="key". I colori come {info} funzionano qui; mantieni i %placeholders%. Le righe del tooltip sono divise da <nl>.
+title: '{primary}Gadget'
+subtitle: 'Scegli un giocattolo: va nella tua hotbar'
+equipped: 'equipaggiato'
+tooltip: '{info}%row_title%<nl>{letters}%row_text%<nl><nl>{letters_black}Cooldown {info}%row_cooldown%'
+state:
+  equipped: '● Equipaggiato'
+  locked: '● Bloccato'
+  owned: '● Disponibile'
+cooldown: 'Cooldown'
+cta:
+  put: 'Riponi'
+  locked: 'Bloccato'
+  equip: 'Equipaggia'
+empty:
+  title: 'Nessun gadget'
+  hint: 'Chiedi allo staff di attivarne qualcuno'
+'off': 'Riponi'
+hint: 'Passa sopra una carta per leggere cosa fa'
+close: 'Chiudi'

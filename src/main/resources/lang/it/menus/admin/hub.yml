@@ -1,0 +1,68 @@
+menu-version: 1
+# NON MODIFICARE — RIGENERATO A OGNI AVVIO.
+#
+# /lobbyadmin: l'hub Staff di ExyliaLobby.
+
+title: '{primary}&lLOBBY {letters_black}» {highlight}Admin'
+size: 27
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: NETHER_STAR
+    name: "<gradient:{primary}:{secondary_light}>ExyliaLobby</gradient>"
+    lore:
+      - "{letters_black}Gestione della lobby"
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {success}{icon:on} {letters}Moduli attivi{letters_black}: {success}%modules_on%{letters_black}/{info}%modules_total%"
+
+  modules:
+    slot: 12
+    material: COMMAND_BLOCK
+    name: "{letters}Lobby {letters_black}▸ <gradient:{primary}:{secondary_light}>Moduli</gradient>"
+    lore:
+      - "{letters_black}Sezione di setup"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Attiva o disattiva ogni parte"
+      - " {letters}della lobby, {highlight}in tempo reale{letters}."
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+    actions:
+      - 'exylialobby:admin_modules'
+
+  areas:
+    slot: 13
+    material: FILLED_MAP
+    name: "{letters}Lobby {letters_black}▸ <gradient:{primary}:{secondary_light}>Aree</gradient>"
+    lore:
+      - "{letters_black}Sezione di setup"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}I mondi e le zone in cui"
+      - " {letters}valgono le regole della lobby."
+      - ""
+      - "{primary}{icon:click} Clicca per aprire"
+    actions:
+      - 'exylialobby:admin_areas'
+
+  reload:
+    slot: 14
+    material: CLOCK
+    name: "{letters}Lobby {letters_black}▸ <gradient:{primary}:{secondary_light}>Ricarica</gradient>"
+    lore:
+      - "{letters_black}Manutenzione"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Rilegge ogni file dopo che"
+      - " {letters}l'hai modificato a mano."
+      - ""
+      - "{primary}{icon:click} Clicca per ricaricare"
+    actions:
+      - 'exylialobby:admin_reload'

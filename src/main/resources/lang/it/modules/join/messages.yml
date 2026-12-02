@@ -1,0 +1,59 @@
+# La riga che tutti vedono quando un giocatore entra. %player% è il suo nome. Vuoto non mostra nulla.
+join: '{letters_black}[{success}+{letters_black}] {letters}%player%'
+
+# La riga che tutti vedono quando un giocatore esce.
+leave: '{letters_black}[{error}-{letters_black}] {letters}%player%'
+
+# Sostituisce la riga di ingresso la prima volta che un giocatore entra. Vuoto usa quella normale.
+first-join: '{letters_black}[{success}+{letters_black}] {highlight}%player%{letters} è entrato per la prima volta.'
+
+# Mostrato al giocatore stesso poco dopo l''ingresso: un titolo e un breve suono.
+welcome:
+  # Testo grande al centro dello schermo. Rimuovilo per non mostrare nulla.
+  title:
+    # Supporta colori come {primary} e placeholder come %player_name%.
+    text: '{primary}&lBENVENUTO'
+    subtitle: '{letters}%player%'
+    # Legge anche una durata scritta: 30s, 1m30s.
+    fade-in: 0.3
+    # Secondi in cui è completamente visibile. 0 lo mantiene finché qualcosa non lo ferma.
+    # Legge anche una durata scritta: 30s, 1m30s.
+    stay: 2.5
+    fade-out: 0.6
+    # auto, seconds, tenths, hundredths, clock, full, compact o precise.
+    time-style: auto
+  # Un suono da riprodurre.
+  sound:
+    # ENTITY_PLAYER_LEVELUP o una chiave come minecraft:entity.player.levelup.
+    name: ENTITY_EXPERIENCE_ORB_PICKUP
+    # Sopra 1.0 non diventa più forte, arriva più lontano.
+    volume: 0.5
+    # Da 0.5 a 2.0.
+    pitch: 1.4
+    # MASTER, MUSIC, RECORDS, WEATHER, BLOCKS, HOSTILE, NEUTRAL, PLAYERS, AMBIENT o VOICE.
+    category: MASTER
+  action-bar:
+    text: ''
+    duration: 3.0
+    time-style: auto
+  boss-bar:
+    text: ''
+    colour: PURPLE
+    overlay: PROGRESS
+    count-up: 0.0
+    progress: 1.0
+    time-style: auto
+  particle:
+    name: ''
+    count: 1
+    spread: 0.0
+    speed: 0.0
+  firework:
+    colours: []
+    fades: []
+    shape: BALL
+    flicker: false
+    trail: false
+
+# Righe di chat inviate al giocatore poco dopo l'ingresso, una per riga. %player% è il suo nome.
+motd: []

@@ -1,0 +1,95 @@
+# Boss bar mentre il kit viene equipaggiato o tolto. %time% è il tempo rimanente.
+equip-bar: '{success}&lEQUIPAGGIO {letters_black}» {letters}Tieni la spada in mano {letters_black}({info}%time%{letters_black})'
+unequip-bar: '{error}&lUSCITA {letters_black}» {letters}Tieni la spada riposta {letters_black}({info}%time%{letters_black})'
+
+# Titoli: quando il kit inizia a essere equipaggiato e a equipaggiamento completato. Vuoto non ne mostra nessuno.
+equip-title: '{success}&lPVP'
+equip-subtitle: '{letters}Tieni la spada in mano per combattere'
+kit-on-title: '{success}&lSI COMBATTE'
+kit-on-subtitle: '{letters}Il tuo kit è equipaggiato'
+
+# Righe di chat. %time% è il tempo di combattimento rimanente; %victim%, %killer% e %streak% indicano lo scontro.
+equipped: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {success}Sei nello scontro.{letters} Solo chi ha la spada in mano può colpirti.'
+unequipped: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Sei uscito dallo scontro e hai ripreso le tue cose.'
+tagged: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Sei in combattimento ancora per {highlight}%time%{error}. Tieni la spada in mano.'
+no-permission: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Non puoi combattere nella lobby.'
+busy-elsewhere: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Non puoi combattere mentre fai altro.'
+killer: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Hai eliminato {highlight}%victim%{letters}. Serie {accent}%streak%{letters}.'
+victim: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {letters}Sei stato eliminato da {highlight}%killer%{letters}.'
+quit-killer: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%victim%{letters} è uscito durante lo scontro. Serie {accent}%streak%{letters}.'
+streak-reward: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {success}Ricompensa serie{letters} per {accent}%streak%{letters} uccisioni.'
+
+# La spada che tutti portano nella lobby: il suo nome e il lore della carta.
+sword-name: '{letters}PvP {letters_black}▸ <gradient:{error}:{error_light}>Spada</gradient>'
+sword-lore:
+- '{letters_black}PvP della lobby'
+- ''
+- '{error}✎ Informazioni'
+- ' {letters}Impugnala per combattere con'
+- ' {letters}chi fa lo stesso.'
+- ''
+- '{error}{icon:click} Impugna per combattere'
+- '{letters_black}Il kit si equipaggia dopo una breve attesa.'
+
+# L'ologramma della classifica. %rank%, %name% e %kills% riempiono ogni riga.
+board-title: '{primary}&lTOP UCCISIONI'
+board-row: '{highlight}%rank%. {letters}%name% {letters_black}· {info}%kills%'
+board-empty: '{muted}Nessuno ha ancora vinto uno scontro.'
+
+# Cosa restituisce un placeholder della classifica per una posizione ancora libera.
+top-empty: '-'
+
+# Schermata admin: le zone.
+list-title: PvP della lobby
+list-kind: Zona PvP
+subtitle-zone: Zona PvP
+label-place: Luogo
+label-size: Dimensione
+label-state: Stato
+state-set: '{success}{icon:on} Impostato'
+state-unset: '{warning}{icon:warning} Non impostato'
+add-zone-title: Nuova zona
+add-zone-text:
+- ' {letters}Crea una zona PvP: scegli un''area'
+- ' {letters}in cui si equipaggia il kit.'
+add-zone-click: Clicca per scegliere l'area
+zones-name: Zone
+zones-text:
+- ' {letters}Aree in cui il kit viene equipaggiato'
+- ' {letters}quando i giocatori entrano.'
+zones-count: Zone
+respawn-name: Punto di respawn
+respawn-text:
+- ' {letters}Dove riappare un giocatore eliminato:'
+- ' {letters}vai lì, guarda dove vuoi e'
+- ' {letters}fai {highlight}Shift + clic{letters}.'
+respawn-click: Clicca per impostarlo qui
+board-name: Classifica uccisioni
+board-text:
+- ' {letters}L''ologramma della classifica uccisioni.'
+- ' {letters}Clicca il blocco dove andrà.'
+board-click: Clicca per posizionare
+detail-title: Zona %zone%
+setting-kind: Impostazione PvP
+header-text:
+- ' {letters}Entrare equipaggia il kit;'
+- ' {letters}uscire lo toglie.'
+outline-name: Contorno
+outline-text:
+- ' {letters}Mostra i bordi dell''area per'
+- ' {letters}vedere dove finisce.'
+outline-click: Clicca per mostrare
+delete-text:
+- ' {letters}Rimuove questa zona. Chi è dentro'
+- ' {letters}mantiene il kit finché non'
+- ' {letters}esce.'
+
+# Cosa mostrano a schermo gli assistenti (testo semplice, senza colori).
+wizard-zone: Zona PvP
+wizard-respawn: Respawn PvP
+wizard-board: Classifica PvP
+added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} aggiunto.'
+removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} eliminato.'
+confirm-remove: 'Eliminare {highlight}%what%{letters}?'
+spawn-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Respawn PvP impostato dove ti trovavi.'
+board-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Ologramma della classifica posizionato sul blocco cliccato.'

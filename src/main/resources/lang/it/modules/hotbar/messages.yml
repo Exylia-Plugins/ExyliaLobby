@@ -1,0 +1,8 @@
+# Un pulsante premuto di nuovo troppo presto. %time% è il tempo rimanente.
+cooling: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Aspetta {highlight}%time%{warning} prima di usarlo di nuovo.'
+
+# Viene registrato una sola volta quando ExyliaPracticeCore gestisce la propria hotbar della lobby.
+practice-in-charge: 'ExyliaPracticeCore è installato: la sua hotbar della lobby ha la precedenza. Imposta ''force: true'' in modules/hotbar/config.yml per mostrare questa.'
+
+# Viene registrato una sola volta quando manca PacketEvents, quindi non si può mostrare nessuna hotbar.
+no-packets: 'PacketEvents non è installato: la hotbar della lobby ne ha bisogno e non viene mostrata.'

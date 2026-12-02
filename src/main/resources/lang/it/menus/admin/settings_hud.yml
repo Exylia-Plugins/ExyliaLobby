@@ -1,0 +1,105 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Le impostazioni HUD che un admin regola. Tutto il resto è in
+# modules/hud/config.yml.
+
+title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}HUD"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: NAME_TAG
+    name: "<gradient:{primary}:{secondary_light}>HUD</gradient>"
+    lore:
+      - "{letters_black}Impostazioni HUD"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Cosa vedono i giocatori a"
+      - " {letters}schermo nella lobby."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Modulo{letters_black}: %hud_state%"
+      - ""
+      - "%hud_toggle%"
+    actions:
+      - 'exylialobby:module_toggle hud'
+
+  tab-enabled:
+    slot: 12
+    material: PAPER
+    name: "{letters}HUD {letters_black}▸ <gradient:{primary}:{secondary_light}>Lista giocatori</gradient>"
+    lore:
+      - "{letters_black}Impostazione HUD"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Mostra intestazione e piè di"
+      - " {letters}pagina nella lista giocatori."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %hud_tab_enabled%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %hud_tab_enabled_default%"
+      - ""
+      - "%hud_tab_enabled_click%"
+    actions:
+      - "exylialobby:setting hud tab.enabled"
+
+  announcements-enabled:
+    slot: 13
+    material: BELL
+    name: "{letters}HUD {letters_black}▸ <gradient:{primary}:{secondary_light}>Annunci</gradient>"
+    lore:
+      - "{letters_black}Impostazione HUD"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Invia annunci in chat a"
+      - " {letters}intervalli regolari."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %hud_announcements_enabled%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %hud_announcements_enabled_default%"
+      - ""
+      - "%hud_announcements_enabled_click%"
+    actions:
+      - "exylialobby:setting hud announcements.enabled"
+
+  announcements-interval:
+    slot: 14
+    material: CLOCK
+    name: "{letters}HUD {letters_black}▸ <gradient:{primary}:{secondary_light}>Intervallo annunci</gradient>"
+    lore:
+      - "{letters_black}Impostazione HUD"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Tempo tra due annunci."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Ogni{letters_black}: %hud_announcements_interval%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %hud_announcements_interval_default%"
+      - ""
+      - "%hud_announcements_interval_click%"
+    actions:
+      - "exylialobby:setting hud announcements.interval"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>%back_name%</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - 'exylialobby:settings_back hud'

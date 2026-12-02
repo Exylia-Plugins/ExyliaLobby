@@ -1,0 +1,80 @@
+# Righe di chat in italiano. %gadget% è il nome del gadget, %time% il cooldown rimasto.
+cooling: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}%gadget%{warning} si sta ricaricando: {highlight}%time%{warning}.'
+no-permission: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Non hai ancora %gadget%{error}.'
+equipped: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%gadget%{letters} è nella tua hotbar.'
+put-away: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Hai riposto il tuo gadget.'
+unavailable: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Questo gadget non si può usare su questo server.'
+not-now: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Non puoi usare un gadget in questo momento.'
+
+# L'impostazione nella schermata delle impostazioni del giocatore.
+setting-category: Gadgets
+setting-category-text:
+- 'Giocattoli da usare nella lobby.'
+setting-name: I gadget hanno effetto su di me
+setting-description:
+- 'Se i gadget degli altri giocatori'
+- 'possono spingerti o colorare il tuo suolo.'
+
+# Parole sulle carte del menu dei gadget.
+kind: Gadget
+kind-equipped: Gadget · Equipaggiato
+kind-locked: Gadget · Bloccato
+label-cooldown: Cooldown
+label-needs: Richiede
+locked-note: Chiedi allo staff come sbloccarlo.
+click-equip: Clicca per equipaggiare
+click-equip-next: Va nella tua hotbar.
+click-put: Clicca per riporre
+click-put-next: Il tuo slot hotbar si libera.
+
+# Ogni gadget: il suo nome, una descrizione (fino a tre righe), il clic usato e cosa fa.
+cards:
+  grapple:
+    name: Rampino
+    text:
+    - 'Lancialo su un muro o a terra'
+    - 'e ti tira fino a lì.'
+    click: Clic destro
+    use: lancia e recupera
+  ender:
+    name: Viaggio Ender
+    text:
+    - 'Vola sulla tua perla per'
+    - 'aria e atterra al sicuro.'
+    click: Clic destro
+    use: lancia e sali
+  paint:
+    name: Pistola a vernice
+    text:
+    - 'I colpi colorano il suolo per'
+    - 'qualche secondo. Non rompe nulla.'
+    click: Clic destro
+    use: spara vernice
+  knockback:
+    name: Bastone d''urto
+    text:
+    - 'Spinge chi lo permette.'
+    - 'Non fa mai danno.'
+    click: Colpisci un giocatore
+    use: spingerlo via
+  leap:
+    name: Piuma del salto
+    text:
+    - 'Lanciati dove guardi e'
+    - 'atterra con dolcezza.'
+    click: Clic destro
+    use: salta in avanti
+  snowball:
+    name: Cannone di neve
+    text:
+    - 'Una raffica di palle di neve che'
+    - 'spingono chi lo permette.'
+    click: Clic destro
+    use: spara una raffica
+  trampoline:
+    name: Trampolino
+    text:
+    - 'Una piattaforma elastica sotto'
+    - 'i tuoi piedi per qualche secondo.'
+    click: Clic destro
+    use: piazza la piattaforma

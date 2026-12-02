@@ -1,0 +1,82 @@
+# Una entrada por id de módulo: il suo nome e una breve descrizione (due o tre righe di circa 30 caratteri).
+modules:
+  spawn:
+    name: Spawn
+    description:
+    - 'Punto di spawn, /spawn, ritorno'
+    - 'dal vuoto e respawn.'
+  state:
+    name: Stato del giocatore
+    description:
+    - 'Modalità di gioco, vita, fame,'
+    - 'effetti, ora e meteo.'
+  protection:
+    name: Protezione
+    description:
+    - 'Niente costruzioni, danni, drop,'
+    - 'mob, fuoco o esplosioni.'
+  join:
+    name: Ingresso e uscita
+    description:
+    - 'Messaggi, titolo di benvenuto'
+    - 'e comandi a entrata/uscita.'
+  hotbar:
+    name: Hotbar
+    description:
+    - 'Oggetti che aprono menu, ti'
+    - 'inviano ai server o eseguono comandi.'
+  movement:
+    name: Movimento
+    description:
+    - 'Doppio salto e'
+    - 'piattaforme di spinta.'
+  triggers:
+    name: 'Attivatori'
+    description:
+    - 'Pulsanti, piastre e aree'
+    - 'che eseguono azioni.'
+  visibility:
+    name: Visibilità
+    description:
+    - 'I giocatori scelgono chi'
+    - 'vedere nella lobby.'
+  selector:
+    name: Selettore server
+    description:
+    - 'Server e lobby con conteggio'
+    - 'in tempo reale e portali.'
+  games:
+    name: Giochi
+    description:
+    - 'Tutti i giochi dei plugin Exylia'
+    - 'in un''unica schermata.'
+  hud:
+    name: HUD
+    description:
+    - 'Intestazione e piè di pagina'
+    - 'della lista, e annunci.'
+  pvp:
+    name: PvP della lobby
+    description:
+    - 'Impugna la spada e combatti'
+    - 'con chi ne ha voglia.'
+  parkour:
+    name: Parkour
+    description:
+    - 'Percorsi, parkour infinito'
+    - 'e classifiche.'
+  gadgets:
+    name: Gadget
+    description:
+    - 'Rampino, perla di Ender, pistola'
+    - 'colorata e altro.'
+  chat:
+    name: Chat
+    description:
+    - 'Blocco chat, modalità lenta'
+    - 'e pulizia chat.'
+  onboarding:
+    name: Introduzione
+    description:
+    - 'Manda i nuovi giocatori'
+    - 'a ExyliaJourney.'

@@ -1,0 +1,10 @@
+# Testi predefiniti in italiano. Solo le chiavi con testo; il resto delle impostazioni viene dal registro.
+
+tab:
+  footer:
+  - ''
+  - '{letters}Giocatori nel network{letters_black}: {success}%network_online%'
+  - ''
+announcements:
+  messages:
+  - '%prefix% {letters}Silenzia questi annunci quando vuoi con {highlight}/settings{letters}.'

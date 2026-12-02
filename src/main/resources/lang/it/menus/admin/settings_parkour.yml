@@ -1,0 +1,257 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Le impostazioni del parkour che un admin regola. Tutto il resto è in
+# modules/parkour/config.yml.
+
+title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Parkour"
+size: 36
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: LEATHER_BOOTS
+    name: "<gradient:{primary}:{secondary_light}>Parkour</gradient>"
+    lore:
+      - "{letters_black}Impostazioni parkour"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Modalità infinite e cosa può"
+      - " {letters}usare chi corre durante la gara."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Modulo{letters_black}: %parkour_state%"
+      - ""
+      - "%parkour_toggle%"
+    actions:
+      - 'exylialobby:module_toggle parkour'
+
+  modes-endless:
+    slot: 10
+    material: GOLD_BLOCK
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Modalità infinita</gradient>"
+    lore:
+      - "{letters_black}Impostazione parkour"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Parte facile e diventa più"
+      - " {letters}difficile a ogni salto."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %parkour_modes_endless%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %parkour_modes_endless_default%"
+      - ""
+      - "%parkour_modes_endless_click%"
+    actions:
+      - "exylialobby:setting parkour modes.endless"
+
+  modes-sprint:
+    slot: 11
+    material: CLOCK
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Modalità sprint</gradient>"
+    lore:
+      - "{letters_black}Impostazione parkour"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Un percorso piano e veloce contro"
+      - " {letters}il tempo; le pause lo restituiscono."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %parkour_modes_sprint%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %parkour_modes_sprint_default%"
+      - ""
+      - "%parkour_modes_sprint_click%"
+    actions:
+      - "exylialobby:setting parkour modes.sprint"
+
+  modes-daily:
+    slot: 12
+    material: SUNFLOWER
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Modalità giornaliera</gradient>"
+    lore:
+      - "{letters_black}Impostazione parkour"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Lo stesso percorso per tutti,"
+      - " {letters}un nuovo salto ogni giorno."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %parkour_modes_daily%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %parkour_modes_daily_default%"
+      - ""
+      - "%parkour_modes_daily_click%"
+    actions:
+      - "exylialobby:setting parkour modes.daily"
+
+  modes-climb:
+    slot: 13
+    material: LADDER
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Modalità scalata</gradient>"
+    lore:
+      - "{letters_black}Impostazione parkour"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Un percorso che sale soltanto,"
+      - " {letters}sopra il riquadro dell'area."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %parkour_modes_climb%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %parkour_modes_climb_default%"
+      - ""
+      - "%parkour_modes_climb_click%"
+    actions:
+      - "exylialobby:setting parkour modes.climb"
+
+  modes-hardcore:
+    slot: 14
+    material: MAGMA_BLOCK
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Modalità hardcore</gradient>"
+    lore:
+      - "{letters_black}Impostazione parkour"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Ogni blocco si sgretola, difficile"
+      - " {letters}fin dall'inizio, senza pause."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %parkour_modes_hardcore%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %parkour_modes_hardcore_default%"
+      - ""
+      - "%parkour_modes_hardcore_click%"
+    actions:
+      - "exylialobby:setting parkour modes.hardcore"
+
+  modes-sprint-seconds:
+    slot: 15
+    material: CLOCK
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Durata sprint</gradient>"
+    lore:
+      - "{letters_black}Impostazione parkour"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Quanto dura uno sprint."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Durata{letters_black}: %parkour_modes_sprint_seconds%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %parkour_modes_sprint_seconds_default%"
+      - ""
+      - "%parkour_modes_sprint_seconds_click%"
+    actions:
+      - "exylialobby:setting parkour modes.sprint-seconds"
+
+  modes-sprint-bonus-seconds:
+    slot: 16
+    material: SUGAR
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Bonus sprint</gradient>"
+    lore:
+      - "{letters_black}Impostazione parkour"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Tempo che ogni piattaforma di"
+      - " {letters}riposo dello sprint restituisce."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Bonus{letters_black}: %parkour_modes_sprint_bonus_seconds%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %parkour_modes_sprint_bonus_seconds_default%"
+      - ""
+      - "%parkour_modes_sprint_bonus_seconds_click%"
+    actions:
+      - "exylialobby:setting parkour modes.sprint-bonus-seconds"
+
+  endless-milestone-period:
+    slot: 20
+    material: CHEST
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Ricompense traguardo</gradient>"
+    lore:
+      - "{letters_black}Impostazione parkour"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Ogni quanto una ricompensa di"
+      - " {letters}traguardo si può ottenere di nuovo."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Periodo{letters_black}: %parkour_endless_milestone_period%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %parkour_endless_milestone_period_default%"
+      - ""
+      - "%parkour_endless_milestone_period_click%"
+    actions:
+      - "exylialobby:setting parkour endless.milestone-period"
+
+  hide-runners:
+    slot: 21
+    material: GLASS
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Nascondi runner</gradient>"
+    lore:
+      - "{letters_black}Impostazione parkour"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Nasconde i giocatori agli altri"
+      - " {letters}mentre corrono."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %parkour_hide_runners%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %parkour_hide_runners_default%"
+      - ""
+      - "%parkour_hide_runners_click%"
+    actions:
+      - "exylialobby:setting parkour hide-runners"
+
+  run-items:
+    slot: 23
+    material: COMPASS
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Oggetti di corsa</gradient>"
+    lore:
+      - "{letters_black}Impostazione parkour"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Dà a chi corre gli oggetti per"
+      - " {letters}checkpoint, riavvio e uscita."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %parkour_run_items%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %parkour_run_items_default%"
+      - ""
+      - "%parkour_run_items_click%"
+    actions:
+      - "exylialobby:setting parkour run-items"
+
+  course-fall-depth:
+    slot: 24
+    material: FEATHER
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Profondità caduta</gradient>"
+    lore:
+      - "{letters_black}Impostazione parkour"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Blocchi sotto il punto più basso"
+      - " {letters}del percorso prima di cadere. {highlight}0 {letters}mai."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Blocchi{letters_black}: %parkour_course_fall_depth%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %parkour_course_fall_depth_default%"
+      - ""
+      - "%parkour_course_fall_depth_click%"
+    actions:
+      - "exylialobby:setting parkour course-fall-depth"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>%back_name%</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - 'exylialobby:settings_back parkour'

@@ -1,0 +1,63 @@
+# /spawn quando non è stato trovato nessun punto di spawn
+no-spawn: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Nessuno spawn impostato. Chiedi aiuto a un admin.'
+
+# /spawn con attesa. %time% è il tempo di attesa.
+teleporting: '%prefix% {letters}Teletrasporto tra {highlight}%time%{letters}. Non muoverti.'
+cancelled: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Teletrasporto annullato.'
+
+# Boss bar durante l''attesa di /spawn. %time% è il tempo rimanente (2.4s).
+warmup-bar: '{info}&lSPAWN {letters_black}» {letters}Resta fermo {letters_black}({info}%time%{letters_black})'
+
+# Un admin ha impostato lo spawn di un mondo. %world% è il suo nome.
+spawn-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Spawn di {highlight}%world%{letters} impostato dove ti trovi.'
+
+# Mostrato nella schermata Spawn: qui c'è uno spawn oppure no
+state-set: '{success}{icon:on} Impostato'
+state-unset: '{warning}{icon:warning} Non impostato'
+spawn-kind: Punto di spawn
+set-name: Imposta spawn
+set-text:
+- Vai allo spawn di questo
+- '{highlight}mondo{letters}, guarda dove i'
+- giocatori devono guardare e fai {highlight}Shift + clic{letters}.
+set-click: Clicca per impostarlo qui
+areas-name: Aree della lobby
+areas-text:
+- I mondi e le zone in cui
+- valgono le regole della lobby.
+areas-count: Aree
+label-world: Mondo
+area-detail-title: '{primary}&lAREA {letters_black}» {highlight}%area%'
+world-text:
+- Un intero mondo in cui
+- valgono le regole della lobby.
+box-text:
+- Una zona in cui valgono le regole
+- della lobby, entro i suoi angoli.
+delete-world-text:
+- Smette di trattare questo mondo come
+- lobby. I suoi giocatori sono liberi.
+delete-box-text:
+- Rimuove questa zona dalle
+- aree della lobby.
+
+# Editor delle aree della lobby: tipi e stati di ogni scheda
+kind-world: Mondo della lobby
+kind-box: Zona della lobby
+state-label-world: Stato
+state-label-box: Dimensione
+world-loaded: '{success}{icon:on} Caricato'
+world-missing: '{error}{icon:off} Non caricato'
+
+# Dimensione di una zona. %x%, %y% e %z% sono i suoi lati in blocchi.
+box-size: '{info}%x%×%y%×%z% blocchi'
+
+# Ciò che le procedure guidate mostrano a schermo (testo semplice, senza colori): lo spawn di un mondo, una zona della lobby
+wizard-spawn: Spawn della lobby
+wizard-box: Zona della lobby
+
+# Messaggi dell'editor delle aree
+prompt-name: '{letters}Dai un nome a questa zona della lobby (lettere, numeri, trattini).'
+name-taken: '{error}Questo nome è già in uso.'
+confirm-world: 'Smettere di trattare il mondo {highlight}%area%{letters} come lobby?'
+confirm-box: 'Eliminare la zona della lobby {highlight}%area%{letters}?'

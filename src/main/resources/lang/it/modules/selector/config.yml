@@ -1,0 +1,13 @@
+# Testi predefiniti in italiano. Solo le chiavi con testo; le altre impostazioni vengono dal registro.
+
+servers:
+  survival:
+    name: '{success}Survival'
+    description:
+    - ' {letters}Costruisci, scambia ed esplora.'
+    - ' {letters}Il tuo mondo, le tue regole.'
+  minigames:
+    name: '{highlight}Minigiochi'
+    description:
+    - ' {letters}Partite veloci contro'
+    - ' {letters}altri giocatori.'

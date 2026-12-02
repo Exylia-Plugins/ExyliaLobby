@@ -1,0 +1,16 @@
+# Un giocatore ha provato a scrivere con la chat bloccata
+locked: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}La chat è bloccata.'
+
+# Un giocatore ha scritto troppo presto. %time% è l'attesa rimanente.
+slow-denied: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Aspetta {highlight}%time%{error} prima di scrivere di nuovo.'
+
+# Inviato alla lobby quando la chat viene bloccata o sbloccata. %player% è chi l''ha fatto.
+lock-on: '%prefix% {highlight}%player%{letters} ha bloccato la chat.'
+lock-off: '%prefix% {highlight}%player%{letters} ha sbloccato la chat.'
+
+# Inviato alla lobby quando cambia la modalità lenta. %seconds% è il nuovo ritardo.
+slow-on: '%prefix% {letters}Modalità lenta attiva: un messaggio ogni {highlight}%seconds%s{letters}.'
+slow-off: '%prefix% {letters}Modalità lenta disattivata.'
+
+# Inviato alla lobby dopo la pulizia della chat
+cleared: '%prefix% {letters}La chat è stata svuotata.'

@@ -1,0 +1,201 @@
+# DO NOT EDIT — REGENERATED ON EVERY STARTUP.
+#
+# Le impostazioni di stato che un admin regola. Tutto il resto è in
+# modules/state/config.yml.
+
+title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Stato"
+size: 36
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: ARMOR_STAND
+    name: "<gradient:{primary}:{secondary_light}>Stato</gradient>"
+    lore:
+      - "{letters_black}Impostazioni di stato"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Cosa può fare un giocatore nella lobby:"
+      - " {letters}modalità, salute, ora e meteo."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Modulo{letters_black}: %state_state%"
+      - ""
+      - "%state_toggle%"
+    actions:
+      - 'exylialobby:module_toggle state'
+
+  change-game-mode:
+    slot: 11
+    material: LEVER
+    name: "{letters}Stato {letters_black}▸ <gradient:{primary}:{secondary_light}>Imposta modalità</gradient>"
+    lore:
+      - "{letters_black}Impostazione di stato"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Imposta la modalità di gioco di"
+      - " {letters}chi entra nella lobby."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %state_change_game_mode%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %state_change_game_mode_default%"
+      - ""
+      - "%state_change_game_mode_click%"
+    actions:
+      - "exylialobby:setting state change-game-mode"
+
+  game-mode:
+    slot: 12
+    material: IRON_SWORD
+    name: "{letters}Stato {letters_black}▸ <gradient:{primary}:{secondary_light}>Modalità di gioco</gradient>"
+    lore:
+      - "{letters_black}Impostazione di stato"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}La modalità di gioco dei giocatori"
+      - " {letters}dentro la lobby."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Modalità{letters_black}: %state_game_mode%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %state_game_mode_default%"
+      - ""
+      - "%state_game_mode_click%"
+    actions:
+      - "exylialobby:setting state game-mode"
+
+  override-staff-modes:
+    slot: 14
+    material: GOLDEN_HELMET
+    name: "{letters}Stato {letters_black}▸ <gradient:{primary}:{secondary_light}>Includi staff</gradient>"
+    lore:
+      - "{letters_black}Impostazione di stato"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Cambia anche chi è in creativa"
+      - " {letters}o spettatore. Disattivo li lascia."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %state_override_staff_modes%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %state_override_staff_modes_default%"
+      - ""
+      - "%state_override_staff_modes_click%"
+    actions:
+      - "exylialobby:setting state override-staff-modes"
+
+  full-health:
+    slot: 15
+    material: GOLDEN_APPLE
+    name: "{letters}Stato {letters_black}▸ <gradient:{primary}:{secondary_light}>Salute piena</gradient>"
+    lore:
+      - "{letters_black}Impostazione di stato"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Cura i giocatori al massimo"
+      - " {letters}quando entrano."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:heart} {letters}Attivo{letters_black}: %state_full_health%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %state_full_health_default%"
+      - ""
+      - "%state_full_health_click%"
+    actions:
+      - "exylialobby:setting state full-health"
+
+  full-hunger:
+    slot: 20
+    material: COOKED_BEEF
+    name: "{letters}Stato {letters_black}▸ <gradient:{primary}:{secondary_light}>Fame piena</gradient>"
+    lore:
+      - "{letters_black}Impostazione di stato"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Riempie la barra della fame e non"
+      - " {letters}la fa calare nella lobby."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %state_full_hunger%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %state_full_hunger_default%"
+      - ""
+      - "%state_full_hunger_click%"
+    actions:
+      - "exylialobby:setting state full-hunger"
+
+  fly:
+    slot: 21
+    material: FEATHER
+    name: "{letters}Stato {letters_black}▸ <gradient:{primary}:{secondary_light}>Volo</gradient>"
+    lore:
+      - "{letters_black}Impostazione di stato"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Permette di volare nella lobby"
+      - " {letters}a chi ha il permesso di volo."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Attivo{letters_black}: %state_fly%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %state_fly_default%"
+      - ""
+      - "%state_fly_click%"
+    actions:
+      - "exylialobby:setting state fly"
+
+  time:
+    slot: 23
+    material: CLOCK
+    name: "{letters}Stato {letters_black}▸ <gradient:{primary}:{secondary_light}>Ora del giorno</gradient>"
+    lore:
+      - "{letters_black}Impostazione di stato"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Ora fissa mostrata nella lobby."
+      - " {letters}{highlight}6000 {letters}è mezzogiorno. {highlight}-1 {letters}usa quella del mondo."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:clock} {letters}Tick{letters_black}: %state_time%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %state_time_default%"
+      - ""
+      - "%state_time_click%"
+    actions:
+      - "exylialobby:setting state time"
+
+  weather:
+    slot: 24
+    material: WATER_BUCKET
+    name: "{letters}Stato {letters_black}▸ <gradient:{primary}:{secondary_light}>Meteo</gradient>"
+    lore:
+      - "{letters_black}Impostazione di stato"
+      - ""
+      - "{primary}✎ Informazioni"
+      - " {letters}Meteo mostrato nella lobby."
+      - " {letters}Disattivo usa quello del mondo."
+      - ""
+      - "{primary}✦ Stato"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Meteo{letters_black}: %state_weather%"
+      - "  {letters_black}· {info}{icon:book} {letters}Predefinito{letters_black}: %state_weather_default%"
+      - ""
+      - "%state_weather_click%"
+    actions:
+      - "exylialobby:setting state weather"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Indietro {letters_black}▸ <gradient:{error}:{error_light}>%back_name%</gradient>"
+    lore:
+      - "{error}{icon:click} Clicca per tornare indietro"
+    actions:
+      - 'exylialobby:settings_back state'

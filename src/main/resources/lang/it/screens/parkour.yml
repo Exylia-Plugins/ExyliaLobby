@@ -1,0 +1,19 @@
+# Parole della schermata parkour (screens/parkour.html), una per t="key". Colori come {info} funzionano qui; mantieni i %placeholders%.
+title: '{info}Parkour'
+subtitle: 'Percorsi e modalità infinite · clicca per giocare'
+done: 'percorsi completati'
+medals: 'medaglie'
+kind:
+  course: 'Percorso'
+  mode: 'Modalità infinita'
+best: 'Migliore'
+medal: 'Medaglia'
+difficulty: 'Difficoltà'
+length: 'Lunghezza'
+runs: 'Tentativi'
+cta: 'Gioca'
+empty:
+  title: 'Nessun parkour'
+  hint: 'Un admin aggiunge percorsi con /lobbyadmin'
+keys: 'Clic · gioca   Clic destro · dettagli e classifica'
+close: 'Chiudi'

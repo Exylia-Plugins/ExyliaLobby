@@ -36,7 +36,7 @@ class ScreenFilesTest {
         List<String> keys = Pattern.compile("\\bt(?:-[a-z]+)?=\"([a-z_.]+)\"").matcher(markup).results()
                 .map(match -> match.group(1)).distinct().toList();
         assertTrue(keys.size() > 10, "found " + keys.size());
-        for (String code : List.of("en", "es", "fr", "pt", "ru", "tr", "pl")) {
+        for (String code : List.of("en", "es", "fr", "pt", "ru", "tr", "pl", "it")) {
             YamlConfiguration yaml = YamlConfiguration.loadConfiguration(
                     Path.of("src/main/resources/lang", code, "screens", id + ".yml").toFile());
             for (String key : keys) assertTrue(yaml.isString(key), code + "/" + id + " misses " + key);
