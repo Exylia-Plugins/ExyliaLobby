@@ -15,7 +15,7 @@ import java.util.Optional;
  */
 public record LobbyConfig(
         @Comment("Language of menus and messages. 'default' follows ExyliaLib's config.yml;")
-        @Comment("en, es, pt, fr, ru or tr set this plugin alone. Each one is a folder under lang/ you can edit.")
+        @Comment("de, en, es, fr, it, pl, pt, ru or tr set this plugin alone. Each one is a folder under lang/ you can edit.")
         String language,
 
         @Comment("Which modules run. A module that is off registers nothing and costs nothing.")
