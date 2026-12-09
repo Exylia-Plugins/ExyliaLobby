@@ -55,7 +55,7 @@
 
           <detail source="main" key="row_id" state="pick_gadgets">
             <column class="c-detail gd-detail">
-              <c-hero icon="%row_icon%" name="%row_title%" kicker="GADGET" size="m"/>
+              <c-hero icon="%row_icon%" name="%row_title%" size="m"/>
               <row if="row_state == 'equipped'" class="c-badge equipped"><small t="state.equipped">{icon:on} Equipped</small></row>
               <row else if="row_state == 'locked'" class="c-badge locked"><small t="state.locked">{icon:locked} Locked</small></row>
               <row else class="c-badge owned"><small t="state.owned">Available</small></row>
