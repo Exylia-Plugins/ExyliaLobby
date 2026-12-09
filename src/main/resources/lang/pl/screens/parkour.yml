@@ -1,19 +1,27 @@
-# Słowa ekranu parkouru (screens/parkour.html), po jednym dla każdego t="key". Kolory jak {info} działają tutaj; zachowaj %placeholders%.
-title: '{info}Parkour'
-subtitle: 'Trasy i tryby bez końca · kliknij, aby zagrać'
-done: 'ukończone trasy'
-medals: 'medale'
+# Words of the parkour screen (screens/parkour.html), one per t="key". Colours like {info} work here; keep the %placeholders%.
+nav:
+  parkour: 'Parkour'
+wallet:
+  done: '{letters_black}Trasy {info}%done%{letters_black}/%total%'
+  medals: '{highlight}{icon:star} %medals%'
+parkour:
+  board: 'TRASY I TRYBY BEZ KOŃCA'
 kind:
-  course: 'Trasa'
-  mode: 'Tryb bez końca'
-best: 'Rekord'
-medal: 'Medal'
-difficulty: 'Trudność'
-length: 'Długość'
-runs: 'Podejścia'
-cta: 'Graj'
+  course: '{letters_black}Trasa'
+  mode: '{letters_black}Tryb bez końca'
+  course_line: '{letters_black}Trasa'
+  mode_line: '{letters_black}Tryb bez końca'
+none: '{muted}—'
+state:
+  done: '{icon:on} Ukończono'
+  new: 'Nowa'
+best: '{info}{icon:clock} {letters}Rekord{letters_black}: {info}%row_best%'
+medal: '{highlight}{icon:star} {letters}Medal{letters_black}: %row_medal%'
+difficulty: '{warning}{icon:warning} {letters}Trudność{letters_black}: {warning}%row_detail%'
+runs: '{info}{icon:kills} {letters}Przejścia{letters_black}: {info}%row_runs%'
+cta: '⎵ Graj'
+details: 'Szczegóły i top'
 empty:
   title: 'Brak parkouru'
-  hint: 'Admin dodaje trasy za pomocą /lobbyadmin'
-keys: 'Klik · graj   PPM · szczegóły i ranking'
-close: 'Zamknij'
+  hint: 'Admin dodaje trasy przez /lobbyadmin'
+keys: '{highlight}Klik {letters_black}wybierz  {highlight}PPM {letters_black}szczegóły i top  {highlight}Spacja {letters_black}graj  {highlight}A/D {letters_black}strona'

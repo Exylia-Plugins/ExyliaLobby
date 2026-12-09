@@ -1,19 +1,27 @@
-# Parole della schermata parkour (screens/parkour.html), una per t="key". Colori come {info} funzionano qui; mantieni i %placeholders%.
-title: '{info}Parkour'
-subtitle: 'Percorsi e modalità infinite · clicca per giocare'
-done: 'percorsi completati'
-medals: 'medaglie'
+# Words of the parkour screen (screens/parkour.html), one per t="key". Colours like {info} work here; keep the %placeholders%.
+nav:
+  parkour: 'Parkour'
+wallet:
+  done: '{letters_black}Percorsi {info}%done%{letters_black}/%total%'
+  medals: '{highlight}{icon:star} %medals%'
+parkour:
+  board: 'PERCORSI E MODALITÀ INFINITE'
 kind:
-  course: 'Percorso'
-  mode: 'Modalità infinita'
-best: 'Migliore'
-medal: 'Medaglia'
-difficulty: 'Difficoltà'
-length: 'Lunghezza'
-runs: 'Tentativi'
-cta: 'Gioca'
+  course: '{letters_black}Percorso'
+  mode: '{letters_black}Modalità infinita'
+  course_line: '{letters_black}Percorso'
+  mode_line: '{letters_black}Modalità infinita'
+none: '{muted}—'
+state:
+  done: '{icon:on} Fatto'
+  new: 'Nuovo'
+best: '{info}{icon:clock} {letters}Record{letters_black}: {info}%row_best%'
+medal: '{highlight}{icon:star} {letters}Medaglia{letters_black}: %row_medal%'
+difficulty: '{warning}{icon:warning} {letters}Difficoltà{letters_black}: {warning}%row_detail%'
+runs: '{info}{icon:kills} {letters}Tentativi{letters_black}: {info}%row_runs%'
+cta: '⎵ Gioca'
+details: 'Dettagli e classifica'
 empty:
-  title: 'Nessun parkour'
+  title: 'Ancora nessun parkour'
   hint: 'Un admin aggiunge percorsi con /lobbyadmin'
-keys: 'Clic · gioca   Clic destro · dettagli e classifica'
-close: 'Chiudi'
+keys: '{highlight}Clic {letters_black}seleziona  {highlight}Clic destro {letters_black}dettagli e classifica  {highlight}Spazio {letters_black}gioca  {highlight}A/D {letters_black}pagina'

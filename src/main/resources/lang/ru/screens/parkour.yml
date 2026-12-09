@@ -1,19 +1,27 @@
-# Words of the parkour screen (screens/parkour.html), one per t="key". Colours like {info} work here; keep the %placeholders%.
-title: '{info}Паркур'
-subtitle: 'Трассы и бесконечные режимы · нажми, чтобы играть'
-done: 'трасс пройдено'
-medals: 'медалей'
+# Слова экрана паркура (screens/parkour.html), по одному на t="key". Цвета вроде {info} работают здесь; сохраняй %placeholders%.
+nav:
+  parkour: 'Паркур'
+wallet:
+  done: '{letters_black}Трассы {info}%done%{letters_black}/%total%'
+  medals: '{highlight}{icon:star} %medals%'
+parkour:
+  board: 'ТРАССЫ И БЕСКОНЕЧНЫЕ РЕЖИМЫ'
 kind:
-  course: 'Трасса'
-  mode: 'Бесконечный режим'
-best: 'Рекорд'
-medal: 'Медаль'
-difficulty: 'Сложность'
-length: 'Длительность'
-runs: 'Забеги'
-cta: 'Играть'
+  course: '{letters_black}Трасса'
+  mode: '{letters_black}Бесконечный режим'
+  course_line: '{letters_black}Трасса'
+  mode_line: '{letters_black}Бесконечный режим'
+none: '{muted}—'
+state:
+  done: '{icon:on} Пройдено'
+  new: 'Новое'
+best: '{info}{icon:clock} {letters}Рекорд{letters_black}: {info}%row_best%'
+medal: '{highlight}{icon:star} {letters}Медаль{letters_black}: %row_medal%'
+difficulty: '{warning}{icon:warning} {letters}Сложность{letters_black}: {warning}%row_detail%'
+runs: '{info}{icon:kills} {letters}Попытки{letters_black}: {info}%row_runs%'
+cta: '⎵ Играть'
+details: 'Детали и топ'
 empty:
   title: 'Паркура пока нет'
   hint: 'Админ добавляет трассы через /lobbyadmin'
-keys: 'ЛКМ · играть   ПКМ · детали и топ'
-close: 'Закрыть'
+keys: '{highlight}Клик {letters_black}выбрать  {highlight}ПКМ {letters_black}детали и топ  {highlight}Пробел {letters_black}играть  {highlight}A/D {letters_black}страница'

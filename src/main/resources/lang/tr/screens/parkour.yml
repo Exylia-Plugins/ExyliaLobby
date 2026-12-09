@@ -1,19 +1,27 @@
-# Words of the parkour screen (screens/parkour.html), one per t="key". Colours like {info} work here; keep the %placeholders%.
-title: '{info}Parkur'
-subtitle: 'Parkurlar ve sonsuz modlar · oynamak için tıkla'
-done: 'parkur bitti'
-medals: 'madalya'
+# Words del Parkour screen (screens/parkour.html), one per t="key". Colours like {info} work here; keep the %placeholders%.
+nav:
+  parkour: 'Parkour'
+wallet:
+  done: '{letters_black}Parkurlar {info}%done%{letters_black}/%total%'
+  medals: '{highlight}{icon:star} %medals%'
+parkour:
+  board: 'PARKURLAR VE SONSUZ MODLAR'
 kind:
-  course: 'Parkur'
-  mode: 'Sonsuz mod'
-best: 'En iyi'
-medal: 'Madalya'
-difficulty: 'Zorluk'
-length: 'Süre'
-runs: 'Koşular'
-cta: 'Oyna'
+  course: '{letters_black}Parkur'
+  mode: '{letters_black}Sonsuz mod'
+  course_line: '{letters_black}Parkur'
+  mode_line: '{letters_black}Sonsuz mod'
+none: '{muted}—'
+state:
+  done: '{icon:on} Bitti'
+  new: 'Yeni'
+best: '{info}{icon:clock} {letters}En iyi{letters_black}: {info}%row_best%'
+medal: '{highlight}{icon:star} {letters}Madalya{letters_black}: %row_medal%'
+difficulty: '{warning}{icon:warning} {letters}Zorluk{letters_black}: {warning}%row_detail%'
+runs: '{info}{icon:kills} {letters}Deneme{letters_black}: {info}%row_runs%'
+cta: '⎵ Oyna'
+details: 'Detaylar ve sıralama'
 empty:
   title: 'Henüz parkur yok'
-  hint: 'Bir admin /lobbyadmin ile parkur ekler'
-keys: 'Tıkla · oyna   Sağ tık · detaylar ve sıralama'
-close: 'Kapat'
+  hint: 'Bir yönetici /lobbyadmin ile parkur ekler'
+keys: '{highlight}Tıkla {letters_black}seç  {highlight}Sağ tık {letters_black}detaylar ve sıralama  {highlight}Boşluk {letters_black}oyna  {highlight}A/D {letters_black}sayfa'

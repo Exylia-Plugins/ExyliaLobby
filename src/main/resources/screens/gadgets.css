@@ -1,0 +1,12 @@
+/* The gadgets screen: the shelf and its panel. Prefix gd-. */
+.gd { flex-grow: 1; flex-direction: row; gap: 8px; }
+.gd-shelf { flex-grow: 1; gap: 4px; }
+.gd-grid { gap: 4px; }
+.gd-tile { width: 62px; height: 86px; align-items: center; justify-content: center; gap: 3px; padding: 4px; }
+.gd-tile.locked { background: var(--s1); }
+.gd-icon { width: 24px; height: 24px; }
+.gd-name { font-size: 7px; max-width: 54px; }
+.gd-foot { flex-direction: row; align-items: center; gap: 6px; }
+.gd-detail { gap: 4px; align-items: center; }
+.gd-text { font-size: 6px; color: var(--letters-black); max-width: 138px; white-space: normal; }
+.gd-acts { gap: 3px; align-items: stretch; width: 138px; }

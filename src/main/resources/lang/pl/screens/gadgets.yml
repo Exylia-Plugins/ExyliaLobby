@@ -1,20 +1,22 @@
-# Słowa ekranu gadżetów (screens/gadgets.html), po jednym na t="key". Kolory takie jak {info} działają tutaj; zachowaj %placeholders%. Linie podpowiedzi są dzielone przez <nl>.
-title: '{primary}Gadżety'
-subtitle: 'Wybierz zabawkę: trafi na twój pasek szybkiego dostępu'
-equipped: 'założone'
-tooltip: '{info}%row_title%<nl>{letters}%row_text%<nl><nl>{letters_black}Czas odnowienia {info}%row_cooldown%'
+# Słowa ekranu gadżetów (screens/gadgets.html), po jednym na t="key". Kolory jak {info} działają tutaj; zachowaj %placeholders%.
+nav:
+  gadgets: 'Gadżety'
+wallet:
+  equipped: '{letters_black}Założony {primary}%equipped_name%'
+gadgets:
+  shelf: 'WYBIERZ ZABAWKĘ · TRAFI DO TWOJEGO HOTBARU'
 state:
-  equipped: '● Założony'
-  locked: '● Zablokowany'
-  owned: '● Dostępny'
-cooldown: 'Czas odnowienia'
+  equipped: '{icon:on} Założony'
+  locked: '{icon:locked} Zablokowany'
+  owned: 'Dostępny'
+cooldown: '{info}{icon:clock} {letters}Odnowienie{letters_black}: {info}%row_cooldown%'
 cta:
-  put: 'Schowaj'
-  locked: 'Zablokowany'
-  equip: 'Załóż'
+  put: '⎵ Schowaj'
+  equip: '⎵ Załóż'
+why:
+  locked: 'Nie masz jeszcze tego gadżetu'
 empty:
   title: 'Brak gadżetów'
-  hint: 'Poproś administrację o ich włączenie'
-'off': 'Schowaj'
-hint: 'Najedź na kartę, aby zobaczyć, co robi'
-close: 'Zamknij'
+  hint: 'Poproś staff o włączenie kilku'
+'off': 'Schowaj obecny'
+hint: '{highlight}Klik {letters_black}wybierz  {highlight}PPM {letters_black}załóż  {highlight}Spacja {letters_black}główna  {highlight}A/D {letters_black}strona'

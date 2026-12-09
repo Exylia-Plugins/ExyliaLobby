@@ -1,20 +1,21 @@
-# Words of the gadgets screen (screens/gadgets.html), one per t="key". Colours like {info} work here; keep the %placeholders%. Tooltip lines are split by <nl>.
-title: '{primary}Gadget''lar'
-subtitle: 'Bir oyuncak seç: hotbar''ına gelir'
-equipped: 'kuşanıldı'
-tooltip: '{info}%row_title%<nl>{letters}%row_text%<nl><nl>{letters_black}Bekleme {info}%row_cooldown%'
+nav:
+  gadgets: 'Gadget''lar'
+wallet:
+  equipped: '{letters_black}Donatılmış {primary}%equipped_name%'
+gadgets:
+  shelf: 'BİR OYUNCAK SEÇ · HOTBAR''INA GİDER'
 state:
-  equipped: '● Kuşanıldı'
-  locked: '● Kilitli'
-  owned: '● Kullanılabilir'
-cooldown: 'Bekleme'
+  equipped: '{icon:on} Donatıldı'
+  locked: '{icon:locked} Kilitli'
+  owned: 'Kullanılabilir'
+cooldown: '{info}{icon:clock} {letters}Bekleme{letters_black}: {info}%row_cooldown%'
 cta:
-  put: 'Kaldır'
-  locked: 'Kilitli'
-  equip: 'Kuşan'
+  put: '⎵ Kaldır'
+  equip: '⎵ Kuşan'
+why:
+  locked: 'Bu gadget''a henüz sahip değilsin'
 empty:
   title: 'Gadget yok'
-  hint: 'Yetkililerden açmalarını iste'
-'off': 'Kaldır'
-hint: 'Ne yaptığını görmek için karta gel'
-close: 'Kapat'
+  hint: 'Yetkililerden bazılarını açmasını iste'
+'off': 'Mevcut olanı kaldır'
+hint: '{highlight}Tıkla {letters_black}seç  {highlight}Sağ tık {letters_black}kuşan  {highlight}Boşluk {letters_black}ana  {highlight}A/D {letters_black}sayfa'

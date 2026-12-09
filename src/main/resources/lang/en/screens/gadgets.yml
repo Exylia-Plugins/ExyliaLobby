@@ -1,20 +1,22 @@
-# Words of the gadgets screen (screens/gadgets.html), one per t="key". Colours like {info} work here; keep the %placeholders%. Tooltip lines are split by <nl>.
-title: '{primary}Gadgets'
-subtitle: 'Pick a toy: it goes to your hotbar'
-equipped: 'equipped'
-tooltip: '{info}%row_title%<nl>{letters}%row_text%<nl><nl>{letters_black}Cooldown {info}%row_cooldown%'
+# Words of the gadgets screen (screens/gadgets.html), one per t="key". Colours like {info} work here; keep the %placeholders%.
+nav:
+  gadgets: 'Gadgets'
+wallet:
+  equipped: '{letters_black}Equipped {primary}%equipped_name%'
+gadgets:
+  shelf: 'PICK A TOY · IT GOES TO YOUR HOTBAR'
 state:
-  equipped: '● Equipped'
-  locked: '● Locked'
-  owned: '● Available'
-cooldown: 'Cooldown'
+  equipped: '{icon:on} Equipped'
+  locked: '{icon:locked} Locked'
+  owned: 'Available'
+cooldown: '{info}{icon:clock} {letters}Cooldown{letters_black}: {info}%row_cooldown%'
 cta:
-  put: 'Put away'
-  locked: 'Locked'
-  equip: 'Equip'
+  put: '⎵ Put away'
+  equip: '⎵ Equip'
+why:
+  locked: 'You do not own this gadget yet'
 empty:
   title: 'No gadgets'
   hint: 'Ask the staff to switch some on'
-'off': 'Put away'
-hint: 'Hover a card to read what it does'
-close: 'Close'
+'off': 'Put away current'
+hint: '{highlight}Click {letters_black}select  {highlight}Right-click {letters_black}equip  {highlight}Space {letters_black}main  {highlight}A/D {letters_black}page'

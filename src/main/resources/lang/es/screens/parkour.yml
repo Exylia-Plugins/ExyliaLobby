@@ -1,19 +1,27 @@
-# Textos de la pantalla de parkour (screens/parkour.html), uno por cada t="clave". Los colores como {info} funcionan aquí; conserva los %placeholders%.
-title: '{info}Parkour'
-subtitle: 'Recorridos y modos infinitos · clic para jugar'
-done: 'recorridos hechos'
-medals: 'medallas'
+# Words of the parkour screen (screens/parkour.html), one per t="key". Colours like {info} work here; keep the %placeholders%.
+nav:
+  parkour: 'Parkour'
+wallet:
+  done: '{letters_black}Recorridos {info}%done%{letters_black}/%total%'
+  medals: '{highlight}{icon:star} %medals%'
+parkour:
+  board: 'RECORRIDOS Y MODOS INFINITOS'
 kind:
-  course: 'Recorrido'
-  mode: 'Modo infinito'
-best: 'Mejor'
-medal: 'Medalla'
-difficulty: 'Dificultad'
-length: 'Duración'
-runs: 'Partidas'
-cta: 'Jugar'
+  course: '{letters_black}Recorrido'
+  mode: '{letters_black}Modo infinito'
+  course_line: '{letters_black}Recorrido'
+  mode_line: '{letters_black}Modo infinito'
+none: '{muted}—'
+state:
+  done: '{icon:on} Hecho'
+  new: 'Nuevo'
+best: '{info}{icon:clock} {letters}Mejor{letters_black}: {info}%row_best%'
+medal: '{highlight}{icon:star} {letters}Medalla{letters_black}: %row_medal%'
+difficulty: '{warning}{icon:warning} {letters}Dificultad{letters_black}: {warning}%row_detail%'
+runs: '{info}{icon:kills} {letters}Intentos{letters_black}: {info}%row_runs%'
+cta: '⎵ Jugar'
+details: 'Detalles y top'
 empty:
   title: 'Aún no hay parkour'
   hint: 'Un admin añade recorridos con /lobbyadmin'
-keys: 'Clic · jugar   Clic derecho · detalles y top'
-close: 'Cerrar'
+keys: '{highlight}Clic {letters_black}seleccionar  {highlight}Clic derecho {letters_black}detalles y top  {highlight}Espacio {letters_black}jugar  {highlight}A/D {letters_black}página'

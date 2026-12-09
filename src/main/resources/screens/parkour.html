@@ -1,68 +1,86 @@
 <!--
-  Parkour in the SCREEN menu style: every course and mode (endless, sprint, daily, climb, hardcore) as a card with your best, your
-  medal and your runs. It stands for the chest menu lang/<code>/menus/parkour/courses.yml and reads that menu's
-  values and rows, so the chest's actions work unchanged; clients that cannot draw screens get that chest.
+  Parkour in the SCREEN menu style: every course and mode (endless, sprint, daily, climb, hardcore) as a route on a board and,
+  for the one you pick, its own panel. It stands for the chest menu lang/<code>/menus/parkour/courses.yml and reads that
+  menu's values and rows, so the chest's actions work unchanged; clients that cannot draw screens get that chest.
 
-  One file for every language: the words come from lang/<code>/screens/parkour.yml (t="key"). The look is in
-  theme.css; put your own rules in custom.css next to it and this file keeps updating with the plugin.
+  Composition (Coll+Detail, a route board): the left is the board, one wide row per route (icon, name, kind, your best and
+  medal); the right is the pick drawn big with its description, your numbers and the buttons. Left click selects,
+  right click opens its details and top (written in the hint), Space plays, A/D page.
+
+  One file for every language: the words come from lang/<code>/screens/parkour.yml (t="key"). The look is in theme.css and
+  parkour.css; put your own rules in custom.css next to them and this file keeps updating with the plugin.
   /exylialib screens check lists anything wrong with file:line:col; edits show on open screens within seconds.
 
   Values: done, total, medals.
   Rows (source="main"): row_id, row_icon, row_kind (course or mode), row_title, row_desc (what it is, one paragraph),
   row_detail (how hard it is), row_best ('' before the first run), row_medal, row_runs, row_state (done or new).
+  State: pick_parkour (the route shown in the panel; the first one until a pick).
   Actions: exylialobby:parkour_play <id>, exylialobby:parkour_details <id> (the course card and its top).
+  States to capture: empty board; panel on a new course (no best, no medal), on a done course (best, medal), on a mode (no
+  medal, difficulty); a full second page.
 -->
-<screen version="2" routes="parkour/courses" keys="navigate"
-        backdrop="linear-gradient(to bottom, var(--info)1c, var(--primary)06)">
-  <panel class="page">
-    <row class="top">
-      <item material="feather" class="top-icon"/>
-      <column class="title tight">
-        <h1 class="lib-shimmer" t="title">{info}Parkour</h1>
-        <small t="subtitle">Courses and endless modes · click to play</small>
-      </column>
-      <box class="spacer"/>
-      <column class="stat">
-        <b>%done%/%total%</b>
-        <small t="done">courses done</small>
-      </column>
-      <column class="stat">
-        <b>{highlight}%medals%</b>
-        <small t="medals">medals</small>
-      </column>
-    </row>
+<screen version="2" size="480x270" routes="parkour/courses" keys="navigate"
+        backdrop="linear-gradient(to bottom, var(--info)1a, var(--primary)06)">
+  <row class="c-app">
+    <column class="c-side">
+      <c-rail name="parkour" icon="FEATHER" action="sound ui.button.click 0.3 1.2" label="nav.parkour" on="true" tone="info">Parkour</c-rail>
+    </column>
 
-    <grid class="lib-wave modes" source="main" columns="5" rows="1" track="%row_id%">
-      <card class="card mode-card ${row_state}" action="sound ui.button.click 0.4 1.2; exylialobby:parkour_play %row_id%"
-            action-right="exylialobby:parkour_details %row_id%">
-        <row class="head">
-          <item row material="%row_icon%" class="card-icon"/>
-          <column class="tight grow">
-            <b class="card-name">%row_title%</b>
-            <small if="row_kind == 'course'" class="badge" t="kind.course">Course</small>
-            <small else class="badge" t="kind.mode">Endless mode</small>
-          </column>
-        </row>
-        <small class="desc">%row_desc%</small>
+    <column class="c-body">
+      <row class="c-hdr">
+        <c-tab name="parkour" action="sound ui.button.click 0.3 1.2" label="nav.parkour" on="true" tone="info">Parkour</c-tab>
         <box class="spacer"/>
-        <column class="facts">
-          <row class="fact"><small t="best">Best</small><box class="spacer"/>
-            <small if="row_best != ''" class="value">%row_best%</small><small else class="soft">—</small></row>
-          <row if="row_medal != ''" class="fact"><small t="medal">Medal</small><box class="spacer"/><small>%row_medal%</small></row>
-          <row if="row_detail != ''" class="fact"><small t="difficulty">Difficulty</small><box class="spacer"/>
-            <small class="value">%row_detail%</small></row>
-          <row class="fact"><small t="runs">Runs</small><box class="spacer"/><small class="value">%row_runs%</small></row>
-        </column>
-        <box class="cta"><text t="cta">Play</text><text class="arrow">»</text></box>
-      </card>
-      <empty><text t="empty.title">No parkour yet</text><small t="empty.hint">An admin adds courses with /lobbyadmin</small></empty>
-    </grid>
+        <row class="pk-wallet">
+          <small t="wallet.done">{letters_black}Courses {info}%done%{letters_black}/%total%</small>
+          <small t="wallet.medals">{highlight}{icon:star} %medals%</small>
+        </row>
+      </row>
+      <box class="c-hair"/>
 
-    <row class="foot">
-      <small class="keys" t="keys">Click · play   Right-click · details and top</small>
-      <box class="spacer"/>
-      <pager for="main" keys="a d"/>
-      <key-hint key="Shift"><text t="close">Close</text></key-hint>
-    </row>
-  </panel>
+      <column class="c-stage">
+        <row class="pk">
+          <column class="pk-board">
+            <small class="c-kicker" t="parkour.board">COURSES AND ENDLESS MODES</small>
+            <grid class="pk-grid" source="main" columns="1" rows="8" track="%row_id%">
+              <row class="c-card wide pk-row ${row_state}" id="pk-%row_id%" selected="${pick('pick_parkour') == row_id}"
+                   action="set pick_parkour %row_id%; sound ui.button.click 0.3 1.2"
+                   action-right="exylialobby:parkour_details %row_id%">
+                <item material="%row_icon%" class="pk-icon"/>
+                <b class="pk-name grow">%row_title%</b>
+                <small if="row_kind == 'course'" class="pk-kind" t="kind.course">{letters_black}Course</small>
+                <small else class="pk-kind" t="kind.mode">{letters_black}Endless mode</small>
+                <small if="row_best != ''" class="pk-best">{info}%row_best%</small>
+                <small else class="pk-best" t="none">{muted}—</small>
+                <row if="row_state == 'done'" class="c-badge owned"><small t="state.done">{icon:on} Done</small></row>
+                <row else class="c-badge new"><small t="state.new">New</small></row>
+              </row>
+              <empty><c-empty icon="FEATHER" line="empty.title" hint="empty.hint"/></empty>
+            </grid>
+            <row class="pk-foot"><pager for="main" keys="a d"/><box class="spacer"/><c-hint label="keys"/></row>
+          </column>
+
+          <detail source="main" key="row_id" state="pick_parkour">
+            <column class="c-detail pk-detail">
+              <c-hero icon="%row_icon%" name="%row_title%" kicker="ROUTE" size="m"/>
+              <small if="row_kind == 'course'" class="t-label" t="kind.course_line">{letters_black}Course</small>
+              <small else class="t-label" t="kind.mode_line">{letters_black}Endless mode</small>
+              <p class="pk-desc">%row_desc%</p>
+              <column class="pk-facts">
+                <small class="c-stat" t="best">{info}{icon:clock} {letters}Best{letters_black}: {info}%row_best%</small>
+                <small if="row_medal != ''" class="c-stat" t="medal">{highlight}{icon:star} {letters}Medal{letters_black}: %row_medal%</small>
+                <small if="row_detail != ''" class="c-stat" t="difficulty">{warning}{icon:warning} {letters}Difficulty{letters_black}: {warning}%row_detail%</small>
+                <small class="c-stat" t="runs">{info}{icon:kills} {letters}Runs{letters_black}: {info}%row_runs%</small>
+              </column>
+              <box class="spacer"/>
+              <column class="pk-acts">
+                <button id="pk-play" class="c-act main success" key="space" action="exylialobby:parkour_play %row_id%; burst #pk-play 8 var(--success)"
+                        t="cta">⎵ Play</button>
+                <button id="pk-details" class="c-act ghost" action="exylialobby:parkour_details %row_id%" t="details">Details and top</button>
+              </column>
+            </column>
+          </detail>
+        </row>
+      </column>
+    </column>
+  </row>
 </screen>

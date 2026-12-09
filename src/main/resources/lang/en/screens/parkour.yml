@@ -1,19 +1,27 @@
 # Words of the parkour screen (screens/parkour.html), one per t="key". Colours like {info} work here; keep the %placeholders%.
-title: '{info}Parkour'
-subtitle: 'Courses and endless modes · click to play'
-done: 'courses done'
-medals: 'medals'
+nav:
+  parkour: 'Parkour'
+wallet:
+  done: '{letters_black}Courses {info}%done%{letters_black}/%total%'
+  medals: '{highlight}{icon:star} %medals%'
+parkour:
+  board: 'COURSES AND ENDLESS MODES'
 kind:
-  course: 'Course'
-  mode: 'Endless mode'
-best: 'Best'
-medal: 'Medal'
-difficulty: 'Difficulty'
-length: 'Length'
-runs: 'Runs'
-cta: 'Play'
+  course: '{letters_black}Course'
+  mode: '{letters_black}Endless mode'
+  course_line: '{letters_black}Course'
+  mode_line: '{letters_black}Endless mode'
+none: '{muted}—'
+state:
+  done: '{icon:on} Done'
+  new: 'New'
+best: '{info}{icon:clock} {letters}Best{letters_black}: {info}%row_best%'
+medal: '{highlight}{icon:star} {letters}Medal{letters_black}: %row_medal%'
+difficulty: '{warning}{icon:warning} {letters}Difficulty{letters_black}: {warning}%row_detail%'
+runs: '{info}{icon:kills} {letters}Runs{letters_black}: {info}%row_runs%'
+cta: '⎵ Play'
+details: 'Details and top'
 empty:
   title: 'No parkour yet'
   hint: 'An admin adds courses with /lobbyadmin'
-keys: 'Click · play   Right-click · details and top'
-close: 'Close'
+keys: '{highlight}Click {letters_black}select  {highlight}Right-click {letters_black}details and top  {highlight}Space {letters_black}play  {highlight}A/D {letters_black}page'

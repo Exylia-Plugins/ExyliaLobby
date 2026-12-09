@@ -1,19 +1,26 @@
-# Words of the parkour screen (screens/parkour.html), one per t="key". Colours like {info} work here; keep the %placeholders%.
-title: '{info}Parkour'
-subtitle: 'Percursos e modos infinitos · clique para jogar'
-done: 'percursos feitos'
-medals: 'medalhas'
+nav:
+  parkour: 'Parkour'
+wallet:
+  done: '{letters_black}Percursos {info}%done%{letters_black}/%total%'
+  medals: '{highlight}{icon:star} %medals%'
+parkour:
+  board: 'PERCURSOS E MODOS INFINITOS'
 kind:
-  course: 'Percurso'
-  mode: 'Modo infinito'
-best: 'Recorde'
-medal: 'Medalha'
-difficulty: 'Dificuldade'
-length: 'Duração'
-runs: 'Partidas'
-cta: 'Jogar'
+  course: '{letters_black}Percurso'
+  mode: '{letters_black}Modo infinito'
+  course_line: '{letters_black}Percurso'
+  mode_line: '{letters_black}Modo infinito'
+none: '{muted}—'
+state:
+  done: '{icon:on} Feito'
+  new: 'Novo'
+best: '{info}{icon:clock} {letters}Melhor{letters_black}: {info}%row_best%'
+medal: '{highlight}{icon:star} {letters}Medalha{letters_black}: %row_medal%'
+difficulty: '{warning}{icon:warning} {letters}Dificuldade{letters_black}: {warning}%row_detail%'
+runs: '{info}{icon:kills} {letters}Tentativas{letters_black}: {info}%row_runs%'
+cta: '⎵ Jogar'
+details: 'Detalhes e top'
 empty:
-  title: 'Ainda não há parkour'
+  title: 'Ainda sem parkour'
   hint: 'Um admin adiciona percursos com /lobbyadmin'
-keys: 'Clique · jogar   Clique direito · detalhes e top'
-close: 'Fechar'
+keys: '{highlight}Clique {letters_black}selecionar  {highlight}Clique direito {letters_black}detalhes e top  {highlight}Espaço {letters_black}jogar  {highlight}A/D {letters_black}página'

@@ -1,20 +1,21 @@
-# Words of the gadgets screen (screens/gadgets.html), one per t="key". Colours like {info} work here; keep the %placeholders%. Tooltip lines are split by <nl>.
-title: '{primary}Gadgets'
-subtitle: 'Wähle ein Spielzeug: Es landet in deiner Hotbar'
-equipped: 'ausgerüstet'
-tooltip: '{info}%row_title%<nl>{letters}%row_text%<nl><nl>{letters_black}Cooldown {info}%row_cooldown%'
+nav:
+  gadgets: 'Gadgets'
+wallet:
+  equipped: '{letters_black}Ausgerüstet {primary}%equipped_name%'
+gadgets:
+  shelf: 'WÄHLE EIN SPIELZEUG · ES LANDET IN DEINER HOTBAR'
 state:
-  equipped: '● Ausgerüstet'
-  locked: '● Gesperrt'
-  owned: '● Verfügbar'
-cooldown: 'Cooldown'
+  equipped: '{icon:on} Ausgerüstet'
+  locked: '{icon:locked} Gesperrt'
+  owned: 'Verfügbar'
+cooldown: '{info}{icon:clock} {letters}Abklingzeit{letters_black}: {info}%row_cooldown%'
 cta:
-  put: 'Wegpacken'
-  locked: 'Gesperrt'
-  equip: 'Ausrüsten'
+  put: '⎵ Weglegen'
+  equip: '⎵ Ausrüsten'
+why:
+  locked: 'Du besitzt dieses Gadget noch nicht'
 empty:
   title: 'Keine Gadgets'
-  hint: 'Frag das Team, ob es welche aktiviert'
-'off': 'Wegpacken'
-hint: 'Fahre über eine Karte, um zu lesen, was sie macht'
-close: 'Schließen'
+  hint: 'Bitte das Team, welche zu aktivieren'
+'off': 'Aktuelles weglegen'
+hint: '{highlight}Klick {letters_black}wählen  {highlight}Rechtsklick {letters_black}ausrüsten  {highlight}Leertaste {letters_black}Hauptaktion  {highlight}A/D {letters_black}Seite'

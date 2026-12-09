@@ -1,20 +1,22 @@
-# Words of the gadgets screen (screens/gadgets.html), one per t="key". Colours like {info} work here; keep the %placeholders%. Tooltip lines are split by <nl>.
-title: '{primary}Gadgets'
-subtitle: 'Escolha um brinquedo: vai para sua hotbar'
-equipped: 'equipado'
-tooltip: '{info}%row_title%<nl>{letters}%row_text%<nl><nl>{letters_black}Recarga {info}%row_cooldown%'
+# Palavras do ecrã de gadgets (screens/gadgets.html), uma por t="key". Cores como {info} funcionam aqui; mantém os %placeholders%.
+nav:
+  gadgets: 'Gadgets'
+wallet:
+  equipped: '{letters_black}Equipado {primary}%equipped_name%'
+gadgets:
+  shelf: 'ESCOLHE UM BRINQUEDO · VAI PARA A TUA HOTBAR'
 state:
-  equipped: '● Equipado'
-  locked: '● Bloqueado'
-  owned: '● Disponível'
-cooldown: 'Recarga'
+  equipped: '{icon:on} Equipado'
+  locked: '{icon:locked} Bloqueado'
+  owned: 'Disponível'
+cooldown: '{info}{icon:clock} {letters}Cooldown{letters_black}: {info}%row_cooldown%'
 cta:
-  put: 'Guardar'
-  locked: 'Bloqueado'
-  equip: 'Equipar'
+  put: '⎵ Guardar'
+  equip: '⎵ Equipar'
+why:
+  locked: 'Ainda não tens este gadget'
 empty:
-  title: 'Nenhum gadget'
-  hint: 'Peça à staff para ativar algum'
-'off': 'Guardar'
-hint: 'Passe o cursor num cartão para ver o que faz'
-close: 'Fechar'
+  title: 'Sem gadgets'
+  hint: 'Pede à staff para ativar alguns'
+'off': 'Guardar o atual'
+hint: '{highlight}Clique {letters_black}selecionar  {highlight}Clique direito {letters_black}equipar  {highlight}Espaço {letters_black}principal  {highlight}A/D {letters_black}página'

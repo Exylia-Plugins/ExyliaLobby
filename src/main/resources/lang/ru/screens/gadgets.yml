@@ -1,20 +1,22 @@
-# Words of the gadgets screen (screens/gadgets.html), one per t="key". Colours like {info} work here; keep the %placeholders%. Tooltip lines are split by <nl>.
-title: '{primary}Гаджеты'
-subtitle: 'Выбери игрушку: она попадёт в хотбар'
-equipped: 'надет'
-tooltip: '{info}%row_title%<nl>{letters}%row_text%<nl><nl>{letters_black}Перезарядка {info}%row_cooldown%'
+# Слова экрана гаджетов (screens/gadgets.html), по одному на t="key". Цвета вроде {info} работают здесь; сохраняй %placeholders%.
+nav:
+  gadgets: 'Гаджеты'
+wallet:
+  equipped: '{letters_black}Надето {primary}%equipped_name%'
+gadgets:
+  shelf: 'ВЫБЕРИ ИГРУШКУ · ОНА ПОПАДЁТ В ХОТБАР'
 state:
-  equipped: '● Надет'
-  locked: '● Закрыт'
-  owned: '● Доступен'
-cooldown: 'Перезарядка'
+  equipped: '{icon:on} Надето'
+  locked: '{icon:locked} Закрыто'
+  owned: 'Доступно'
+cooldown: '{info}{icon:clock} {letters}Перезарядка{letters_black}: {info}%row_cooldown%'
 cta:
-  put: 'Убрать'
-  locked: 'Закрыт'
-  equip: 'Взять'
+  put: '⎵ Убрать'
+  equip: '⎵ Надеть'
+why:
+  locked: 'У тебя ещё нет этого гаджета'
 empty:
   title: 'Нет гаджетов'
-  hint: 'Попроси персонал включить их'
-'off': 'Убрать'
-hint: 'Наведи на карточку, чтобы узнать, что она делает'
-close: 'Закрыть'
+  hint: 'Попроси стафф включить их'
+'off': 'Убрать текущий'
+hint: '{highlight}Клик {letters_black}выбрать  {highlight}ПКМ {letters_black}надеть  {highlight}Пробел {letters_black}главное  {highlight}A/D {letters_black}страница'

@@ -1,19 +1,27 @@
 # Words of the parkour screen (screens/parkour.html), one per t="key". Colours like {info} work here; keep the %placeholders%.
-title: '{info}Parkour'
-subtitle: 'Parcours und Endlos-Modi · Klick zum Spielen'
-done: 'Parcours geschafft'
-medals: 'Medaillen'
+nav:
+  parkour: 'Parkour'
+wallet:
+  done: '{letters_black}Strecken {info}%done%{letters_black}/%total%'
+  medals: '{highlight}{icon:star} %medals%'
+parkour:
+  board: 'STRECKEN UND ENDLOSMODI'
 kind:
-  course: 'Parcours'
-  mode: 'Endlos-Modus'
-best: 'Bestzeit'
-medal: 'Medaille'
-difficulty: 'Schwierigkeit'
-length: 'Länge'
-runs: 'Versuche'
-cta: 'Spielen'
+  course: '{letters_black}Strecke'
+  mode: '{letters_black}Endlosmodus'
+  course_line: '{letters_black}Strecke'
+  mode_line: '{letters_black}Endlosmodus'
+none: '{muted}—'
+state:
+  done: '{icon:on} Geschafft'
+  new: 'Neu'
+best: '{info}{icon:clock} {letters}Bestzeit{letters_black}: {info}%row_best%'
+medal: '{highlight}{icon:star} {letters}Medaille{letters_black}: %row_medal%'
+difficulty: '{warning}{icon:warning} {letters}Schwierigkeit{letters_black}: {warning}%row_detail%'
+runs: '{info}{icon:kills} {letters}Versuche{letters_black}: {info}%row_runs%'
+cta: '⎵ Spielen'
+details: 'Details und Top'
 empty:
   title: 'Noch kein Parkour'
-  hint: 'Ein Admin fügt Parcours mit /lobbyadmin hinzu'
-keys: 'Klick · spielen   Rechtsklick · Details und Top'
-close: 'Schließen'
+  hint: 'Ein Admin fügt Strecken mit /lobbyadmin hinzu'
+keys: '{highlight}Klick {letters_black}auswählen  {highlight}Rechtsklick {letters_black}Details und Top  {highlight}Leertaste {letters_black}spielen  {highlight}A/D {letters_black}blättern'
