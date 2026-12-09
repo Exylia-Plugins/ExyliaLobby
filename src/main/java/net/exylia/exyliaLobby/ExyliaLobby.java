@@ -25,7 +25,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.NotNull;
 import revxrsal.commands.Lamp;
-import revxrsal.commands.bukkit.BukkitLamp;
+import net.exylia.lib.command.lamp.ExyliaLamp;
 import revxrsal.commands.bukkit.actor.BukkitCommandActor;
 import revxrsal.commands.orphan.Orphans;
 import revxrsal.commands.command.CommandActor;
@@ -83,8 +83,13 @@ public final class ExyliaLobby {
 
         hub.load();
 
-        lamp = BukkitLamp.builder(plugin)
-                .commandCondition(command -> {
+        lamp = ExyliaLamp.of(plugin)
+                .ids("lobby-module", () -> registered.stream().map(LobbyModule::getId).toList())
+                .ids("module-state", () -> List.of("on", "off", "true", "false"))
+                .ids("parkour-course", () -> parkour().map(net.exylia.exyliaLobby.module.parkour.ParkourModule::courseIds).orElse(List.of()))
+                .ids("parkour-run", () -> parkourRuns(false))
+                .ids("parkour-board", () -> parkourRuns(true))
+                .configure(builder -> builder.commandCondition(command -> {
                     java.lang.reflect.Method method = command.command().function().method();
                     String off = modules.offModuleOf(method).orElseGet(() -> registered.stream()
                             .filter(module -> !module.isEnabled() && module.ownsCommand(method.getDeclaringClass()))
@@ -97,7 +102,7 @@ public final class ExyliaLobby {
                         public void sendTo(@NotNull CommandActor actor) {
                         }
                     };
-                })
+                }))
                 .build();
         lamp.register(Orphans.path(config.get().adminCommand().toArray(String[]::new)).handler(new AdminCommand(this)));
         for (Object handler : modules.allCommandHandlers()) lamp.register(handler);
@@ -145,5 +150,22 @@ public final class ExyliaLobby {
                         + (change.entered() ? " entering" : " leaving") + " the lobby", failed);
             }
         }
+    }
+
+    private java.util.Optional<net.exylia.exyliaLobby.module.parkour.ParkourModule> parkour() {
+        return registered.stream().filter(net.exylia.exyliaLobby.module.parkour.ParkourModule.class::isInstance)
+                .map(net.exylia.exyliaLobby.module.parkour.ParkourModule.class::cast).findFirst();
+    }
+
+    /** Courses and endless modes: what {@code /parkour <name>} and the boards accept. */
+    private List<String> parkourRuns(boolean periods) {
+        return parkour().map(module -> {
+            List<String> all = new ArrayList<>(module.courseIds());
+            all.addAll(module.modeIds());
+            if (periods) for (String name : List.copyOf(all)) {
+                for (String period : List.of("monthly", "weekly", "daily")) all.add(name + "-" + period);
+            }
+            return all;
+        }).orElse(List.of());
     }
 }

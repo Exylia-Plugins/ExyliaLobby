@@ -4,7 +4,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import revxrsal.commands.annotation.CommandPlaceholder;
 import revxrsal.commands.annotation.Optional;
-import revxrsal.commands.annotation.Single;
+import net.exylia.lib.command.lamp.Ids;
 import revxrsal.commands.annotation.Subcommand;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
 import revxrsal.commands.orphan.OrphanCommand;
@@ -20,7 +20,7 @@ final class ParkourCommand implements OrphanCommand {
     }
 
     @CommandPlaceholder
-    public void parkour(Player player, @Optional @Single String what) {
+    public void parkour(Player player, @Optional @Ids("parkour-run") String what) {
         if (what == null) module.openCourses(player);
         else module.play(player, what);
     }
@@ -36,7 +36,7 @@ final class ParkourCommand implements OrphanCommand {
     }
 
     @Subcommand("top")
-    public void top(CommandSender player, @Single String board) {
+    public void top(CommandSender player, @Ids("parkour-board") String board) {
         module.top(player, board);
     }
 }

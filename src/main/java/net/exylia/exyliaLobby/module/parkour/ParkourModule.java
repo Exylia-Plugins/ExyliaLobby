@@ -246,6 +246,16 @@ public final class ParkourModule extends LobbyModule implements Busy {
                 .flatMap(List::stream).toList();
     }
 
+    /** Course ids, for command suggestions (read from memory). */
+    public List<String> courseIds() {
+        return courses == null ? List.of() : List.copyOf(courses.get().courses().keySet());
+    }
+
+    /** Endless mode ids, for command suggestions. */
+    public List<String> modeIds() {
+        return java.util.Arrays.stream(EndlessMode.values()).map(EndlessMode::id).toList();
+    }
+
     void openCourses(Player player) {
         screens.openList(player);
     }

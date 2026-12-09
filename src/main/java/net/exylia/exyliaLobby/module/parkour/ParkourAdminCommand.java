@@ -2,6 +2,7 @@ package net.exylia.exyliaLobby.module.parkour;
 
 import net.exylia.exyliaLobby.Permissions;
 import org.bukkit.entity.Player;
+import net.exylia.lib.command.lamp.Ids;
 import revxrsal.commands.annotation.Single;
 import revxrsal.commands.annotation.Subcommand;
 import revxrsal.commands.bukkit.annotation.CommandPermission;
@@ -23,37 +24,37 @@ final class ParkourAdminCommand implements OrphanCommand {
     }
 
     @Subcommand("parkour setstart")
-    public void setStart(Player admin, @Single String course) {
+    public void setStart(Player admin, @Ids("parkour-course") String course) {
         module.setStart(admin, course, null);
     }
 
     @Subcommand("parkour addcheckpoint")
-    public void addCheckpoint(Player admin, @Single String course) {
+    public void addCheckpoint(Player admin, @Ids("parkour-course") String course) {
         module.addCheckpoint(admin, course, null);
     }
 
     @Subcommand("parkour setfinish")
-    public void setFinish(Player admin, @Single String course) {
+    public void setFinish(Player admin, @Ids("parkour-course") String course) {
         module.setFinish(admin, course, null);
     }
 
     @Subcommand("parkour addkill")
-    public void addKill(Player admin, @Single String course) {
+    public void addKill(Player admin, @Ids("parkour-course") String course) {
         module.addKill(admin, course, null);
     }
 
     @Subcommand("parkour medals")
-    public void medals(Player admin, @Single String course, double gold, double silver, double bronze) {
+    public void medals(Player admin, @Ids("parkour-course") String course, double gold, double silver, double bronze) {
         module.setMedals(admin, course, gold, silver, bronze);
     }
 
     @Subcommand("parkour delete")
-    public void delete(Player admin, @Single String course) {
+    public void delete(Player admin, @Ids("parkour-course") String course) {
         module.delete(admin, course);
     }
 
     @Subcommand("parkour board")
-    public void board(Player admin, @Single String board) {
+    public void board(Player admin, @Ids("parkour-board") String board) {
         module.board(admin, board, null);
     }
 

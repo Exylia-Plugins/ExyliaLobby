@@ -8,7 +8,7 @@ import net.exylia.lib.text.PluginMessages;
 import net.exylia.lib.text.Values;
 import org.bukkit.command.CommandSender;
 import java.util.stream.Collectors;
-import revxrsal.commands.annotation.Single;
+import net.exylia.lib.command.lamp.Ids;
 import org.bukkit.entity.Player;
 import revxrsal.commands.annotation.CommandPlaceholder;
 import revxrsal.commands.annotation.Subcommand;
@@ -36,12 +36,12 @@ public final class AdminCommand implements OrphanCommand {
     }
 
     @Subcommand("module")
-    public void module(CommandSender sender, @Single String id) {
+    public void module(CommandSender sender, @Ids("lobby-module") String id) {
         switchModule(sender, id, null);
     }
 
     @Subcommand("module")
-    public void module(CommandSender sender, @Single String id, @Single String state) {
+    public void module(CommandSender sender, @Ids("lobby-module") String id, @Ids("module-state") String state) {
         switch (state.toLowerCase()) {
             case "on", "true" -> switchModule(sender, id, true);
             case "off", "false" -> switchModule(sender, id, false);
