@@ -149,10 +149,12 @@ public final class StateModule extends LobbyModule implements Listener {
             player.setGameMode(now.gameMode());
         }
 
-        before.health = player.getHealth();
+        // A crash left the lobby's full bars on the player; the marker holds what they had.
+        boolean stored = crashed != null && crashed.length == 9;
+        before.health = stored ? number(crashed[6], player.getHealth()) : player.getHealth();
         if (now.fullHealth()) player.setHealth(player.getMaxHealth());
-        before.food = player.getFoodLevel();
-        before.saturation = player.getSaturation();
+        before.food = stored ? (int) number(crashed[7], player.getFoodLevel()) : player.getFoodLevel();
+        before.saturation = stored ? (float) number(crashed[8], player.getSaturation()) : player.getSaturation();
         if (now.fullHunger()) {
             player.setFoodLevel(20);
             player.setSaturation(20f);
@@ -191,7 +193,9 @@ public final class StateModule extends LobbyModule implements Listener {
         }
         if (crashed == null) {
             player.getPersistentDataContainer().set(crashKey, PersistentDataType.STRING,
-                    (before.mode == null ? "-" : before.mode.name()) + ";" + allowFlight + ";" + flying);
+                    (before.mode == null ? "-" : before.mode.name()) + ";" + allowFlight + ";" + flying
+                            + ";" + player.getLevel() + ";" + player.getExp() + ";" + player.getTotalExperience()
+                            + ";" + before.health + ";" + before.food + ";" + before.saturation);
         }
 
         if (now.time() >= 0) {
@@ -207,9 +211,9 @@ public final class StateModule extends LobbyModule implements Listener {
         }
         if (now.xpBar()) {
             before.xpTouched = true;
-            before.level = player.getLevel();
-            before.exp = player.getExp();
-            before.total = player.getTotalExperience();
+            before.level = stored ? (int) number(crashed[3], player.getLevel()) : player.getLevel();
+            before.exp = stored ? (float) number(crashed[4], player.getExp()) : player.getExp();
+            before.total = stored ? (int) number(crashed[5], player.getTotalExperience()) : player.getTotalExperience();
             showXp(player);
         }
     }
@@ -262,12 +266,26 @@ public final class StateModule extends LobbyModule implements Listener {
         player.setExp((float) Math.max(0, Math.min(0.999, now.xpProgress())));
     }
 
-    /** The mode, flight and flying a lobby visit that never ended recorded, or null when there is none. */
+    private static double number(String value, double fallback) {
+        try {
+            return Double.parseDouble(value);
+        } catch (NumberFormatException garbage) {
+            return fallback;
+        }
+    }
+
     private String[] crashed(Player player) {
-        String value = player.getPersistentDataContainer().get(crashKey, PersistentDataType.STRING);
+        return marker(player.getPersistentDataContainer().get(crashKey, PersistentDataType.STRING));
+    }
+
+    /**
+     * What a lobby visit that never ended recorded, or null when there is none: mode, flight and flying, then (since
+     * 1.13.5) level, exp, total experience, health, food and saturation.
+     */
+    static String[] marker(String value) {
         if (value == null) return null;
         String[] parts = value.split(";");
-        if (parts.length != 3) return null;
+        if (parts.length != 3 && parts.length != 9) return null;
         try {
             if (!parts[0].equals("-")) GameMode.valueOf(parts[0]);
         } catch (IllegalArgumentException unknown) {
