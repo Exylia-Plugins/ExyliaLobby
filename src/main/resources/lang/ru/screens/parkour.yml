@@ -24,4 +24,4 @@ details: 'Детали и топ'
 empty:
   title: 'Паркура пока нет'
   hint: 'Админ добавляет трассы через /lobbyadmin'
-keys: '{highlight}Клик {letters_black}выбрать  {highlight}ПКМ {letters_black}детали и топ  {highlight}Пробел {letters_black}играть  {highlight}A/D {letters_black}страница'
+keys: '{highlight}ПКМ {letters_black}детали и топ {letters_black}· {highlight}A/D {letters_black}страница'

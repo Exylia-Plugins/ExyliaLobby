@@ -3,7 +3,7 @@
 # The hud settings an admin tunes. Everything else is in
 # modules/hud/config.yml.
 
-title: "{primary}&lAJUSTES {letters_black}» {highlight}HUD"
+title: "{primary}&lCONFIG {letters_black}» {highlight}HUD"
 size: 27
 type: SIMPLE
 

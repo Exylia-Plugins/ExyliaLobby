@@ -3,7 +3,7 @@
 # Ustawienia widoczności, które dostosowuje admin. Wszystko inne znajduje się w
 # modules/visibility/config.yml.
 
-title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Widoczność"
+title: "{primary}&lOPCJE {letters_black}» {highlight}Widoczność"
 size: 27
 type: SIMPLE
 

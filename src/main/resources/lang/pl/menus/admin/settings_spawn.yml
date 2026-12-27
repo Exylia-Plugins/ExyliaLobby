@@ -3,7 +3,7 @@
 # Ustawienia spawnu, które dostosowuje admin. Wszystko inne jest w
 # modules/spawn/config.yml.
 
-title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Spawn"
+title: "{primary}&lOPCJE {letters_black}» {highlight}Spawn"
 size: 27
 type: SIMPLE
 

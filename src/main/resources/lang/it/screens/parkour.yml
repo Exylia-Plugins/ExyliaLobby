@@ -24,4 +24,4 @@ details: 'Dettagli e classifica'
 empty:
   title: 'Ancora nessun parkour'
   hint: 'Un admin aggiunge percorsi con /lobbyadmin'
-keys: '{highlight}Clic {letters_black}seleziona  {highlight}Clic destro {letters_black}dettagli e classifica  {highlight}Spazio {letters_black}gioca  {highlight}A/D {letters_black}pagina'
+keys: '{highlight}Clic destro {letters_black}dettagli e classifica {letters_black}· {highlight}A/D {letters_black}pagina'

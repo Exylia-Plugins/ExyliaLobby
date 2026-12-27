@@ -19,4 +19,4 @@ empty:
   title: 'No gadgets'
   hint: 'Ask the staff to switch some on'
 'off': 'Put away current'
-hint: '{highlight}Click {letters_black}select  {highlight}Right-click {letters_black}equip  {highlight}Space {letters_black}main  {highlight}A/D {letters_black}page'
+hint: '{highlight}Right-click {letters_black}equip {letters_black}· {highlight}A/D {letters_black}page'

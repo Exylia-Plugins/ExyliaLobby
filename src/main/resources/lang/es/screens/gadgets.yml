@@ -19,4 +19,4 @@ empty:
   title: 'Sin gadgets'
   hint: 'Pide al staff que active alguno'
 'off': 'Guardar el actual'
-hint: '{highlight}Clic {letters_black}elegir  {highlight}Clic derecho {letters_black}equipar  {highlight}Espacio {letters_black}principal  {highlight}A/D {letters_black}página'
+hint: '{highlight}Clic derecho {letters_black}equipar {letters_black}· {highlight}A/D {letters_black}página'

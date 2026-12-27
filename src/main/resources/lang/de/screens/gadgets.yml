@@ -18,4 +18,4 @@ empty:
   title: 'Keine Gadgets'
   hint: 'Bitte das Team, welche zu aktivieren'
 'off': 'Aktuelles weglegen'
-hint: '{highlight}Klick {letters_black}wählen  {highlight}Rechtsklick {letters_black}ausrüsten  {highlight}Leertaste {letters_black}Hauptaktion  {highlight}A/D {letters_black}Seite'
+hint: '{highlight}Rechtsklick {letters_black}ausrüsten {letters_black}· {highlight}A/D {letters_black}Seite'

@@ -3,7 +3,7 @@
 # HUD-innstillingene en admin justerer. Alt annet ligger i
 # modules/hud/config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}HUD"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}HUD"
 size: 27
 type: SIMPLE
 

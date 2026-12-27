@@ -3,7 +3,7 @@
 # Die Join-Nachrichten-Einstellungen, die ein Admin anpasst. Alles andere steht in
 # modules/join/config.yml.
 
-title: "{primary}&lEINSTELLUNGEN {letters_black}» {highlight}Join-Nachrichten"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Join-Nachrichten"
 size: 27
 type: SIMPLE
 

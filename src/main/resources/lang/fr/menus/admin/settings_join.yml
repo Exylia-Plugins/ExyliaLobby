@@ -3,7 +3,7 @@
 # The join messages settings an admin tunes. Everything else is in
 # modules/join/config.yml.
 
-title: "{primary}&lPARAMÈTRES {letters_black}» {highlight}Messages de connexion"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Connexion"
 size: 27
 type: SIMPLE
 

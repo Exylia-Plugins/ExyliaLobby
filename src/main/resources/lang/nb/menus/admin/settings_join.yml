@@ -3,7 +3,7 @@
 # Innstillingene for innloggingsmeldinger en admin justerer. Alt annet ligger i
 # modules/join/config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Innlogging"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Innlogging"
 size: 27
 type: SIMPLE
 

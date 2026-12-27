@@ -24,4 +24,4 @@ details: 'Szczegóły i top'
 empty:
   title: 'Brak parkouru'
   hint: 'Admin dodaje trasy przez /lobbyadmin'
-keys: '{highlight}Klik {letters_black}wybierz  {highlight}PPM {letters_black}szczegóły i top  {highlight}Spacja {letters_black}graj  {highlight}A/D {letters_black}strona'
+keys: '{highlight}PPM {letters_black}szczegóły i top {letters_black}· {highlight}A/D {letters_black}strona'

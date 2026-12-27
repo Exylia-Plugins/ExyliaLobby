@@ -3,7 +3,7 @@
 # Le impostazioni di stato che un admin regola. Tutto il resto è in
 # modules/state/config.yml.
 
-title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Stato"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Stato"
 size: 36
 type: SIMPLE
 

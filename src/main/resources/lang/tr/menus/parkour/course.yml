@@ -1,4 +1,4 @@
-menu-version: 1
+menu-version: 2
 # Tek bir parkur. # Sana kalmış: yeni varsayılanlar /exylialib updates içinde bekler.
 
 title: '{primary}&lPARKOUR {letters_black}» {highlight}%course_name%'

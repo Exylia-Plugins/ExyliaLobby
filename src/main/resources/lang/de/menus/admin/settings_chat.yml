@@ -3,7 +3,7 @@
 # Die Chat-Einstellungen, die ein Admin anpasst. Alles andere steht in
 # modules/chat/config.yml.
 
-title: "{primary}&lEINSTELLUNGEN {letters_black}» {highlight}Chat"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Chat"
 size: 27
 type: SIMPLE
 

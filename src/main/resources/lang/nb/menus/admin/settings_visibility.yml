@@ -3,7 +3,7 @@
 # Synlighetsinnstillingene en admin justerer. Alt annet ligger i
 # modules/visibility/config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Synlighet"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Synlighet"
 size: 27
 type: SIMPLE
 

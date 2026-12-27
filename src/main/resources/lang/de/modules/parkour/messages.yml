@@ -72,7 +72,7 @@ endless-ended:
 - '  {letters_black}· {letters}Bestwert{letters_black}: {highlight}%best% {letters_black}(#%rank%)'
 - '  %retry%'
 - ''
-retry: <click:run_command:'/%command% %mode_id%'><hover:show_text:'{letters}Empieza una nueva partida'>{success}&l[↻ NOCHMAL]</hover></click>
+retry: '<click:run_command:''/%command% %mode_id%''><hover:show_text:''{letters}Startet einen neuen Lauf''>{success}&l[↻ NOCHMAL]</hover></click>'
 
 # Ein Lauf, der wegen etwas Unerlaubtem beendet wurde. %reason% ist einer der Gründe von unten.
 cheated: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Lauf beendet: %reason%.'

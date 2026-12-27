@@ -3,9 +3,9 @@
   lang/<code>/menus/gadgets/list.yml and reads that menu's values and rows, so the chest's actions work unchanged;
   clients that cannot draw screens get that chest.
 
-  Composition (Coll+Detail): the left is the shelf, one tile per gadget (icon, name, a state word); the right is the pick
-  drawn big (item3d on a plinth) with what it does, its cooldown and the buttons. Left click selects, right click equips
-  (written in the hint), Space is the main button, A/D page.
+  Composition (a toy stall): the picked toy turns big under the awning, with the hotbar slot you carry under it; beside it
+  the shelf, one tile per gadget (icon, name, a state word); the counter below says what it does, equips it on Space and
+  holds its cooldown and the rest. Left click selects, right click equips (written on screen), A/D page.
 
   One file for every language: the words come from lang/<code>/screens/gadgets.yml (t="key"). The look is in theme.css and
   gadgets.css; put your own rules in custom.css next to them and this file keeps updating with the plugin.
@@ -14,7 +14,7 @@
   Values: equipped_name ('' or none when nothing is equipped).
   Rows (source="main"): row_id, row_icon, row_title, row_text (lines split by <nl>), row_cooldown,
   row_state (equipped, owned or locked).
-  State: pick_gadgets (the gadget shown in the panel; the first one until a pick).
+  State: pick_gadgets (the gadget on the stall; the first one until a pick).
   Actions: exylialobby:gadgets_equip <gadget> (equips it, or puts it away when it is yours), exylialobby:gadgets_off.
   States to capture: empty shelf; panel on an owned gadget (Equip), on the equipped one (Put away), on a locked one (button
   disabled with its reason); a full second page.
@@ -29,51 +29,69 @@
     <column class="c-body">
       <row class="c-hdr">
         <c-tab name="gadgets" action="sound ui.button.click 0.3 1.2" label="nav.gadgets" on="true" tone="primary">Gadgets</c-tab>
-        <box class="spacer"/>
-        <small t="wallet.equipped">{letters_black}Equipped {primary}%equipped_name%</small>
       </row>
       <box class="c-hair"/>
 
       <column class="c-stage">
-        <row class="gd">
-          <column class="gd-shelf">
-            <small class="c-kicker" t="gadgets.shelf">PICK A TOY · IT GOES TO YOUR HOTBAR</small>
-            <grid class="gd-grid" source="main" columns="4" rows="2" track="%row_id%">
-              <column class="c-card gd-tile ${row_state}" id="gd-%row_id%" selected="${pick('pick_gadgets') == row_id}"
-                      action="set pick_gadgets %row_id%; sound ui.button.click 0.3 1.2"
-                      action-right="exylialobby:gadgets_equip %row_id%">
-                <item material="%row_icon%" class="gd-icon"/>
-                <b class="gd-name">%row_title%</b>
-                <row if="row_state == 'equipped'" class="c-badge equipped"><small t="state.equipped">{icon:on} Equipped</small></row>
-                <row else if="row_state == 'locked'" class="c-badge locked"><small t="state.locked">{icon:locked} Locked</small></row>
-                <row else class="c-badge owned"><small t="state.owned">Available</small></row>
-              </column>
-              <empty><c-empty icon="ENDER_CHEST" line="empty.title" hint="empty.hint"/></empty>
-            </grid>
-            <row class="gd-foot"><pager for="main" keys="a d"/><box class="spacer"/><c-hint label="hint"/></row>
-          </column>
-
-          <detail source="main" key="row_id" state="pick_gadgets">
-            <column class="c-detail gd-detail">
-              <c-hero icon="%row_icon%" name="%row_title%" size="m"/>
-              <row if="row_state == 'equipped'" class="c-badge equipped"><small t="state.equipped">{icon:on} Equipped</small></row>
-              <row else if="row_state == 'locked'" class="c-badge locked"><small t="state.locked">{icon:locked} Locked</small></row>
-              <row else class="c-badge owned"><small t="state.owned">Available</small></row>
-              <p class="gd-text">%row_text%</p>
-              <small class="c-stat" t="cooldown">{info}{icon:clock} {letters}Cooldown{letters_black}: {info}%row_cooldown%</small>
-              <box class="spacer"/>
-              <column class="gd-acts">
-                <button if="row_state == 'equipped'" id="gd-main" class="c-act main success" key="space"
-                        action="exylialobby:gadgets_equip %row_id%" t="cta.put">⎵ Put away</button>
-                <button else id="gd-main" class="c-act main success" key="space" disabled="${row_state == 'locked'}"
-                        action="exylialobby:gadgets_equip %row_id%; burst #gd-main 8 var(--success)"
-                        deny="animate shake; sound entity.villager.no" t="cta.equip">⎵ Equip</button>
-                <small if="row_state == 'locked'" class="c-why" t="why.locked">You do not own this gadget yet</small>
-                <button id="gd-off" class="c-act ghost" action="exylialobby:gadgets_off" t="off">Put away current</button>
-              </column>
-            </column>
-          </detail>
+        <row class="lb-head">
+          <small class="c-kicker" t="gadgets.shelf">PICK A TOY · IT GOES TO YOUR HOTBAR</small>
+          <box class="spacer"/>
+          <pager for="main" keys="a d"/>
         </row>
+        <row class="gd">
+          <!-- The stall: the picked toy under its awning, and the hotbar slot with the one you carry -->
+          <column class="gd-stall">
+            <row class="gd-awning"><for each="i in 1..10"><box class="gd-stripe" priority="low"/></for></row>
+            <column class="gd-show">
+              <box class="gd-stand" priority="low"/>
+              <detail source="main" key="row_id" state="pick_gadgets">
+                <item3d material="%row_icon%" spin="24" class="gd-big"/>
+                <empty><item3d material="ENDER_CHEST" spin="24" class="gd-big"/></empty>
+              </detail>
+            </column>
+            <row class="gd-hotbar">
+              <column class="gd-slot"><for each="g in main"><item if="g.row_state == 'equipped'" material="%row_icon%" class="gd-slot-icon"/></for></column>
+              <small class="gd-worn" t="wallet.equipped">{letters_black}Equipped {primary}%equipped_name%</small>
+            </row>
+          </column>
+          <!-- The shelf -->
+          <grid class="gd-grid" source="main" columns="4" rows="3" track="%row_id%">
+            <column class="c-card gd-tile ${row_state}" id="gd-%row_id%" selected="${pick('pick_gadgets') == row_id}"
+                    action="set pick_gadgets %row_id%; sound ui.button.click 0.3 1.2"
+                    action-right="exylialobby:gadgets_equip %row_id%">
+              <item material="%row_icon%" class="gd-icon"/>
+              <small class="gd-name">%row_title%</small>
+              <small if="row_state == 'equipped'" class="gd-state on" t="state.equipped">{icon:on} Equipped</small>
+              <small else if="row_state == 'locked'" class="gd-state no" t="state.locked">{icon:locked} Locked</small>
+              <small else class="gd-state" t="state.owned">Available</small>
+            </column>
+            <empty><c-empty icon="ENDER_CHEST" line="empty.title" hint="empty.hint"/></empty>
+          </grid>
+        </row>
+        <!-- The counter: what it is, the one thing to do with it, and the rest -->
+        <detail source="main" key="row_id" state="pick_gadgets">
+        <row id="floor" class="lb-floor">
+          <box class="lb-lip"/>
+            <column class="lb-read">
+              <b class="lb-name">%row_title%</b>
+              <small class="lb-say">%row_text%</small>
+            </column>
+            <column class="lb-do">
+              <button if="row_state == 'equipped'" id="gd-main" class="c-act main primary lb-act" key="space"
+                      action="exylialobby:gadgets_equip %row_id%" t="cta.put">⎵ Put away</button>
+              <button else id="gd-main" class="c-act main success lb-act" key="space" disabled="${row_state == 'locked'}"
+                      action="exylialobby:gadgets_equip %row_id%; burst #gd-main 8 var(--success)"
+                      deny="animate shake; sound entity.villager.no" t="cta.equip">⎵ Equip</button>
+              <small if="row_state == 'locked'" class="lb-why" t="why.locked">You do not own this gadget yet</small>
+              <small else class="lb-after" t="hint"/>
+            </column>
+            <column class="lb-tune">
+              <small class="c-stat" t="cooldown">{info}{icon:clock} {letters}Cooldown{letters_black}: {info}%row_cooldown%</small>
+              <button id="gd-off" class="c-act ghost lb-side" action="exylialobby:gadgets_off" t="off">Put away current</button>
+            </column>
+        </row>
+        <empty/>
+        </detail>
       </column>
     </column>
   </row>

@@ -3,7 +3,7 @@
 # The visibility settings an admin tunes. Everything else is in
 # modules/visibility/config.yml.
 
-title: "{primary}&lНАСТРОЙКИ {letters_black}» {highlight}Видимость"
+title: "{primary}&lОПЦИИ {letters_black}» {highlight}Видимость"
 size: 27
 type: SIMPLE
 

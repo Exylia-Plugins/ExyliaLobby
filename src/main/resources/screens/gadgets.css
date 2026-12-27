@@ -1,12 +1,24 @@
-/* The gadgets screen: the shelf and its panel. Prefix gd-. */
-.gd { flex-grow: 1; flex-direction: row; gap: 8px; }
-.gd-shelf { flex-grow: 1; gap: 4px; }
-.gd-grid { gap: 4px; }
-.gd-tile { width: 62px; height: 86px; align-items: center; justify-content: center; gap: 3px; padding: 4px; }
+/* The gadgets screen: a toy stall, its shelf and its counter. Prefix gd-. */
+.gd { flex-direction: row; gap: 6px; height: 148px; align-items: stretch; }
+.gd-stall { width: 140px; gap: 0; background: var(--s1); }
+.gd-awning { flex-direction: row; gap: 0; height: 9px; }
+.gd-stripe { width: 14px; height: 9px; background: var(--secondary); }
+.gd-stripe:nth-child(even) { background: var(--letters); }
+.gd-show { height: 113px; align-items: center; justify-content: center; }
+.gd-stand { position: absolute; left: 24px; right: 24px; bottom: 4px; height: 5px; background: var(--s4); }
+.gd-big { width: 88px; height: 88px; }
+.gd-show empty { padding: 0; }
+.gd-hotbar { flex-direction: row; align-items: center; gap: 6px; height: 26px; padding: 0 5px; background: var(--s2); }
+.gd-slot { width: 20px; height: 20px; align-items: center; justify-content: center; background: var(--s4); outline: 1px var(--letters-black); }
+.gd-slot-icon { width: 16px; height: 16px; }
+.gd-worn { white-space: normal; max-width: 102px; }
+.gd-grid { flex-grow: 1; gap: 4px; }
+.gd-tile { width: 67px; height: 46px; gap: 0; padding: 2px 1px 0 1px; }
+.gd-tile[selected] { background: var(--s4); outline: 2px var(--secondary-light); transform: none; }
 .gd-tile.locked { background: var(--s1); }
+.gd-tile.equipped { background: #1c3a30; }
 .gd-icon { width: 24px; height: 24px; }
-.gd-name { font-size: 7px; max-width: 54px; }
-.gd-foot { flex-direction: row; align-items: center; gap: 6px; }
-.gd-detail { gap: 4px; align-items: center; }
-.gd-text { font-size: 6px; color: var(--letters-black); max-width: 138px; white-space: normal; }
-.gd-acts { gap: 3px; align-items: stretch; width: 138px; }
+.gd-name { width: 64px; white-space: nowrap; justify-content: center; text-align: center; }
+.gd-state { font-size: 7px; color: var(--letters-black); }
+.gd-state.on { color: var(--success); }
+.gd-state.no { color: var(--warning); }

@@ -24,4 +24,4 @@ details: 'Detaljer og topp'
 empty:
   title: 'Ingen parkour ennå'
   hint: 'En admin legger til med /lobbyadmin'
-keys: '{highlight}Klikk {letters_black}velg  {highlight}Høyreklikk {letters_black}detaljer og topp  {highlight}Mellomrom {letters_black}spill  {highlight}A/D {letters_black}side'
+keys: '{highlight}Høyreklikk {letters_black}detaljer og topp {letters_black}· {highlight}A/D {letters_black}side'

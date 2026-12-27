@@ -3,7 +3,7 @@
 # Le impostazioni del parkour che un admin regola. Tutto il resto è in
 # modules/parkour/config.yml.
 
-title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Parkour"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Parkour"
 size: 36
 type: SIMPLE
 

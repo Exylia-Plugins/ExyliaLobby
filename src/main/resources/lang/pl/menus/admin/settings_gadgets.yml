@@ -3,7 +3,7 @@
 # Ustawienia gadżetów, które dostraja admin. Wszystko inne znajduje się w
 # modules/gadgets/config.yml.
 
-title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Gadżety"
+title: "{primary}&lOPCJE {letters_black}» {highlight}Gadżety"
 size: 36
 type: SIMPLE
 

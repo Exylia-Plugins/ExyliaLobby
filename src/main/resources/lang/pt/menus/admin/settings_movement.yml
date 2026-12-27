@@ -3,7 +3,7 @@
 # The movement settings an admin tunes. Everything else is in
 # modules/movement/config.yml.
 
-title: "{primary}&lAJUSTES {letters_black}» {highlight}Movimento"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Movimento"
 size: 27
 type: SIMPLE
 

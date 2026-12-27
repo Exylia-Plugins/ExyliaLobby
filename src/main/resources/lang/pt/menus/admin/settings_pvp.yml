@@ -3,7 +3,7 @@
 # The lobby pvp settings an admin tunes. Everything else is in
 # modules/pvp/config.yml.
 
-title: "{primary}&lAJUSTES {letters_black}» {highlight}PvP do lobby"
+title: "{primary}&lCONFIG {letters_black}» {highlight}PvP do lobby"
 size: 27
 type: SIMPLE
 

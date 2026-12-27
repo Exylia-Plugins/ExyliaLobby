@@ -24,4 +24,4 @@ details: 'Detaylar ve sıralama'
 empty:
   title: 'Henüz parkur yok'
   hint: 'Bir yönetici /lobbyadmin ile parkur ekler'
-keys: '{highlight}Tıkla {letters_black}seç  {highlight}Sağ tık {letters_black}detaylar ve sıralama  {highlight}Boşluk {letters_black}oyna  {highlight}A/D {letters_black}sayfa'
+keys: '{highlight}Sağ tık {letters_black}detaylar ve sıralama {letters_black}· {highlight}A/D {letters_black}sayfa'

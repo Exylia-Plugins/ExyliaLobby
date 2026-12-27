@@ -19,4 +19,4 @@ empty:
   title: 'Sem gadgets'
   hint: 'Pede à staff para ativar alguns'
 'off': 'Guardar o atual'
-hint: '{highlight}Clique {letters_black}selecionar  {highlight}Clique direito {letters_black}equipar  {highlight}Espaço {letters_black}principal  {highlight}A/D {letters_black}página'
+hint: '{highlight}Clique direito {letters_black}equipar {letters_black}· {highlight}A/D {letters_black}página'

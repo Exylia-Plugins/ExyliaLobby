@@ -3,7 +3,7 @@
 # Chatinnstillingene en admin justerer. Alt annet ligger i
 # modules/chat/config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Chat"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Chat"
 size: 27
 type: SIMPLE
 

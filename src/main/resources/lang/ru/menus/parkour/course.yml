@@ -1,4 +1,4 @@
-menu-version: 1
+menu-version: 2
 # Одна трасса паркура. # Можно менять стиль: новые значения по умолчанию ждут в /exylialib updates.
 
 title: '{primary}&lПАРКУР {letters_black}» {highlight}%course_name%'

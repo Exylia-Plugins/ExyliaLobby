@@ -3,7 +3,7 @@
 # Die Onboarding-Einstellungen, die ein Admin anpasst. Alles andere steht in
 # modules/onboarding/config.yml.
 
-title: "{primary}&lEINSTELLUNGEN {letters_black}» {highlight}Onboarding"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Onboarding"
 size: 27
 type: SIMPLE
 

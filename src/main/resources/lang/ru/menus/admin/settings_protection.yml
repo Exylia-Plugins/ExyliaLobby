@@ -3,7 +3,7 @@
 # The protection settings an admin tunes. Everything else is in
 # modules/protection/config.yml.
 
-title: "{primary}&lНАСТРОЙКИ {letters_black}» {highlight}Защита"
+title: "{primary}&lОПЦИИ {letters_black}» {highlight}Защита"
 size: 36
 type: SIMPLE
 

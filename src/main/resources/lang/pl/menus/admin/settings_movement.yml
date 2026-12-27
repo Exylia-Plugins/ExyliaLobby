@@ -3,7 +3,7 @@
 # Ustawienia ruchu, które dostrajasz jako admin. Wszystko inne znajduje się w
 # modules/movement/config.yml.
 
-title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Ruch"
+title: "{primary}&lOPCJE {letters_black}» {highlight}Ruch"
 size: 27
 type: SIMPLE
 

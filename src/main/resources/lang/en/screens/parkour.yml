@@ -24,4 +24,4 @@ details: 'Details and top'
 empty:
   title: 'No parkour yet'
   hint: 'An admin adds courses with /lobbyadmin'
-keys: '{highlight}Click {letters_black}select  {highlight}Right-click {letters_black}details and top  {highlight}Space {letters_black}play  {highlight}A/D {letters_black}page'
+keys: '{highlight}Right-click {letters_black}details and top {letters_black}· {highlight}A/D {letters_black}page'

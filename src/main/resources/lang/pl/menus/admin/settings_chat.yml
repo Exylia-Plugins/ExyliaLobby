@@ -3,7 +3,7 @@
 # Ustawienia czatu, które dostosowuje admin. Wszystko inne znajduje się w
 # modules/chat/config.yml.
 
-title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Czat"
+title: "{primary}&lOPCJE {letters_black}» {highlight}Czat"
 size: 27
 type: SIMPLE
 

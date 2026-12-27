@@ -1,4 +1,4 @@
-menu-version: 1
+menu-version: 2
 # One parkour course. # Yours to restyle: new defaults wait in /exylialib updates.
 
 title: '{primary}&lPARKOUR {letters_black}» {highlight}%course_name%'

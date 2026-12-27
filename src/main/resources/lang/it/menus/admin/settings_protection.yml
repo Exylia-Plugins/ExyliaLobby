@@ -3,7 +3,7 @@
 # Le impostazioni di protezione che un admin regola. Tutto il resto è in
 # modules/protection/config.yml.
 
-title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Protezione"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Protezione"
 size: 36
 type: SIMPLE
 

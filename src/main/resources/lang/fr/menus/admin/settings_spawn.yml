@@ -3,7 +3,7 @@
 # The spawn settings an admin tunes. Everything else is in
 # modules/spawn/config.yml.
 
-title: "{primary}&lPARAMÈTRES {letters_black}» {highlight}Apparition"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Apparition"
 size: 27
 type: SIMPLE
 

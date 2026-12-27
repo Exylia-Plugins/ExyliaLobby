@@ -3,7 +3,7 @@
 # Gadgetinnstillingene en admin justerer. Alt annet ligger i
 # modules/gadgets/config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Gadgets"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Gadgets"
 size: 36
 type: SIMPLE
 

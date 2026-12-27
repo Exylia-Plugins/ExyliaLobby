@@ -19,4 +19,4 @@ empty:
   title: 'Ingen gadgets'
   hint: 'Be staben slå på noen'
 'off': 'Legg bort den du har'
-hint: '{highlight}Klikk {letters_black}velg  {highlight}Høyreklikk {letters_black}utstyr  {highlight}Mellomrom {letters_black}hoved  {highlight}A/D {letters_black}side'
+hint: '{highlight}Høyreklikk {letters_black}utstyr {letters_black}· {highlight}A/D {letters_black}side'

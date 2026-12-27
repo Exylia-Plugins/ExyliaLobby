@@ -19,4 +19,4 @@ empty:
   title: 'Aucun gadget'
   hint: 'Demande au staff d''en activer'
 'off': 'Ranger l''actuel'
-hint: '{highlight}Clic {letters_black}sélectionner  {highlight}Clic droit {letters_black}équiper  {highlight}Espace {letters_black}principal  {highlight}A/D {letters_black}page'
+hint: '{highlight}Clic droit {letters_black}équiper {letters_black}· {highlight}A/D {letters_black}page'

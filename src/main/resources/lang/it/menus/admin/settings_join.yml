@@ -3,7 +3,7 @@
 # Le impostazioni dei messaggi di accesso che un admin regola. Tutto il resto è in
 # modules/join/config.yml.
 
-title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Messaggi di accesso"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Accesso"
 size: 27
 type: SIMPLE
 

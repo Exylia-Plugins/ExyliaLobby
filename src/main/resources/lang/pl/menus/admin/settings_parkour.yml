@@ -3,7 +3,7 @@
 # Ustawienia parkouru, które dostrajasz jako admin. Wszystko inne jest w
 # modules/parkour/config.yml.
 
-title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Parkour"
+title: "{primary}&lOPCJE {letters_black}» {highlight}Parkour"
 size: 36
 type: SIMPLE
 

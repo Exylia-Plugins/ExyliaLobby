@@ -3,7 +3,7 @@
 # Innstillingene for lobby-PvP en admin justerer. Alt annet ligger i
 # modules/pvp/config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Lobby-PvP"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Lobby-PvP"
 size: 27
 type: SIMPLE
 

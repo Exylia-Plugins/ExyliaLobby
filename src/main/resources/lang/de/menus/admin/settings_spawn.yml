@@ -3,7 +3,7 @@
 # Die Spawn-Einstellungen, die ein Admin anpasst. Alles andere steht in
 # modules/spawn/config.yml.
 
-title: "{primary}&lEINSTELLUNGEN {letters_black}» {highlight}Spawn"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Spawn"
 size: 27
 type: SIMPLE
 

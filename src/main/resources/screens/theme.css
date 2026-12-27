@@ -4,9 +4,30 @@
    next to it. Sizes are screen pixels of the 480 by 270 screen; colours are palette tokens. */
 
 small, b, h1, h2, text, button, label { flex-direction: row; gap: 3px; align-items: center; }
-small { font-size: 7px; }
-p { font-size: 7px; }
+small { font-size: 8px; }
+.c-kicker { font-size: 8px; }
+.t-label { font-size: 7px; }
+.c-tab small { font-size: 8px; }
+.c-act { font-size: 8px; }
 .spacer { flex-grow: 1; }
 .grow { flex-grow: 1; }
 .tight { gap: 1px; }
 .c-stage > * { enter: translate(0, 4px) 3t ease-out; }
+
+/* The floor both screens stand on: what is picked (left), its one main action (middle, always the same button) and the
+   rest (right). Prefix lb-. */
+.lb-head { flex-direction: row; align-items: center; gap: 6px; height: 12px; }
+.lb-floor { flex-direction: row; gap: 8px; height: 58px; padding: 7px 8px 0 8px; background: var(--s1); }
+.lb-lip { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--secondary); }
+.lb-floor.info .lb-lip { background: var(--info); }
+.lb-read { width: 154px; gap: 2px; }
+.lb-name { font-size: 11.25px; width: 154px; white-space: nowrap; }
+.lb-name.short { width: 104px; }
+.lb-say { white-space: normal; max-width: 154px; color: var(--letters-black); }
+.lb-do { width: 134px; gap: 2px; align-items: center; }
+.lb-act { width: 134px; height: 24px; font-size: 9px; font-weight: bold; text-align: center; }
+.lb-after { font-size: 7px; white-space: normal; max-width: 134px; text-align: center; color: var(--letters-black); }
+.lb-why { white-space: normal; max-width: 134px; text-align: center; color: var(--error-light); }
+.lb-tune { width: 108px; gap: 2px; }
+.lb-tune .c-stat { width: 108px; white-space: nowrap; }
+.lb-side { height: 16px; padding: 0 3px; text-align: center; }

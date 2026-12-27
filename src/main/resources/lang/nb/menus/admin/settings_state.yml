@@ -3,7 +3,7 @@
 # Tilstandsinnstillingene en admin justerer. Alt annet ligger i
 # modules/state/config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Tilstand"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Tilstand"
 size: 36
 type: SIMPLE
 

@@ -3,7 +3,7 @@
 # The onboarding settings an admin tunes. Everything else is in
 # modules/onboarding/config.yml.
 
-title: "{primary}&lНАСТРОЙКИ {letters_black}» {highlight}Знакомство"
+title: "{primary}&lОПЦИИ {letters_black}» {highlight}Знакомство"
 size: 27
 type: SIMPLE
 

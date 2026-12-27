@@ -3,7 +3,7 @@
 # Bevegelsesinnstillingene en admin justerer. Alt annet ligger i
 # modules/movement/config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Bevegelse"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Bevegelse"
 size: 27
 type: SIMPLE
 

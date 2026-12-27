@@ -3,7 +3,7 @@
 # Le impostazioni dei gadget che un admin regola. Tutto il resto è in
 # modules/gadgets/config.yml.
 
-title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Gadget"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Gadget"
 size: 36
 type: SIMPLE
 

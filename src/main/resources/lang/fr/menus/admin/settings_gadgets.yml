@@ -3,7 +3,7 @@
 # The gadgets settings an admin tunes. Everything else is in
 # modules/gadgets/config.yml.
 
-title: "{primary}&lPARAMÈTRES {letters_black}» {highlight}Gadgets"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Gadgets"
 size: 36
 type: SIMPLE
 

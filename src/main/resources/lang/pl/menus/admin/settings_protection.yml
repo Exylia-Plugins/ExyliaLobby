@@ -3,7 +3,7 @@
 # Ustawienia ochrony, które dostosowuje admin. Wszystko inne znajduje się w
 # modules/protection/config.yml.
 
-title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Ochrona"
+title: "{primary}&lOPCJE {letters_black}» {highlight}Ochrona"
 size: 36
 type: SIMPLE
 

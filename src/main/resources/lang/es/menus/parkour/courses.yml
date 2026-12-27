@@ -1,4 +1,4 @@
-menu-version: 1
+menu-version: 2
 # La lista de recorridos de parkour. # Es tuya para rediseñar: los nuevos valores esperan en /exylialib updates.
 
 title: '{primary}&lPARKOUR {letters_black}» {highlight}Recorridos {muted}%current_page%/%total_pages%'
@@ -47,6 +47,9 @@ pagination:
         - "  {letters_black}· {letters}Página{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
       actions:
         - 'previous_page'
+      muted:
+        material: GRAY_STAINED_GLASS_PANE
+        hide_tooltip: true
     next:
       slot: 32
       sound: 'minecraft:item.book.page_turn|1.0|1.0'
@@ -56,6 +59,9 @@ pagination:
         - "  {letters_black}· {letters}Página{letters_black}: {info}%current_page%{letters_black}/{info}%total_pages%"
       actions:
         - 'next_page'
+      muted:
+        material: GRAY_STAINED_GLASS_PANE
+        hide_tooltip: true
 
 items:
   header:

@@ -3,7 +3,7 @@
 # Onboarding-innstillingene en admin justerer. Alt annet ligger i
 # modules/onboarding/config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Onboarding"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Onboarding"
 size: 27
 type: SIMPLE
 

@@ -24,4 +24,4 @@ details: 'Details und Top'
 empty:
   title: 'Noch kein Parkour'
   hint: 'Ein Admin fügt Strecken mit /lobbyadmin hinzu'
-keys: '{highlight}Klick {letters_black}auswählen  {highlight}Rechtsklick {letters_black}Details und Top  {highlight}Leertaste {letters_black}spielen  {highlight}A/D {letters_black}blättern'
+keys: '{highlight}Rechtsklick {letters_black}Details und Top {letters_black}· {highlight}A/D {letters_black}blättern'

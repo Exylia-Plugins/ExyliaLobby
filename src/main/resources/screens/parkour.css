@@ -1,16 +1,37 @@
-/* The parkour screen: the route board and its panel. Prefix pk-. */
-.pk { flex-grow: 1; flex-direction: row; gap: 8px; }
+/* The parkour screen: a route of platforms and the ground under it. Prefix pk-. Ten platforms a page. */
 .pk-wallet { flex-direction: row; gap: 8px; }
-.pk-board { flex-grow: 1; gap: 4px; }
-.pk-grid { gap: 2px; }
-.pk-row { height: 20px; padding: 0 5px; gap: 5px; }
-.pk-row.done { background: var(--success)10; }
-.pk-icon { width: 12px; height: 12px; }
-.pk-name { max-width: 92px; font-size: 8px; }
-.pk-kind { width: 56px; font-size: 6px; }
-.pk-best { width: 36px; }
-.pk-foot { flex-direction: row; align-items: center; gap: 6px; }
-.pk-detail { gap: 3px; align-items: center; }
-.pk-desc { font-size: 6px; color: var(--letters-black); max-width: 138px; white-space: normal; }
-.pk-facts { gap: 1px; align-items: start; width: 138px; }
-.pk-acts { gap: 3px; align-items: stretch; width: 138px; }
+.pk-sky { width: 428px; height: 148px; background: #101626; }
+.pk-path { position: absolute; left: 0; top: 0; width: 428px; height: 148px; }
+.pk-pad { width: 76px; height: 56px; gap: 0; padding: 2px 1px 0 1px; }
+.pk-pad[selected] { background: var(--s4); outline: 2px var(--secondary-light); transform: none; }
+.pk-icon { width: 20px; height: 20px; }
+.pk-star { position: absolute; right: 4px; top: 3px; }
+.pk-name { width: 72px; white-space: nowrap; justify-content: center; text-align: center; }
+.pk-kind { font-size: 7px; }
+.pk-kind.mode { width: 72px; white-space: nowrap; justify-content: center; text-align: center; }
+.pk-best { width: 72px; white-space: nowrap; justify-content: center; text-align: center; }
+.pk-best.new { color: var(--accent); }
+.pk-turf { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--letters-black); }
+.pk-pad.done .pk-turf { background: var(--success); }
+.pk-pad.mode .pk-turf { background: var(--info); }
+.pk-title { flex-direction: row; align-items: center; gap: 4px; }
+.pk-done { font-size: 7px; color: var(--success); }
+
+/* Where each platform stands, and the jump that brings you to it */
+.pk-jump { position: absolute; left: -12px; top: 26px; width: 12px; height: 2px; background: var(--info); }
+.pk-path > :nth-child(1) .pk-jump { display: none; }
+.pk-path > :nth-child(6) .pk-jump { left: 37px; top: -20px; width: 2px; height: 20px; }
+.pk-path > :nth-child(7) .pk-jump { left: 76px; }
+.pk-path > :nth-child(8) .pk-jump { left: 76px; }
+.pk-path > :nth-child(9) .pk-jump { left: 76px; }
+.pk-path > :nth-child(10) .pk-jump { left: 76px; }
+.pk-path > :nth-child(1) { left: 0px; top: 4px; }
+.pk-path > :nth-child(2) { left: 88px; top: 14px; }
+.pk-path > :nth-child(3) { left: 176px; top: 2px; }
+.pk-path > :nth-child(4) { left: 264px; top: 14px; }
+.pk-path > :nth-child(5) { left: 352px; top: 4px; }
+.pk-path > :nth-child(6) { left: 352px; top: 80px; }
+.pk-path > :nth-child(7) { left: 264px; top: 90px; }
+.pk-path > :nth-child(8) { left: 176px; top: 78px; }
+.pk-path > :nth-child(9) { left: 88px; top: 90px; }
+.pk-path > :nth-child(10) { left: 0px; top: 80px; }

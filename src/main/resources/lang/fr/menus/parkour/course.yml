@@ -1,4 +1,4 @@
-menu-version: 1
+menu-version: 2
 # Un parcours de parkour. # À toi de le restyler : les nouveaux défauts attendent dans /exylialib updates.
 
 title: '{primary}&lPARKOUR {letters_black}» {highlight}%course_name%'

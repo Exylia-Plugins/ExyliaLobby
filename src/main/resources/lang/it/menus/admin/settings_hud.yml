@@ -3,7 +3,7 @@
 # Le impostazioni HUD che un admin regola. Tutto il resto è in
 # modules/hud/config.yml.
 
-title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}HUD"
+title: "{primary}&lCONFIG {letters_black}» {highlight}HUD"
 size: 27
 type: SIMPLE
 

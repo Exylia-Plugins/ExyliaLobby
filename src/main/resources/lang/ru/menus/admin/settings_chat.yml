@@ -3,7 +3,7 @@
 # The chat settings an admin tunes. Everything else is in
 # modules/chat/config.yml.
 
-title: "{primary}&lНАСТРОЙКИ {letters_black}» {highlight}Чат"
+title: "{primary}&lОПЦИИ {letters_black}» {highlight}Чат"
 size: 27
 type: SIMPLE
 

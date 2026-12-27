@@ -1,4 +1,4 @@
-menu-version: 1
+menu-version: 2
 # Ein Parkour-Kurs. # Gestalte ihn nach Belieben um: neue Standards warten in /exylialib updates.
 
 title: '{primary}&lPARKOUR {letters_black}» {highlight}%course_name%'

@@ -19,4 +19,4 @@ empty:
   title: 'Нет гаджетов'
   hint: 'Попроси стафф включить их'
 'off': 'Убрать текущий'
-hint: '{highlight}Клик {letters_black}выбрать  {highlight}ПКМ {letters_black}надеть  {highlight}Пробел {letters_black}главное  {highlight}A/D {letters_black}страница'
+hint: '{highlight}ПКМ {letters_black}надеть {letters_black}· {highlight}A/D {letters_black}страница'

@@ -18,4 +18,4 @@ empty:
   title: 'Nessun gadget'
   hint: 'Chiedi allo staff di attivarne qualcuno'
 'off': 'Riponi quello attuale'
-hint: '{highlight}Clic {letters_black}seleziona  {highlight}Clic destro {letters_black}equipaggia  {highlight}Spazio {letters_black}principale  {highlight}A/D {letters_black}pagina'
+hint: '{highlight}Clic destro {letters_black}equipaggia {letters_black}· {highlight}A/D {letters_black}pagina'

@@ -1,4 +1,4 @@
-menu-version: 1
+menu-version: 2
 # Jeden kurs parkouru. # Możesz go dowolnie stylizować: nowe wartości domyślne czekają w aktualizacjach /exylialib.
 
 title: '{primary}&lPARKOUR {letters_black}» {highlight}%course_name%'

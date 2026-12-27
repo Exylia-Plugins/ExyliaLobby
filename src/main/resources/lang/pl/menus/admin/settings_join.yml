@@ -3,7 +3,7 @@
 # Ustawienia wiadomości o dołączeniu, które dostosowuje admin. Wszystko inne jest w
 # modules/join/config.yml.
 
-title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Wiadomości o dołączeniu"
+title: "{primary}&lOPCJE {letters_black}» {highlight}Dołączanie"
 size: 27
 type: SIMPLE
 

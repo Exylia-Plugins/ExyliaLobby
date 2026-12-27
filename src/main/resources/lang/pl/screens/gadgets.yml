@@ -19,4 +19,4 @@ empty:
   title: 'Brak gadżetów'
   hint: 'Poproś staff o włączenie kilku'
 'off': 'Schowaj obecny'
-hint: '{highlight}Klik {letters_black}wybierz  {highlight}PPM {letters_black}załóż  {highlight}Spacja {letters_black}główna  {highlight}A/D {letters_black}strona'
+hint: '{highlight}PPM {letters_black}załóż {letters_black}· {highlight}A/D {letters_black}strona'

@@ -3,7 +3,7 @@
 # Ustawienia PvP lobby, które dostosowuje admin. Wszystko inne znajduje się w
 # modules/pvp/config.yml.
 
-title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}PvP w lobby"
+title: "{primary}&lOPCJE {letters_black}» {highlight}PvP w lobby"
 size: 27
 type: SIMPLE
 

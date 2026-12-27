@@ -3,7 +3,7 @@
 # Le impostazioni di movimento che un admin regola. Tutto il resto è in
 # modules/movement/config.yml.
 
-title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}Movimento"
+title: "{primary}&lCONFIG {letters_black}» {highlight}Movimento"
 size: 27
 type: SIMPLE
 

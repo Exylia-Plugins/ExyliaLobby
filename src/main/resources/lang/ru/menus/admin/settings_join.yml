@@ -3,7 +3,7 @@
 # The join messages settings an admin tunes. Everything else is in
 # modules/join/config.yml.
 
-title: "{primary}&lНАСТРОЙКИ {letters_black}» {highlight}Сообщения о входе"
+title: "{primary}&lОПЦИИ {letters_black}» {highlight}Вход"
 size: 27
 type: SIMPLE
 

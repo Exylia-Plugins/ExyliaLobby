@@ -3,7 +3,7 @@
 # Spawninnstillingene en admin justerer. Alt annet ligger i
 # modules/spawn/config.yml.
 
-title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Spawn"
+title: "{primary}&lOPPSETT {letters_black}» {highlight}Spawn"
 size: 27
 type: SIMPLE
 

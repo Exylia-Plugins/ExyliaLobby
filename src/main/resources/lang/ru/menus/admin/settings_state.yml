@@ -3,7 +3,7 @@
 # The state settings an admin tunes. Everything else is in
 # modules/state/config.yml.
 
-title: "{primary}&lНАСТРОЙКИ {letters_black}» {highlight}Состояние"
+title: "{primary}&lОПЦИИ {letters_black}» {highlight}Состояние"
 size: 36
 type: SIMPLE
 

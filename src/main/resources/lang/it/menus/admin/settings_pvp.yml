@@ -3,7 +3,7 @@
 # Le impostazioni PvP della lobby che un admin regola. Tutto il resto è in
 # modules/pvp/config.yml.
 
-title: "{primary}&lIMPOSTAZIONI {letters_black}» {highlight}PvP Lobby"
+title: "{primary}&lCONFIG {letters_black}» {highlight}PvP Lobby"
 size: 27
 type: SIMPLE
 

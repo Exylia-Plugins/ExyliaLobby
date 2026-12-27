@@ -3,7 +3,7 @@
 # Ustawienia stanu, które dostosowuje admin. Wszystko inne znajduje się w
 # modules/state/config.yml.
 
-title: "{primary}&lUSTAWIENIA {letters_black}» {highlight}Stan"
+title: "{primary}&lOPCJE {letters_black}» {highlight}Stan"
 size: 36
 type: SIMPLE
 
