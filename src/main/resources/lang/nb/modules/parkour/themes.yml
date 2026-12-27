@@ -1,0 +1,15 @@
+# Standardtekster på norsk. Bare nøklene med tekst; de andre innstillingene kommer fra registeret.
+
+themes:
+  stone-ruins:
+    name: Steinruiner
+  end:
+    name: <gradient:{secondary}:{secondary_light}>The End</gradient>
+  frozen-peaks:
+    name: <gradient:{info}:{info_light}>Istopper</gradient>
+  ocean:
+    name: <gradient:{info}:{success_light}>Havet</gradient>
+  sky-gardens:
+    name: <gradient:{success}:{success_light}>Himmelhager</gradient>
+  deep-dark:
+    name: <gradient:{primary}:{secondary_light}>Dypt mørke</gradient>

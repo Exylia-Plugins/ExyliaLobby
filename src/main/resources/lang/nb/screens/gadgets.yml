@@ -1,0 +1,22 @@
+# Ord på gadgetskjermen (screens/gadgets.html), ett per t="key". Farger som {info} virker her; behold %placeholders%.
+nav:
+  gadgets: 'Gadgets'
+wallet:
+  equipped: '{letters_black}Utstyrt {primary}%equipped_name%'
+gadgets:
+  shelf: 'VELG EN LEKE · DEN HAVNER PÅ HOTBAREN'
+state:
+  equipped: '{icon:on} Utstyrt'
+  locked: '{icon:locked} Låst'
+  owned: 'Tilgjengelig'
+cooldown: '{info}{icon:clock} {letters}Nedkjøling{letters_black}: {info}%row_cooldown%'
+cta:
+  put: '⎵ Legg bort'
+  equip: '⎵ Utstyr'
+why:
+  locked: 'Du eier ikke denne gadgeten ennå'
+empty:
+  title: 'Ingen gadgets'
+  hint: 'Be staben slå på noen'
+'off': 'Legg bort den du har'
+hint: '{highlight}Klikk {letters_black}velg  {highlight}Høyreklikk {letters_black}utstyr  {highlight}Mellomrom {letters_black}hoved  {highlight}A/D {letters_black}side'

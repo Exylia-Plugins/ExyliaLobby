@@ -1,0 +1,105 @@
+# IKKE REDIGER — GENERERES PÅ NYTT VED HVER OPPSTART.
+#
+# HUD-innstillingene en admin justerer. Alt annet ligger i
+# modules/hud/config.yml.
+
+title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}HUD"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: NAME_TAG
+    name: "<gradient:{primary}:{secondary_light}>HUD</gradient>"
+    lore:
+      - "{letters_black}HUD-innstillinger"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Det spillerne ser på skjermen i"
+      - " {letters}lobbyen."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Modul{letters_black}: %hud_state%"
+      - ""
+      - "%hud_toggle%"
+    actions:
+      - 'exylialobby:module_toggle hud'
+
+  tab-enabled:
+    slot: 12
+    material: PAPER
+    name: "{letters}HUD {letters_black}▸ <gradient:{primary}:{secondary_light}>Spillerliste</gradient>"
+    lore:
+      - "{letters_black}HUD-innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Vis topp- og bunntekst i"
+      - " {letters}spillerlisten."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Aktivert{letters_black}: %hud_tab_enabled%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %hud_tab_enabled_default%"
+      - ""
+      - "%hud_tab_enabled_click%"
+    actions:
+      - "exylialobby:setting hud tab.enabled"
+
+  announcements-enabled:
+    slot: 13
+    material: BELL
+    name: "{letters}HUD {letters_black}▸ <gradient:{primary}:{secondary_light}>Kunngjøringer</gradient>"
+    lore:
+      - "{letters_black}HUD-innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Send kunngjøringer i chatten"
+      - " {letters}med jevne mellomrom."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Aktivert{letters_black}: %hud_announcements_enabled%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %hud_announcements_enabled_default%"
+      - ""
+      - "%hud_announcements_enabled_click%"
+    actions:
+      - "exylialobby:setting hud announcements.enabled"
+
+  announcements-interval:
+    slot: 14
+    material: CLOCK
+    name: "{letters}HUD {letters_black}▸ <gradient:{primary}:{secondary_light}>Kunngjøringsintervall</gradient>"
+    lore:
+      - "{letters_black}HUD-innstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Tid mellom to kunngjøringer."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:clock} {letters}Hver{letters_black}: %hud_announcements_interval%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %hud_announcements_interval_default%"
+      - ""
+      - "%hud_announcements_interval_click%"
+    actions:
+      - "exylialobby:setting hud announcements.interval"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>%back_name%</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - 'exylialobby:settings_back hud'

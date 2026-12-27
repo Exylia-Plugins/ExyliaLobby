@@ -1,0 +1,2 @@
+# Vises når ingen plugin på denne serveren tilbyr et spill ennå.
+empty: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Det finnes ingen spill på denne serveren ennå.'

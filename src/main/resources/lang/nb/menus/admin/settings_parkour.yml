@@ -1,0 +1,257 @@
+# IKKE REDIGER — GENERERES PÅ NYTT VED HVER OPPSTART.
+#
+# Parkourinnstillingene en admin justerer. Alt annet ligger i
+# modules/parkour/config.yml.
+
+title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Parkour"
+size: 36
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: LEATHER_BOOTS
+    name: "<gradient:{primary}:{secondary_light}>Parkour</gradient>"
+    lore:
+      - "{letters_black}Parkourinnstillinger"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Endeløse moduser og hva løpere"
+      - " {letters}kan bruke under et løp."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Modul{letters_black}: %parkour_state%"
+      - ""
+      - "%parkour_toggle%"
+    actions:
+      - 'exylialobby:module_toggle parkour'
+
+  modes-endless:
+    slot: 10
+    material: GOLD_BLOCK
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Endeløs modus</gradient>"
+    lore:
+      - "{letters_black}Parkourinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Starter lett og blir vanskeligere"
+      - " {letters}jo lenger du hopper."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Aktivert{letters_black}: %parkour_modes_endless%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %parkour_modes_endless_default%"
+      - ""
+      - "%parkour_modes_endless_click%"
+    actions:
+      - "exylialobby:setting parkour modes.endless"
+
+  modes-sprint:
+    slot: 11
+    material: CLOCK
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Sprintmodus</gradient>"
+    lore:
+      - "{letters_black}Parkourinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}En rask, flat bane mot klokken;"
+      - " {letters}hvilepunkter gir tid tilbake."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Aktivert{letters_black}: %parkour_modes_sprint%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %parkour_modes_sprint_default%"
+      - ""
+      - "%parkour_modes_sprint_click%"
+    actions:
+      - "exylialobby:setting parkour modes.sprint"
+
+  modes-daily:
+    slot: 12
+    material: SUNFLOWER
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Daglig modus</gradient>"
+    lore:
+      - "{letters_black}Parkourinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Samme bane for alle, med et"
+      - " {letters}nytt hopp omtrent hver dag."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Aktivert{letters_black}: %parkour_modes_daily%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %parkour_modes_daily_default%"
+      - ""
+      - "%parkour_modes_daily_click%"
+    actions:
+      - "exylialobby:setting parkour modes.daily"
+
+  modes-climb:
+    slot: 13
+    material: LADDER
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Klatremodus</gradient>"
+    lore:
+      - "{letters_black}Parkourinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}En bane som bare går oppover,"
+      - " {letters}over boksen til området."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Aktivert{letters_black}: %parkour_modes_climb%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %parkour_modes_climb_default%"
+      - ""
+      - "%parkour_modes_climb_click%"
+    actions:
+      - "exylialobby:setting parkour modes.climb"
+
+  modes-hardcore:
+    slot: 14
+    material: MAGMA_BLOCK
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Hardcore-modus</gradient>"
+    lore:
+      - "{letters_black}Parkourinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Alle blokker smuldrer, vanskelig"
+      - " {letters}fra start, ingen hvile."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Aktivert{letters_black}: %parkour_modes_hardcore%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %parkour_modes_hardcore_default%"
+      - ""
+      - "%parkour_modes_hardcore_click%"
+    actions:
+      - "exylialobby:setting parkour modes.hardcore"
+
+  modes-sprint-seconds:
+    slot: 15
+    material: CLOCK
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Sprintlengde</gradient>"
+    lore:
+      - "{letters_black}Parkourinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvor lenge en sprint varer."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:clock} {letters}Lengde{letters_black}: %parkour_modes_sprint_seconds%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %parkour_modes_sprint_seconds_default%"
+      - ""
+      - "%parkour_modes_sprint_seconds_click%"
+    actions:
+      - "exylialobby:setting parkour modes.sprint-seconds"
+
+  modes-sprint-bonus-seconds:
+    slot: 16
+    material: SUGAR
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Sprintbonus</gradient>"
+    lore:
+      - "{letters_black}Parkourinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Tid hver hvileplattform i"
+      - " {letters}en sprint gir tilbake."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:clock} {letters}Bonus{letters_black}: %parkour_modes_sprint_bonus_seconds%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %parkour_modes_sprint_bonus_seconds_default%"
+      - ""
+      - "%parkour_modes_sprint_bonus_seconds_click%"
+    actions:
+      - "exylialobby:setting parkour modes.sprint-bonus-seconds"
+
+  endless-milestone-period:
+    slot: 20
+    material: CHEST
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Milepælbelønninger</gradient>"
+    lore:
+      - "{letters_black}Parkourinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvor ofte en milepælbelønning"
+      - " {letters}kan fås på nytt."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:clock} {letters}Periode{letters_black}: %parkour_endless_milestone_period%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %parkour_endless_milestone_period_default%"
+      - ""
+      - "%parkour_endless_milestone_period_click%"
+    actions:
+      - "exylialobby:setting parkour endless.milestone-period"
+
+  hide-runners:
+    slot: 21
+    material: GLASS
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Skjul løpere</gradient>"
+    lore:
+      - "{letters_black}Parkourinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Skjul spillere for alle andre"
+      - " {letters}mens de løper."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Aktivert{letters_black}: %parkour_hide_runners%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %parkour_hide_runners_default%"
+      - ""
+      - "%parkour_hide_runners_click%"
+    actions:
+      - "exylialobby:setting parkour hide-runners"
+
+  run-items:
+    slot: 23
+    material: COMPASS
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Løpsgjenstander</gradient>"
+    lore:
+      - "{letters_black}Parkourinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Gi løpere gjenstandene for"
+      - " {letters}sjekkpunkt, omstart og avbryt."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Aktivert{letters_black}: %parkour_run_items%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %parkour_run_items_default%"
+      - ""
+      - "%parkour_run_items_click%"
+    actions:
+      - "exylialobby:setting parkour run-items"
+
+  course-fall-depth:
+    slot: 24
+    material: FEATHER
+    name: "{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Falldybde</gradient>"
+    lore:
+      - "{letters_black}Parkourinnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Blokker under løypens laveste"
+      - " {letters}punkt før fall. {highlight}0 {letters}aldri."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Blokker{letters_black}: %parkour_course_fall_depth%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %parkour_course_fall_depth_default%"
+      - ""
+      - "%parkour_course_fall_depth_click%"
+    actions:
+      - "exylialobby:setting parkour course-fall-depth"
+
+  back:
+    slot: 31
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>%back_name%</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - 'exylialobby:settings_back parkour'

@@ -1,0 +1,95 @@
+# Boss bar mens kitet tas på eller av. %time% er tiden som gjenstår.
+equip-bar: '{success}&lUTRUSTER {letters_black}» {letters}Hold sverdet i hånden {letters_black}({info}%time%{letters_black})'
+unequip-bar: '{error}&lGÅR UT {letters_black}» {letters}Hold sverdet borte {letters_black}({info}%time%{letters_black})'
+
+# Titler: når kitet begynner å tas på og når det er på. Tom viser ingen.
+equip-title: '{success}&lPVP'
+equip-subtitle: '{letters}Hold sverdet i hånden for å kjempe'
+kit-on-title: '{success}&lKJEMP'
+kit-on-subtitle: '{letters}Kitet ditt er på'
+
+# Chatlinjer. %time% er gjenstående kamptid; %victim%, %killer% og %streak% beskriver kampen.
+equipped: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {success}Du er med i kampen.{letters} Bare de med sverdet i hånden kan treffe deg.'
+unequipped: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Du gikk ut av kampen og fikk tilbake tingene dine.'
+tagged: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Du er i kamp i {highlight}%time%{error} til. Hold sverdet i hånden.'
+no-permission: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Du kan ikke kjempe i lobbyen.'
+busy-elsewhere: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Du kan ikke kjempe mens du holder på med noe annet.'
+killer: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Du tok ut {highlight}%victim%{letters}. Rekke {accent}%streak%{letters}.'
+victim: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {letters}Du ble tatt ut av {highlight}%killer%{letters}.'
+quit-killer: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%victim%{letters} logget ut under kampen. Rekke {accent}%streak%{letters}.'
+streak-reward: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {success}Rekkebelønning{letters} for {accent}%streak%{letters} drap.'
+
+# Sverdet alle bærer i lobbyen: navnet og teksten på kortet.
+sword-name: '{letters}PvP {letters_black}▸ <gradient:{error}:{error_light}>Sverd</gradient>'
+sword-lore:
+- '{letters_black}Lobby-PvP'
+- ''
+- '{error}✎ Informasjon'
+- ' {letters}Hold det for å kjempe mot'
+- ' {letters}dem som gjør det samme.'
+- ''
+- '{error}{icon:click} Hold for å kjempe'
+- '{letters_black}Kitet tas på etter en kort pause.'
+
+# Topplistehologrammet. %rank%, %name% og %kills% fyller hver linje.
+board-title: '{primary}&lFLEST DRAP'
+board-row: '{highlight}%rank%. {letters}%name% {letters_black}· {info}%kills%'
+board-empty: '{muted}Ingen har vunnet en kamp ennå.'
+
+# Det en topplisteplassholder gir for en ledig plass.
+top-empty: '-'
+
+# Adminskjerm: sonene.
+list-title: Lobby-PvP
+list-kind: PvP-sone
+subtitle-zone: PvP-sone
+label-place: Sted
+label-size: Størrelse
+label-state: Tilstand
+state-set: '{success}{icon:on} Satt'
+state-unset: '{warning}{icon:warning} Ikke satt'
+add-zone-title: Ny sone
+add-zone-text:
+- ' {letters}Opprett en PvP-sone: velg et'
+- ' {letters}område der kitet tas på.'
+add-zone-click: Klikk for å velge området
+zones-name: Soner
+zones-text:
+- ' {letters}Områder der kitet tas på'
+- ' {letters}når spillere går inn.'
+zones-count: Soner
+respawn-name: Gjenoppstandelsespunkt
+respawn-text:
+- ' {letters}Der en utslått spiller dukker opp:'
+- ' {letters}gå dit, se dit du vil og'
+- ' {letters}{highlight}Shift-klikk{letters}.'
+respawn-click: Klikk for å sette det her
+board-name: Toppliste for drap
+board-text:
+- ' {letters}Hologrammet med drapstopplisten.'
+- ' {letters}Klikk på blokken det skal over.'
+board-click: Klikk for å plassere
+detail-title: Sone %zone%
+setting-kind: PvP-innstilling
+header-text:
+- ' {letters}Går du inn, tas kitet på;'
+- ' {letters}går du ut, tas det av.'
+outline-name: Omriss
+outline-text:
+- ' {letters}Viser kantene på området så'
+- ' {letters}du ser hvor det slutter.'
+outline-click: Klikk for å vise
+delete-text:
+- ' {letters}Fjerner sonen. De som er inne,'
+- ' {letters}beholder kitet til de'
+- ' {letters}går ut.'
+
+# Det veiviserne viser på skjermen (ren tekst, uten farger).
+wizard-zone: PvP-sone
+wizard-respawn: PvP-gjenoppstandelse
+wizard-board: PvP-toppliste
+added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} lagt til.'
+removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} slettet.'
+confirm-remove: 'Slette {highlight}%what%{letters}?'
+spawn-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}PvP-gjenoppstandelsen er satt der du sto.'
+board-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Topplistehologrammet er plassert på blokken du klikket.'

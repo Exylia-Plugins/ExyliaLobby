@@ -1,0 +1,13 @@
+# Standardtekster på norsk. Bare nøklene med tekst; de andre innstillingene kommer fra registeret.
+
+servers:
+  survival:
+    name: '{success}Survival'
+    description:
+    - ' {letters}Bygg, handle og utforsk.'
+    - ' {letters}Din verden, dine regler.'
+  minigames:
+    name: '{highlight}Minispill'
+    description:
+    - ' {letters}Raske kamper mot'
+    - ' {letters}andre spillere.'

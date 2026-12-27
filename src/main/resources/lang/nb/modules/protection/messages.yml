@@ -1,0 +1,9 @@
+# /lobbyadmin build slått på eller av
+build-on: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Byggemodus {success}på{letters}. Lobbybeskyttelsen ignorerer deg.'
+build-off: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Byggemodus {error}av{letters}. Lobbybeskyttelsen gjelder deg igjen.'
+
+# Boss bar så lenge byggemodusen er på
+build-bar: '{warning}&lBYGGEMODUS {letters_black}• {letters}Beskyttelsen er av for deg'
+
+# /lobbyadmin build brukt utenfor lobbyen
+not-in-lobby: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Du må være i lobbyen for å bruke byggemodus.'

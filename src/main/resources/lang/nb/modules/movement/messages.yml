@@ -1,0 +1,75 @@
+# Redigering av launch pads: chatlinjer. %pad% er ID-en til padden.
+pad-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Launch pad {highlight}%pad%{letters} lagt til.'
+pad-removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Launch pad {highlight}%pad%{letters} fjernet.'
+pad-changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Launch pad {highlight}%pad%{letters} oppdatert.'
+same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Denne blokken tilhører allerede en annen pad.'
+
+# Meldinger i redigeringen av launch pads.
+prompt-power: '{letters}Farten fremover for denne padden (fra 0.1 til 8).'
+prompt-vertical: '{letters}Farten oppover for denne padden (fra 0.1 til 4).'
+confirm-remove: 'Fjerne launch pad {highlight}%pad%{letters}?'
+pads-name: Launch pads
+pads-text:
+- Blokker som skyter av gårde
+- alle som går på dem.
+pads-count: Pads
+
+# Redigering av launch pads: tekster på kortene.
+list-title: Launch pads
+list-kind: Launch pad
+row-subtitle: Launch pad
+label-power: Styrke
+label-vertical: Høyde
+label-direction: Retning
+
+# En pad skyter fra alle blokkene i listen (Q på kortet for å redigere den).
+label-blocks: Blokker
+label-glide: Glideflukt
+label-state: Tilstand
+direction-look: '{info}Dit man ser'
+
+# Retningen til en fast pad. %yaw% er vinkelen i grader.
+direction-fixed: '{info}Fast på %yaw%°'
+add-pad-title: Launch pad
+add-pad-text:
+- Klikk på en blokk for å
+- gjøre den til en pad.
+add-pad-click: Klikk for å opprette
+detail-title: '{primary}&lLAUNCH PAD {letters_black}» {highlight}%pad%'
+setting-kind: Padinnstilling
+header-text:
+- Skyter den som tråkker på
+- en av blokkene.
+power-text:
+- Hvor hardt den kaster
+- spilleren fremover.
+vertical-text:
+- Hvor høyt den kaster
+- spilleren.
+direction-text:
+- Kaster dit spilleren ser,
+- eller alltid samme vei.
+direction-click-look: Klikk for å følge blikket
+direction-click-fixed: Klikk for å låse retningen
+aim-name: Sikte
+aim-text:
+- Still deg på padden, se dit
+- den skal kaste og {highlight}Shift-klikk{letters}.
+aim-click: Klikk for å sikte
+glide-text:
+- Spillere glir som med
+- elytra til de lander.
+blocks-text:
+- Alle blokker som skyter med
+- disse innstillingene.
+blocks-click: Klikk for å legge til eller fjerne
+delete-text:
+- Fjerner padden og
+- alle blokkene dens.
+
+# Det veiviserne navngir på skjermen (ren tekst, uten farger).
+wizard-pad: Launch pad
+wizard-aim: Retningen til padden
+wizard-blocks: Blokkene til padden
+block-added: '[sound:BLOCK_NOTE_BLOCK_PLING|0.6|1.6]%prefix% {success}+ {letters}Blokk lagt til {letters_black}({info}%count%{letters_black})'
+block-removed: '[sound:BLOCK_NOTE_BLOCK_BASS|0.6|1.0]%prefix% {error}- {letters}Blokk fjernet {letters_black}({info}%count%{letters_black})'

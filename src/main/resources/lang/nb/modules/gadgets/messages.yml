@@ -1,0 +1,80 @@
+# Chatlinjer på norsk. %gadget% er navnet på gadgeten, %time% nedkjølingen som gjenstår.
+cooling: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}%gadget%{warning} lader opp: {highlight}%time%{warning}.'
+no-permission: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Du har ikke %gadget%{error} ennå.'
+equipped: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%gadget%{letters} ligger på hotbaren din.'
+put-away: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Du la bort gadgeten din.'
+unavailable: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Denne gadgeten kan ikke brukes på denne serveren.'
+not-now: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Du kan ikke bruke en gadget akkurat nå.'
+
+# Innstillingen på spillerens innstillingsskjerm.
+setting-category: Gadgets
+setting-category-text:
+- 'Leker til bruk i lobbyen.'
+setting-name: Gadgets påvirker meg
+setting-description:
+- 'Om andre spilleres gadgets kan'
+- 'dytte deg eller male bakken din.'
+
+# Ord på kortene i gadgetmenyen.
+kind: Gadget
+kind-equipped: Gadget · Utstyrt
+kind-locked: Gadget · Låst
+label-cooldown: Nedkjøling
+label-needs: Krever
+locked-note: Spør staben hvordan du låser opp.
+click-equip: Klikk for å utstyre
+click-equip-next: Havner på hotbaren din.
+click-put: Klikk for å legge bort
+click-put-next: Hotbarplassen din frigjøres.
+
+# Hver gadget: navnet, en beskrivelse (opptil tre linjer), klikket som brukes og hva det gjør.
+cards:
+  grapple:
+    name: Gripekrok
+    text:
+    - 'Kast den på en vegg eller bakken'
+    - 'så drar den deg dit.'
+    click: Høyreklikk
+    use: kast og sveiv inn
+  ender:
+    name: Enderritt
+    text:
+    - 'Fly på perlen din gjennom'
+    - 'luften og land trygt.'
+    click: Høyreklikk
+    use: kast og ri
+  paint:
+    name: Malingspistol
+    text:
+    - 'Skuddene maler bakken i'
+    - 'noen sekunder. Ødelegger ikke noe.'
+    click: Høyreklikk
+    use: skyt maling
+  knockback:
+    name: Dyttestav
+    text:
+    - 'Dytter de som tillater det.'
+    - 'Gjør aldri skade.'
+    click: Slå en spiller
+    use: dytte dem vekk
+  leap:
+    name: Sprangfjær
+    text:
+    - 'Sprett dit du ser og'
+    - 'land mykt.'
+    click: Høyreklikk
+    use: hopp fremover
+  snowball:
+    name: Snøkanon
+    text:
+    - 'En salve med snøballer som'
+    - 'dytter de som tillater det.'
+    click: Høyreklikk
+    use: skyt en salve
+  trampoline:
+    name: Trampoline
+    text:
+    - 'En sprettplattform under'
+    - 'føttene dine i noen sekunder.'
+    click: Høyreklikk
+    use: plasser plattformen

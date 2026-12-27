@@ -1,0 +1,8 @@
+# En knapp trykket på nytt for tidlig. %time% er tiden som gjenstår.
+cooling: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Vent {highlight}%time%{warning} før du bruker den igjen.'
+
+# Logges én gang når ExyliaPracticeCore styrer sin egen lobby-hotbar.
+practice-in-charge: 'ExyliaPracticeCore er installert: dens lobby-hotbar har forrang. Sett ''force: true'' i modules/hotbar/config.yml for å vise denne.'
+
+# Logges én gang når PacketEvents mangler, så ingen hotbar kan vises.
+no-packets: 'PacketEvents er ikke installert: lobby-hotbaren trenger det og vises ikke.'

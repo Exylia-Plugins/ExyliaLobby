@@ -1,0 +1,81 @@
+added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Utløseren {highlight}%trigger%{letters} er lagt til. Gi den nå en handling.'
+removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Utløseren {highlight}%trigger%{letters} er fjernet.'
+changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Utløseren {highlight}%trigger%{letters} er oppdatert.'
+same-place: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Denne blokken har allerede en utløser.'
+prompt-action: '{letters}En handlingslinje, f.eks. {highlight}console: say hola{letters} eller {highlight}[SERVER] games{letters}.'
+prompt-cooldown: '{letters}Tid før samme spiller kan utløse den igjen.'
+prompt-permission: '{letters}En tillatelse, eller {highlight}none{letters} for alle.'
+confirm-remove: 'Fjerne utløseren {highlight}%trigger%{letters}?'
+list-title: 'Utløsere'
+list-kind: 'Utløser'
+block-subtitle: 'Utløses ved bruk eller tråkk'
+area-subtitle: 'Utløses inn og ut'
+label-place: 'Plassering'
+label-actions: 'Handlinger'
+label-cooldown: 'Nedkjøling'
+label-permission: 'Tillatelse'
+no-actions: '{warning}{icon:warning} Ingen ennå'
+everyone: '{info}Alle'
+add-block-title: 'Blokkutløser'
+add-block-text:
+- ' {letters}Klikk på en knapp, spak,'
+- ' {letters}plate eller blokk; den kjører'
+- ' {letters}handlingene når den brukes.'
+add-block-click: Klikk for å opprette
+add-area-title: 'Områdeutløser'
+add-area-text:
+- ' {letters}Velg et område; det kjører'
+- ' {letters}handlingene når en'
+- ' {letters}spiller går inn.'
+add-area-click: Klikk for å opprette
+triggers-name: Utløsere
+triggers-text:
+- Blokker og områder som kjører
+- handlinger når spillere bruker dem.
+triggers-count: Utløsere
+detail-title: '{primary}&lUTLØSER {letters_black}» {highlight}%trigger%'
+setting-kind: Utløserinnstilling
+header-block-text:
+- Kjører handlingene når en
+- spiller klikker eller tråkker på.
+header-area-text:
+- Kjører handlingene når en
+- spiller går inn.
+actions-name: Handlinger
+actions-text:
+- Linjene den kjører, f.eks.
+- '{highlight}console: say hi{letters}.'
+- Hvert klikk legger til en.
+actions-area-text:
+- Interaksjonslinjer ved inngang.
+- Hvert klikk legger til en.
+actions-click: Klikk for å legge til en handling
+leave-name: Handlinger ved utgang
+leave-text:
+- Interaksjonslinjer når en
+- spiller går ut.
+undo-name: Fjern siste handling
+undo-leave-name: Fjern siste utgangshandling
+undo-text:
+- Fjerner den nyeste linjen
+- i listen.
+undo-last: Siste
+undo-click: Klikk for å fjerne
+cooldown-text:
+- Tid før samme spiller
+- utløser den igjen.
+permission-text:
+- Hvem som kan utløse den. Tom
+- betyr alle.
+place-block-text:
+- Blokken den følger med på.
+- Velg en annen for å flytte den.
+place-area-text:
+- Området den følger med på.
+- Velg det på nytt for å flytte det.
+place-click: Klikk for å velge på nytt
+delete-text:
+- Fjerner utløseren og
+- handlingene dens.
+wizard-block: 'Utløserens blokk'
+wizard-area: 'Utløserens område'

@@ -1,0 +1,27 @@
+# Ord på parkourskjermen (screens/parkour.html), ett per t="key". Farger som {info} virker her; behold %placeholders%.
+nav:
+  parkour: 'Parkour'
+wallet:
+  done: '{letters_black}Løyper {info}%done%{letters_black}/%total%'
+  medals: '{highlight}{icon:star} %medals%'
+parkour:
+  board: 'LØYPER OG ENDELØSE MODUSER'
+kind:
+  course: '{letters_black}Løype'
+  mode: '{letters_black}Endeløs modus'
+  course_line: '{letters_black}Løype'
+  mode_line: '{letters_black}Endeløs modus'
+none: '{muted}—'
+state:
+  done: '{icon:on} Fullført'
+  new: 'Ny'
+best: '{info}{icon:clock} {letters}Beste{letters_black}: {info}%row_best%'
+medal: '{highlight}{icon:star} {letters}Medalje{letters_black}: %row_medal%'
+difficulty: '{warning}{icon:warning} {letters}Vanskelighet{letters_black}: {warning}%row_detail%'
+runs: '{info}{icon:kills} {letters}Løp{letters_black}: {info}%row_runs%'
+cta: '⎵ Spill'
+details: 'Detaljer og topp'
+empty:
+  title: 'Ingen parkour ennå'
+  hint: 'En admin legger til med /lobbyadmin'
+keys: '{highlight}Klikk {letters_black}velg  {highlight}Høyreklikk {letters_black}detaljer og topp  {highlight}Mellomrom {letters_black}spill  {highlight}A/D {letters_black}side'

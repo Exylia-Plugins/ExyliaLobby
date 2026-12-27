@@ -1,0 +1,63 @@
+# /spawn når det ikke finnes noe spawnpunkt
+no-spawn: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Ingen spawn er satt. Be en admin om hjelp.'
+
+# /spawn med ventetid. %time% er ventetiden.
+teleporting: '%prefix% {letters}Teleporterer om {highlight}%time%{letters}. Ikke rør deg.'
+cancelled: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Teleporteringen ble avbrutt.'
+
+# Boss bar mens /spawn venter. %time% er tiden som gjenstår (2.4s).
+warmup-bar: '{info}&lSPAWN {letters_black}» {letters}Stå stille {letters_black}({info}%time%{letters_black})'
+
+# En admin satte spawnen til en verden. %world% er navnet.
+spawn-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Spawnen i {highlight}%world%{letters} er satt der du står.'
+
+# Vises på Spawn-skjermen: om det finnes en spawn her eller ikke
+state-set: '{success}{icon:on} Satt'
+state-unset: '{warning}{icon:warning} Ikke satt'
+spawn-kind: Spawnpunkt
+set-name: Sett spawn
+set-text:
+- Gå til spawnen i denne
+- '{highlight}verdenen{letters}, se dit'
+- spillerne skal se og {highlight}Shift-klikk{letters}.
+set-click: Klikk for å sette den her
+areas-name: Lobbyområder
+areas-text:
+- Verdenene og sonene der
+- lobbyreglene gjelder.
+areas-count: Områder
+label-world: Verden
+area-detail-title: '{primary}&lOMRÅDE {letters_black}» {highlight}%area%'
+world-text:
+- En hel verden der
+- lobbyreglene gjelder.
+box-text:
+- En sone der reglene for
+- lobbyen gjelder, innen hjørnene.
+delete-world-text:
+- Slutter å regne denne verdenen som
+- lobby. Spillerne der er fri.
+delete-box-text:
+- Fjerner denne sonen fra
+- lobbyområdene.
+
+# Redigering av lobbyområder: typer og tilstander på hvert kort
+kind-world: Lobbyverden
+kind-box: Lobbysone
+state-label-world: Tilstand
+state-label-box: Størrelse
+world-loaded: '{success}{icon:on} Lastet'
+world-missing: '{error}{icon:off} Ikke lastet'
+
+# Størrelsen på en sone. %x%, %y% og %z% er sidene i blokker.
+box-size: '{info}%x%×%y%×%z% blokker'
+
+# Det veiviserne viser på skjermen (ren tekst, uten farger): spawnen til en verden, en lobbysone
+wizard-spawn: Lobbyspawn
+wizard-box: Lobbysone
+
+# Meldinger i områderedigeringen
+prompt-name: '{letters}Gi denne lobbysonen et navn (bokstaver, tall, bindestreker).'
+name-taken: '{error}Dette navnet er allerede i bruk.'
+confirm-world: 'Slutte å regne verdenen {highlight}%area%{letters} som lobby?'
+confirm-box: 'Slette lobbysonen {highlight}%area%{letters}?'

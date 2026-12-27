@@ -1,0 +1,82 @@
+# Én oppføring per modul-id: navnet og en kort beskrivelse (to eller tre linjer på rundt 30 tegn).
+modules:
+  spawn:
+    name: Spawn
+    description:
+    - 'Spawnpunkt, /spawn, retur fra'
+    - 'tomrommet og gjenoppstandelse.'
+  state:
+    name: Spillertilstand
+    description:
+    - 'Spillmodus, helse, mat,'
+    - 'effekter, tid og vær.'
+  protection:
+    name: Beskyttelse
+    description:
+    - 'Ingen bygging, skade, dropp,'
+    - 'mobs, ild eller eksplosjoner.'
+  join:
+    name: Inn- og utlogging
+    description:
+    - 'Meldinger, velkomsttittel og'
+    - 'kommandoer ved inn/ut.'
+  hotbar:
+    name: Hotbar
+    description:
+    - 'Gjenstander som åpner menyer,'
+    - 'sender til servere eller kjører kommandoer.'
+  movement:
+    name: Bevegelse
+    description:
+    - 'Dobbelthopp og'
+    - 'launch pads.'
+  triggers:
+    name: 'Utløsere'
+    description:
+    - 'Knapper, plater og områder'
+    - 'som kjører handlinger.'
+  visibility:
+    name: Synlighet
+    description:
+    - 'Spillerne velger hvem de'
+    - 'ser i lobbyen.'
+  selector:
+    name: Servervelger
+    description:
+    - 'Servere og lobbyer med direkte'
+    - 'spillertall og portaler.'
+  games:
+    name: Spill
+    description:
+    - 'Alle spill fra Exylia-pluginene'
+    - 'på én skjerm.'
+  hud:
+    name: HUD
+    description:
+    - 'Topp- og bunntekst i'
+    - 'spillerlisten, og kunngjøringer.'
+  pvp:
+    name: Lobby-PvP
+    description:
+    - 'Ta sverdet i hånden og kjemp'
+    - 'mot dem som vil.'
+  parkour:
+    name: Parkour
+    description:
+    - 'Løyper, endeløs parkour'
+    - 'og topplister.'
+  gadgets:
+    name: Gadgets
+    description:
+    - 'Gripekrok, enderperle,'
+    - 'malingspistol og mer.'
+  chat:
+    name: Chat
+    description:
+    - 'Chatlås, sakte modus'
+    - 'og tømming av chatten.'
+  onboarding:
+    name: Introduksjon
+    description:
+    - 'Sender nye spillere'
+    - 'til ExyliaJourney.'

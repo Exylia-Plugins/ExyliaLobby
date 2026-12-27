@@ -1,0 +1,59 @@
+# Linjen alle ser når en spiller logger inn. %player% er navnet. Tom viser ingenting.
+join: '{letters_black}[{success}+{letters_black}] {letters}%player%'
+
+# Linjen alle ser når en spiller logger ut.
+leave: '{letters_black}[{error}-{letters_black}] {letters}%player%'
+
+# Erstatter innloggingslinjen første gang en spiller logger inn. Tom bruker den vanlige.
+first-join: '{letters_black}[{success}+{letters_black}] {highlight}%player%{letters} logget inn for første gang.'
+
+# Vises til spilleren selv kort etter innlogging: en tittel og en kort lyd.
+welcome:
+  # Stor tekst midt på skjermen. Fjern den for å ikke vise noe.
+  title:
+    # Støtter farger som {primary} og plassholdere som %player_name%.
+    text: '{primary}&lVELKOMMEN'
+    subtitle: '{letters}%player%'
+    # Leser også en skrevet varighet: 30s, 1m30s.
+    fade-in: 0.3
+    # Sekunder den er helt synlig. 0 beholder den til noe stopper den.
+    # Leser også en skrevet varighet: 30s, 1m30s.
+    stay: 2.5
+    fade-out: 0.6
+    # auto, seconds, tenths, hundredths, clock, full, compact eller precise.
+    time-style: auto
+  # En lyd som spilles av.
+  sound:
+    # ENTITY_PLAYER_LEVELUP eller en nøkkel som minecraft:entity.player.levelup.
+    name: ENTITY_EXPERIENCE_ORB_PICKUP
+    # Over 1.0 blir den ikke høyere, den når lenger.
+    volume: 0.5
+    # Fra 0.5 til 2.0.
+    pitch: 1.4
+    # MASTER, MUSIC, RECORDS, WEATHER, BLOCKS, HOSTILE, NEUTRAL, PLAYERS, AMBIENT eller VOICE.
+    category: MASTER
+  action-bar:
+    text: ''
+    duration: 3.0
+    time-style: auto
+  boss-bar:
+    text: ''
+    colour: PURPLE
+    overlay: PROGRESS
+    count-up: 0.0
+    progress: 1.0
+    time-style: auto
+  particle:
+    name: ''
+    count: 1
+    spread: 0.0
+    speed: 0.0
+  firework:
+    colours: []
+    fades: []
+    shape: BALL
+    flicker: false
+    trail: false
+
+# Chatlinjer som sendes til spilleren kort etter innlogging, én per linje. %player% er navnet.
+motd: []

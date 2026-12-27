@@ -1,0 +1,373 @@
+# /parkour uten andre argumenter. %courses% lister løypene, %command% er kommandoen.
+usage: '%prefix% {letters}Løyper: %courses%{letters}. Spill med {highlight}/%command% <course>{letters} eller {highlight}/%command% endless{letters}.'
+unknown-course: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Det finnes ingen løype som heter {highlight}%course%{error}.'
+course-closed: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}{highlight}%course%{error} er stengt akkurat nå.'
+mode-off: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Denne modusen er slått av.'
+
+# En endeløs modus uten område satt opp
+no-area: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Endeløs parkour har ikke noe område ennå. Be en admin om hjelp.'
+not-running: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Du er ikke i noen parkour.'
+
+# Du avsluttet et løp med /parkour leave eller med gjenstanden for å gå ut
+left: '%prefix% {letters}Du forlot parkouren.'
+
+# /parkour <løype eller modus> utenfor lobbyen eller mens noe annet (en kamp) holder deg
+not-in-lobby: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Parkour kan bare startes i lobbyen.'
+busy: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Fullfør det du holder på med før du starter parkour.'
+
+# Løp i en løype. %course% er navnet, %time% tiden så langt, %checkpoint%/%total% fremgangen.
+start-title: '{primary}&l%course%'
+start-subtitle: '{letters}Kjør!'
+checkpoint-title: '{info}%checkpoint%{letters_black}/{info}%total%'
+
+# %delta% er en av differanselinjene under: grønn hvis du ligger foran rekorden din, rød hvis du ligger bak.
+checkpoint-subtitle: '{letters}%time% %delta%'
+delta-ahead: '{success}%delta%'
+delta-behind: '{error}%delta%'
+boss-bar: '{primary}%course% {letters_black}» {info}%time%'
+
+# Målet ble nådd uten alle sjekkpunktene
+missed-checkpoint: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Du hoppet over et sjekkpunkt. Nå alle før målet.'
+time-up: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Tiden gikk ut på {highlight}%course%{error}.'
+
+# En målpassering under løypens minstetid
+too-fast: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Den målpasseringen var raskere enn løypen tillater, så den teller ikke.'
+
+# Chatlinjer etter en målpassering. %medal% er en medaljelinje under eller tom, %rank% plassen på topplisten.
+finished:
+- ''
+- '  {primary}&l%course% {letters_black}» {success}Fullført'
+- '  {letters_black}· {letters}Tid{letters_black}: {info}%time% %record%'
+- '  {letters_black}· {letters}Beste{letters_black}: {highlight}%best% {letters_black}(#%rank%) %medal%'
+- ''
+new-record: '{success}Ny rekord!'
+no-record: ''
+medal-gold: '{highlight}Gullmedalje'
+medal-silver: '{letters}Sølvmedalje'
+medal-bronze: '{warning}Bronsemedalje'
+
+# Ingen plass på en toppliste ennå
+unranked: —
+
+# Databasen kunne ikke leses eller skrives, så en målpassering eller et resultat ble ikke lagret
+not-saved: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Resultatet ditt kunne ikke lagres akkurat nå. Prøv igjen om litt.'
+
+# Endeløse moduser. %mode% er et modusnavn under, %score% antall hopp, %left% tiden igjen av en sprint.
+endless-name: Endeløs
+sprint-name: Sprint
+daily-name: Daglig
+endless-boss-bar: '{primary}%mode% {letters_black}» {info}%score% {letters}hopp {letters_black}· {info}%time%'
+sprint-boss-bar: '{primary}%mode% {letters_black}» {info}%score% {letters}hopp {letters_black}· {warning}%left%'
+
+# Vises når banen bytter tema. %theme% er navnet på temaet.
+theme-title: '%theme%'
+milestone-title: '{highlight}&l%score%'
+milestone-subtitle: '{letters}hopp på rad'
+
+# Chatlinjer når et endeløst løp er over. %retry% er knappen for å prøve igjen under.
+endless-ended:
+- ''
+- '  {primary}&l%mode% {letters_black}» {letters}Løpet er over'
+- '  {letters_black}· {letters}Poeng{letters_black}: {info}%score% {letters_black}på {info}%time% %record%'
+- '  {letters_black}· {letters}Beste{letters_black}: {highlight}%best% {letters_black}(#%rank%)'
+- '  %retry%'
+- ''
+retry: <click:run_command:'/%command% %mode_id%'><hover:show_text:'{letters}Start et nytt løp'>{success}&l[↻ PRØV IGJEN]</hover></click>
+
+# Et løp avsluttet på grunn av noe som ikke er lov. %reason% er en av grunnene under.
+cheated: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Løpet ble avsluttet: %reason%.'
+reasons:
+  flight: flyging
+  elytra: glideflukt
+  riptide: tridentsprang
+  pearl: enderperle
+  vehicle: riding eller kjøring
+  game-mode: byttet spillmodus
+  teleport: teleportering
+  unconfirmed: et hopp kunne ikke bekreftes
+
+# Tidene dine i en løype ble slettet
+time-reset: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Tidene dine på {highlight}%course%{letters} er nullstilt.'
+
+# Stabskommandoer under /lobbyadmin parkour. %course% er id-en.
+course-created: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Løypen {highlight}%course%{letters} er opprettet.'
+course-exists: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Det finnes allerede en løype som heter {highlight}%course%{error}.'
+start-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Starten for {highlight}%course%{letters} er satt.'
+checkpoint-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Sjekkpunkt {highlight}%checkpoint%{letters} i {highlight}%course%{letters} lagt til.'
+finish-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Målet for {highlight}%course%{letters} er satt.'
+course-deleted: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Løypen {highlight}%course%{letters} er slettet.'
+wrong-world: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}{highlight}%course%{error} ligger i verdenen {highlight}%world%{error}. Sett stedene der.'
+
+# Etiketten over strålen til neste sjekkpunkt. %checkpoint%/%total% sjekkpunktet, %distance% avstand i meter.
+beacon-label: '{letters}Sjekkpunkt {info}%checkpoint%{letters_black}/{info}%total% {letters_black}· {info}%distance% m'
+
+# Veiviserne: hva de viser på skjermen og hva de spør om.
+wizard:
+  course: '{primary}&lNY LØYPE {muted}%course%'
+  stand: '{warning}➥ {highlight}%step%{letters}: still deg der og {highlight}Shift-klikk{letters}.'
+  more: Legge til sjekkpunkt %checkpoint%? Svar nei for å sette målet.
+  start: Løypens start
+  checkpoint: Sjekkpunkt
+  finish: Løypens mål
+  kill: Dødsblokk
+  board: Toppliste
+  area: Endeløst område
+  area-start: Endeløs start
+
+# Gjenstandene en løper bærer: tilbake til siste sjekkpunkt, start på nytt, gå ut.
+items:
+  checkpoint:
+    icon: LIGHT_WEIGHTED_PRESSURE_PLATE
+    name: '{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Sjekkpunkt</gradient>'
+    lore:
+    - '{letters_black}Løpsgjenstand'
+    - ''
+    - '{primary}{icon:click} Klikk for å gå tilbake'
+    - '{letters_black}Til siste sjekkpunkt du nådde.'
+  restart:
+    icon: CLOCK
+    name: '{letters}Parkour {letters_black}▸ <gradient:{primary}:{secondary_light}>Start på nytt</gradient>'
+    lore:
+    - '{letters_black}Løpsgjenstand'
+    - ''
+    - '{primary}{icon:click} Klikk for å starte på nytt'
+    - '{letters_black}Et nytt løp fra start.'
+  leave:
+    icon: BARRIER
+    name: '{letters}Parkour {letters_black}▸ <gradient:{error}:{error_light}>Gå ut</gradient>'
+    lore:
+    - '{letters_black}Løpsgjenstand'
+    - ''
+    - '{error}{icon:click} Klikk for å gå ut'
+    - '{letters_black}Avslutter løpet uten å lagre.'
+
+# Topplister i chatten og stabsverktøy.
+tools:
+  # %board% er id-en til topplisten.
+  top-title: '%prefix% {primary}&l%board% {letters_black}» {letters}Topp'
+
+  # %place%, %name% og %value% for en rad.
+  top-line: '  {highlight}#%place% {letters_black}· {letters}%name% {letters_black}· {info}%value%'
+  top-empty: '%prefix% {letters}Ingen er på denne topplisten ennå.'
+  unknown-board: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Det finnes ingen toppliste som heter {highlight}%board%{error}.'
+
+  # Linjene i topplistehologrammet: en tittel og én linje per plass (opptil 10).
+  board-title: '{primary}&l%board%'
+  board-line: '{highlight}#%place% {letters}%name% {letters_black}· {info}%value%'
+  board-empty: '{letters_black}Ingen ennå'
+  board-placed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Topplisten {highlight}%board%{letters} er plassert.'
+  kill-added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}{highlight}%block%{letters} sender nå løpere i {highlight}%course%{letters} tilbake til start.'
+  medals-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Medaljene for {highlight}%course%{letters} er satt.'
+
+  # Spørsmål før en løype slettes. %course% er id-en.
+  confirm-delete: 'Slette %course% og innstillingene? Lagrede tider blir i databasen.'
+
+  # Spør om navnet på området.
+  prompt-area: Navnet på området
+  area-saved: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Det endeløse området {highlight}%area%{letters} er lagret.'
+# Menykort: datalinjer, undertitler, meldinger og status. %tone% og %light% er fargene til kortet.
+screens:
+  'on': '{success}{icon:on} På'
+  'off': '{error}{icon:off} Av'
+
+  # En verdi som ikke finnes ennå: ingen bestetid, ingen plass.
+  none: '{muted}Ikke ennå'
+
+  # Undertitler på kortene. En fullført løype er din, derfor suksesstonen.
+  subtitle-course: '{letters_black}Løype'
+  subtitle-course-done: '{success}Løype · fullført'
+  subtitle-endless: '{letters_black}Endeløs modus'
+  subtitle-sprint: '{letters_black}Sprintmodus'
+  subtitle-daily: '{letters_black}Daglig modus'
+  subtitle-top: '{letters_black}Toppliste · %board%'
+
+  # Kortnavn: %subject% er løypen eller modusen; gradienten pakker inn vanlige navn med kortets tone.
+  name-course: '{letters}Løype {letters_black}▸ %subject%'
+  name-mode: '{letters}Modus {letters_black}▸ %subject%'
+  name-row: '{letters}#%place% {letters_black}▸ %subject%'
+  gradient: <gradient:%tone%:%light%>%subject%</gradient>
+  label-rank: Plass
+  back-list: Løyper
+  label-today: Din plass i dag
+
+  # Seksjonsetikettene på et kort.
+  label-info: '%tone%✎ Informasjon'
+  label-status: '%tone%✦ Status'
+
+  # Hva en løype eller modus er, på en til to linjer. <nl> skiller linjer. %seconds% er varigheten på en sprint.
+  about-course: ' {letters}Start, nå hvert sjekkpunkt<nl> {letters}og {highlight}kom i mål {letters}så raskt du kan.'
+  about-endless: ' {letters}Starter lett og blir {highlight}vanskelig<nl> {letters}jo lenger du hopper.'
+  about-sprint: ' {letters}En rask, flat bane. {highlight}%seconds%s{letters},<nl> {letters}hver pause gir {success}+%bonus%s{letters}.'
+  about-daily: ' {letters}I dag: {highlight}%twist%{letters}. Samme<nl> {letters}bane for alle, én toppliste.'
+
+  # Datalinjer: %value% er verdien.
+  stat-difficulty: '  {letters_black}· {warning}{icon:star} {letters}Vanskelighet{letters_black}: {warning}%value%'
+  stat-best: '  {letters_black}· {info}{icon:clock} {letters}Rekord{letters_black}: {info}%value%'
+  stat-score: '  {letters_black}· {info}{icon:star} {letters}Rekord{letters_black}: {info}%value%'
+  stat-medal: '  {letters_black}· {highlight}{icon:gold} {letters}Medalje{letters_black}: %value%'
+  stat-rank: '  {letters_black}· {highlight}{icon:star} {letters}%label%{letters_black}: {highlight}%value%'
+  stat-finishes: '  {letters_black}· {success}{icon:book} {letters}Målganger{letters_black}: {success}%value%'
+  stat-checkpoints: '  {letters_black}· {info}{icon:info} {letters}Sjekkpunkter{letters_black}: {info}%value%'
+
+  # Klikklinjene på et listekort (først en løype, så en modus).
+  click-course: '%tone%{icon:click} Venstreklikk {letters_black}· {letters}spill<nl>%tone%{icon:right_click} Høyreklikk {letters_black}· {letters}detaljer<nl>{letters_black}Spill tar deg til start.'
+  click-mode: '%tone%{icon:click} Venstreklikk {letters_black}· {letters}spill<nl>%tone%{icon:right_click} Høyreklikk {letters_black}· {letters}toppliste<nl>{letters_black}Spill tar deg til området.'
+
+  # Mellomtidene dine på detaljskjermen til en løype: én linje per sjekkpunkt, så målet mot gullmedaljen.
+  splits-none: ' {letters_black}Fullfør løypen for å få mellomtider.'
+  split-line: '  {letters_black}· {info}{icon:clock} {letters}Sjekkpunkt %number%{letters_black}: {info}%time%'
+  split-more: '  {letters_black}· {letters_black}og %more% til'
+  split-finish: '  {letters_black}· {highlight}{icon:clock} {letters}Mål{letters_black}: {info}%time% %medal%'
+  split-gold: '  {letters_black}· {highlight}{icon:gold} {letters}Gull{letters_black}: {warning}%time% {letters_black}(%delta%{letters_black})'
+
+  # Navnene på periodene i en rangering.
+  periods:
+    all: Totalt
+    monthly: Måned
+    weekly: Uke
+    daily: Dag
+
+  # Spørsmål før tidene dine slettes. %course% er navnet.
+  confirm-reset: 'Slette tidene dine i %course%? Plassene dine på topplistene fjernes.'
+
+  # Stabsskjermer.
+  prompt-course: Navnet på løypen
+  prompt-difficulty: Vanskelighet (Lett, Middels, Vanskelig...)
+  prompt-gold: Tid for gullmedaljen i sekunder (0 for ingen)
+  prompt-silver: Tid for sølvmedaljen i sekunder (0 for ingen)
+  prompt-bronze: Tid for bronsemedaljen i sekunder (0 for ingen)
+  prompt-area: Navnet på området
+  confirm-delete-area: 'Slette det endeløse området %area%?'
+  area-deleted: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Det endeløse området {highlight}%area%{letters} er slettet.'
+  theme-toggled: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Temaet {highlight}%theme%{letters}: %state%{letters}.'
+  difficulty-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Vanskeligheten for {highlight}%course%{letters} er satt til {highlight}%difficulty%{letters}.'
+  enabled-set: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Løypen {highlight}%course%{letters}: %state%{letters}.'
+  not-ready: '{error}Trenger start og mål'
+  ready: '{success}Klar til å spille'
+  placed: '{success}Satt'
+  not-placed: '{error}Ikke satt'
+  no-courses: '{muted}Ingen flere løyper'
+  no-areas: '{muted}Ingen flere områder'
+
+# Stabsskjermene i /lobbyadmin: lister over løyper, områder og temaer.
+staff:
+  title-courses: Løyper
+  kind-course: Løype
+  title-areas: Endeløse områder
+  kind-area: Område
+  title-themes: Temaer
+  kind-theme: Tema
+
+  # Undertitler på radene.
+  subtitle-course-ready: Løype · klar
+  subtitle-course-setup: Løype · må settes opp
+  subtitle-area: Endeløst område
+  subtitle-theme: Endeløst tema
+
+  # Dataetiketter på radene.
+  label-difficulty: Vanskelighet
+  label-checkpoints: Sjekkpunkter
+  label-state: Tilstand
+  label-world: Verden
+  label-start: Start
+  label-floor: Gulv
+  label-heading: Retning
+  headings:
+  - Øst
+  - Sør
+  - Vest
+  - Nord
+  hub-kind: Parkourinnhold
+  hub-courses-text:
+  - Løyper spillerne løper,
+  - med sjekkpunkter og medaljer.
+  hub-areas-text:
+  - Områdene der de endeløse
+  - løpene tegnes.
+  hub-themes-text:
+  - Blokkpalettene de endeløse
+  - banene tegnes med.
+
+  # Klikklinjer på radene, én per linje.
+  # Legg til-knappene i hver liste (plass 45 og 46).
+  create-course:
+    title: Opprett
+    text:
+    - ' {letters}Gi den et navn og sett'
+    - ' {letters}start, sjekkpunkter og mål.'
+    click: Klikk for å begynne
+  add-area:
+    title: Legg til
+    text:
+    - ' {letters}Gi det et navn, velg'
+    - ' {letters}området og still deg på start.'
+    click: Klikk for å begynne
+  edit-themes:
+    title: Rediger blokker
+    text:
+    - ' {letters}Blokkene hvert tema'
+    - ' {letters}tegner banen sin med.'
+    click: Klikk for å åpne
+  enable-themes:
+    title: Slå på alle
+    text:
+    - ' {letters}Slår på alle temaene.'
+    click: Klikk for å slå på
+  title-area: '{primary}&lOMRÅDE {letters_black}» {highlight}%area%'
+  setting-kind-area: Områdeinnstilling
+  area-header-text:
+  - Området der de endeløse
+  - løpene tegnes.
+  area-box-name: Sone
+  area-box-text:
+  - Velg den på nytt.
+  - Starten endres ikke.
+  area-box-click: Klikk for å velge
+  area-start-name: Start
+  area-start-text:
+  - Still deg på start, vendt mot
+  - løpsretningen, og {highlight}Shift-klikk{letters}.
+  area-start-click: Klikk for å sette
+  area-delete-text:
+  - Fjerner området. Lagrede
+  - poeng beholdes.
+  title-theme: '{primary}&lTEMA {letters_black}» {highlight}%theme%'
+  setting-kind-theme: Temainnstilling
+  theme-header-text:
+  - De endeløse banene bruker det
+  - så lenge det er på.
+  theme-blocks-name: Blokker
+  theme-blocks-text:
+  - Blokkene dette temaet
+  - tegner banen sin med.
+  theme-blocks-click: Klikk for å åpne
+
+modes:
+  climb-name: 'Klatring'
+  hardcore-name: 'Hardcore'
+  subtitle-climb: '{letters_black}Klatremodus'
+  subtitle-hardcore: '{letters_black}Hardcore-modus'
+  about-climb: ' {letters}Banen går bare {highlight}oppover{letters}:<nl> {letters}trinn, stiger og søyler.'
+  about-hardcore: ' {letters}Hver blokk {highlight}smuldrer<nl> {letters}under føttene dine. Vanskelig<nl> {letters}fra start, ingen pauser.'
+  start-title: '{primary}&l%mode%'
+  tagline-endless: '{letters}Vanskeligere jo lenger du kommer'
+  tagline-sprint: '{highlight}%seconds%s {letters_black}· {letters}pauser gir {success}+%bonus%s'
+  tagline-daily: '{letters}I dag: {highlight}%twist% {letters_black}· %level%'
+  tagline-climb: '{letters}Bare oppover, så høyt du kan'
+  tagline-hardcore: '{error}Hver blokk smuldrer'
+  sprint-gate: '{success}&l+%bonus%s'
+  level-rising: '{info}Fra lett til ekstremt'
+  level-easy: '{success}Lett'
+  level-normal: '{info}Normal'
+  level-hard: '{warning}Vanskelig'
+  level-extreme: '{error}Ekstrem'
+  twists:
+    ice: 'Is'
+    slime: 'Slimsprett'
+    posts: 'Stolper'
+    climb: 'Stiger'
+    crumble: 'Smuldrende blokker'
+    neo: 'Neo-hopp'
+    head-hitter: 'Hodestøt'
+    pillars: 'Søyler'
+    momentum: 'Lange hopp'

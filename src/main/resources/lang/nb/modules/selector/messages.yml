@@ -1,0 +1,66 @@
+# Chatlinjer. %server% er navnet på serveren fra katalogen (eller id-en).
+connecting: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Kobler til %server%{letters}...'
+offline: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}%server%{error} er frakoblet akkurat nå.'
+no-permission: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Du kan ikke bli med på %server%{error}.'
+here: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Du er allerede på %server%{warning}.'
+unreachable: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Får ikke kontakt med nettverket. Prøv igjen om litt.'
+unknown-server: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Denne serveren er ikke satt opp.'
+
+# Linjene på kortet til en server. Tilstanden og klikkteksten (to linjer, satt sammen med <nl>).
+status-online: '{success}Tilkoblet'
+status-offline: '{error}Frakoblet'
+status-unknown: '{muted}Ingen data'
+click-join: '{info}{icon:click} Klikk for å bli med<nl>{letters_black}Du flyttes med en gang.'
+click-locked: '{warning}{icon:locked} Låst<nl>{letters_black}Du trenger en rang for å bli med.'
+click-offline: '{error}{icon:off} Frakoblet<nl>{letters_black}Prøv igjen om litt.'
+click-here: '{success}{icon:on} Du er her<nl>{letters_black}Velg en annen lobby for å bytte.'
+no-lobbies: '{warning}{icon:warning} Ingen lobbyer<nl>{letters_black}Be en admin legge til noen.'
+lobbies-next: '{info}{icon:click} Klikk for å åpne<nl>{letters_black}Velg lobbyen du vil spille i.'
+
+# Adminvisning
+list-title: Velger
+list-kind: Serverportal
+subtitle-portal: Serverportal
+label-server: Server
+label-place: Plassering
+label-size: Størrelse
+server-missing: '{error}Finnes ikke i katalogen'
+add-portal-title: Portal
+add-portal-text:
+- ' {letters}Velg et område i verdenen;'
+- ' {letters}velg så serveren.'
+add-portal-click: Klikk for å opprette
+portals-name: Portaler
+portals-text:
+- Områder som sender spillere
+- til en annen server.
+portals-count: Portaler
+detail-title: '{primary}&lPORTAL {letters_black}» {highlight}%portal%'
+setting-kind: Portalinnstilling
+header-text:
+- Sender alle som går inn i
+- området til en server.
+server-text:
+- Serveren i katalogen
+- den sender til.
+area-text:
+- Området spillerne går inn i.
+- Velg det på nytt for å flytte det.
+area-click: Klikk for å velge på nytt
+outline-name: Omriss
+outline-text:
+- Tegner området med partikler
+- så du ser kantene.
+outline-click: Klikk for å vise
+delete-text:
+- Fjerner portalen og
+- området dens.
+prompt-server: '{letters}Hvilken server sendes spillerne til?'
+no-servers: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Legg først til en server i katalogen (modules/selector/config.yml).'
+added: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} lagt til.'
+removed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} slettet.'
+changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {highlight}%what%{letters} sender nå spillere til %server%{letters}.'
+confirm-remove: 'Vil du virkelig slette {highlight}%what%{letters}?'
+
+# Det veiviserne navngir på skjermen (ren tekst, uten farger).
+wizard-portal: Portal

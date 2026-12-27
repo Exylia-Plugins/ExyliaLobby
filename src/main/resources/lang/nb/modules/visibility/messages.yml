@@ -1,0 +1,25 @@
+# Spilleren endret hva hen ser. %state% er den nye modusen, med farge.
+changed: '[sound:ENTITY_EXPERIENCE_ORB_PICKUP|0.6|1.2]%prefix% {letters}Nå ser du: %state%{letters}.'
+
+# Trykket på nytt for tidlig. %time% er tiden som gjenstår.
+cooling: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {warning}Vent {highlight}%time%{warning} før du bytter igjen.'
+
+# Modusen som ett ord med farge, til hotbarknappen og chatten: %lobby_visibility_state%.
+state-everyone: '{success}Alle'
+state-friends: '{info}Venner og stab'
+state-nobody: '{error}Ingen'
+
+# Oppføringen i /settings: kategori, navn, beskrivelse og de tre valgene (ren tekst).
+category: Lobby
+category-text:
+- 'Hvordan du ser lobbyen.'
+name: Spillersynlighet
+description:
+- 'Hvem du ser mens du er i'
+- 'lobbyen. Staben er alltid synlig.'
+label-everyone: Alle
+label-friends: Venner og stab
+label-nobody: Ingen
+
+# Vises i /settings-oppføringen når spillere ikke kan skjules her.
+unavailable: 'Krever PacketEvents på denne serveren.'

@@ -1,0 +1,7 @@
+# Standardtekster på norsk. Bare nøklene med tekst; resten av innstillingene kommer fra registeret.
+
+groups:
+- permission: exylialobby.join.vip
+  priority: 10
+  join: '{highlight}&l★ {letters}VIP {highlight}%player%{letters} kom inn i lobbyen'
+  leave: ''

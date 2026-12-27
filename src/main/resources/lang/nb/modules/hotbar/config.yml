@@ -1,0 +1,71 @@
+# Standardtekster på norsk. Bare nøklene med tekst; de andre innstillingene kommer fra registeret.
+
+sets:
+  lobby:
+    items:
+      selector:
+        name: '{letters}Lobby {letters_black}▸ <gradient:{info}:{info_light}>Server</gradient>'
+        lore:
+        - '{letters_black}Velg server'
+        - ''
+        - '{info}✎ Informasjon'
+        - ' {letters}Alle servere i nettverket,'
+        - ' {letters}med spillertall direkte.'
+        - ''
+        - '{info}{icon:click} Klikk for å åpne'
+        - '{letters_black}Velg en server å bli med på.'
+      games:
+        name: '{letters}Lobby {letters_black}▸ <gradient:{success}:{success_light}>Spill</gradient>'
+        lore:
+        - '{letters_black}Spill'
+        - ''
+        - '{success}✎ Informasjon'
+        - ' {letters}Alle spill i nettverket,'
+        - ' {letters}klare til å stille i kø.'
+        - ''
+        - '{success}{icon:click} Klikk for å åpne'
+        - '{letters_black}Velg et spill å spille.'
+      parkour:
+        name: '{letters}Lobby {letters_black}▸ <gradient:{highlight}:{warning_light}>Parkour</gradient>'
+        lore:
+        - '{letters_black}Parkour'
+        - ''
+        - '{highlight}✎ Informasjon'
+        - ' {letters}Løyper, dine rekorder'
+        - ' {letters}og topplisten for hver.'
+        - ''
+        - '{highlight}{icon:click} Klikk for å åpne'
+        - '{letters_black}Velg en løype å løpe.'
+      visibility:
+        name: '{letters}Lobby {letters_black}▸ <gradient:{info}:{info_light}>Spillere: %lobby_visibility_state%</gradient>'
+        lore:
+        - '{letters_black}Synlighet'
+        - ''
+        - '{info}✎ Informasjon'
+        - ' {letters}Velg hvem du ser i'
+        - ' {letters}lobbyen: alle, venner, ingen.'
+        - ''
+        - '{info}{icon:click} Klikk for å bytte'
+        - '{letters_black}Gjelder med en gang.'
+      gadgets:
+        name: '{letters}Lobby {letters_black}▸ <gradient:{accent}:{secondary_light}>Gadgets</gradient>'
+        lore:
+        - '{letters_black}Gadgets'
+        - ''
+        - '{accent}✎ Informasjon'
+        - ' {letters}Kosmetiske leker så du'
+        - ' {letters}har det gøy mens du venter.'
+        - ''
+        - '{accent}{icon:click} Klikk for å åpne'
+        - '{letters_black}Velg en gadget å bruke.'
+      profile:
+        name: '{letters}Lobby {letters_black}▸ <gradient:{primary}:{secondary_light}>Innstillinger</gradient>'
+        lore:
+        - '{letters_black}Dine innstillinger'
+        - ''
+        - '{primary}✎ Informasjon'
+        - ' {letters}Valgene dine, som'
+        - ' {letters}chat og kunngjøringer.'
+        - ''
+        - '{primary}{icon:click} Klikk for å åpne'
+        - '{letters_black}Endringene lagres for deg.'

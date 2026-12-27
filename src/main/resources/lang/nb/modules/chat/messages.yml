@@ -1,0 +1,16 @@
+# En spiller prøvde å skrive mens chatten var låst
+locked: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Chatten er låst.'
+
+# En spiller skrev for tidlig. %time% er ventetiden som gjenstår.
+slow-denied: '[sound:ENTITY_VILLAGER_NO|0.7|1.0]%prefix% {error}Vent {highlight}%time%{error} før du skriver igjen.'
+
+# Sendes til lobbyen når chatten låses eller låses opp. %player% er den som gjorde det.
+lock-on: '%prefix% {highlight}%player%{letters} låste chatten.'
+lock-off: '%prefix% {highlight}%player%{letters} låste opp chatten.'
+
+# Sendes til lobbyen når sakte modus endres. %seconds% er den nye pausen.
+slow-on: '%prefix% {letters}Sakte modus på: én melding hvert {highlight}%seconds%s{letters}.'
+slow-off: '%prefix% {letters}Sakte modus av.'
+
+# Sendes til lobbyen etter at chatten er tømt
+cleared: '%prefix% {letters}Chatten er tømt.'

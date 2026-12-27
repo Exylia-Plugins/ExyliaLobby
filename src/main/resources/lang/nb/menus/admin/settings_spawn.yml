@@ -1,0 +1,144 @@
+# IKKE REDIGER — GENERERES PÅ NYTT VED HVER OPPSTART.
+#
+# Spawninnstillingene en admin justerer. Alt annet ligger i
+# modules/spawn/config.yml.
+
+title: "{primary}&lINNSTILLINGER {letters_black}» {highlight}Spawn"
+size: 27
+type: SIMPLE
+
+open_sounds:
+  - "minecraft:block.ender_chest.open|1.0|1.4"
+click_sounds:
+  - "minecraft:block.note_block.hat|1.0|1.0"
+close_sounds:
+  - "minecraft:block.barrel.close|1.0|0.7"
+
+filler:
+  global:
+    material: GRAY_STAINED_GLASS_PANE
+    hide_tooltip: true
+
+items:
+  header:
+    slot: 4
+    material: RESPAWN_ANCHOR
+    name: "<gradient:{primary}:{secondary_light}>Spawn</gradient>"
+    lore:
+      - "{letters_black}Spawninnstillinger"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvor spillere dukker opp og når"
+      - " {letters}de sendes tilbake til spawn."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Modul{letters_black}: %spawn_state%"
+      - ""
+      - "%spawn_toggle%"
+    actions:
+      - 'exylialobby:module_toggle spawn'
+
+  on-join:
+    slot: 11
+    material: OAK_DOOR
+    name: "{letters}Spawn {letters_black}▸ <gradient:{primary}:{secondary_light}>Ved innlogging</gradient>"
+    lore:
+      - "{letters_black}Spawninnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Hvem som sendes til spawn når"
+      - " {letters}de logger inn i lobbyen."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Modus{letters_black}: %spawn_on_join%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %spawn_on_join_default%"
+      - ""
+      - "%spawn_on_join_click%"
+    actions:
+      - "exylialobby:setting spawn on-join"
+
+  warmup:
+    slot: 12
+    material: CLOCK
+    name: "{letters}Spawn {letters_black}▸ <gradient:{primary}:{secondary_light}>Oppvarming</gradient>"
+    lore:
+      - "{letters_black}Spawninnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Sekunder du må stå stille før"
+      - " {letters}/spawn virker. {highlight}0 {letters}er straks."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:clock} {letters}Ventetid{letters_black}: %spawn_warmup%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %spawn_warmup_default%"
+      - ""
+      - "%spawn_warmup_click%"
+    actions:
+      - "exylialobby:setting spawn warmup"
+
+  respawn:
+    slot: 13
+    material: RED_BED
+    name: "{letters}Spawn {letters_black}▸ <gradient:{primary}:{secondary_light}>Gjenoppstå på spawn</gradient>"
+    lore:
+      - "{letters_black}Spawninnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Spillere som dør i lobbyen"
+      - " {letters}gjenoppstår på spawn."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Aktivert{letters_black}: %spawn_respawn%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %spawn_respawn_default%"
+      - ""
+      - "%spawn_respawn_click%"
+    actions:
+      - "exylialobby:setting spawn respawn"
+
+  void-return:
+    slot: 14
+    material: ENDER_PEARL
+    name: "{letters}Spawn {letters_black}▸ <gradient:{primary}:{secondary_light}>Tomromsretur</gradient>"
+    lore:
+      - "{letters_black}Spawninnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Send spillere tilbake til spawn"
+      - " {letters}når de faller under høyden."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:redstone} {letters}Aktivert{letters_black}: %spawn_void_return%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %spawn_void_return_default%"
+      - ""
+      - "%spawn_void_return_click%"
+    actions:
+      - "exylialobby:setting spawn void-return"
+
+  void-y:
+    slot: 15
+    material: BEDROCK
+    name: "{letters}Spawn {letters_black}▸ <gradient:{primary}:{secondary_light}>Tomromshøyde</gradient>"
+    lore:
+      - "{letters_black}Spawninnstilling"
+      - ""
+      - "{primary}✎ Informasjon"
+      - " {letters}Y-nivået der en spiller under"
+      - " {letters}det sendes tilbake til spawn."
+      - ""
+      - "{primary}✦ Status"
+      - "  {letters_black}· {info}{icon:hopper} {letters}Høyde{letters_black}: %spawn_void_y%"
+      - "  {letters_black}· {info}{icon:book} {letters}Standard{letters_black}: %spawn_void_y_default%"
+      - ""
+      - "%spawn_void_y_click%"
+    actions:
+      - "exylialobby:setting spawn void-y"
+
+  back:
+    slot: 22
+    sound: "minecraft:item.bundle.remove_one|1.0|0.5"
+    material: 'basehead-eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjIzZmI2NzQyOTcxNmIyMWJjNmU4ZTdkNjY5Y2VkZGY2NWIxM2UwNzkwYTVjZTU1YjJlMDc3YjgyZDE5ZTEyNCJ9fX0='
+    name: "{letters}Tilbake {letters_black}▸ <gradient:{error}:{error_light}>%back_name%</gradient>"
+    lore:
+      - "{error}{icon:click} Klikk for å gå tilbake"
+    actions:
+      - 'exylialobby:settings_back spawn'

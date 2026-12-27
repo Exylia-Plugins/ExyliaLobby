@@ -1,0 +1,10 @@
+# Standardtekster på norsk. Bare nøklene med tekst; resten av innstillingene kommer fra registeret.
+
+tab:
+  footer:
+  - ''
+  - '{letters}Spillere i nettverket{letters_black}: {success}%network_online%'
+  - ''
+announcements:
+  messages:
+  - '%prefix% {letters}Demp disse kunngjøringene når du vil med {highlight}/settings{letters}.'
